@@ -1,4 +1,14 @@
 {
+  "/images/projects/area-gourmet-gj/capa-terraco-cozinha-aberta.png": {
+    "width": 1536,
+    "height": 1024,
+    "base": "/images/optimized/area-gourmet-gj/capa-terraco-cozinha-aberta",
+    "widths": [
+      640,
+      1080,
+      1536
+    ]
+  },
   "/images/projects/area-gourmet-gj/corte-a-tecnico.png": {
     "width": 1169,
     "height": 825,
@@ -61,6 +71,56 @@
       1797
     ]
   },
+  "/images/projects/area-gourmet-gj/modelo-3d-01.jpg": {
+    "width": 1600,
+    "height": 785,
+    "base": "/images/optimized/area-gourmet-gj/modelo-3d-01",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/area-gourmet-gj/modelo-3d-02.jpg": {
+    "width": 1600,
+    "height": 785,
+    "base": "/images/optimized/area-gourmet-gj/modelo-3d-02",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/area-gourmet-gj/modelo-3d-03.jpg": {
+    "width": 1600,
+    "height": 785,
+    "base": "/images/optimized/area-gourmet-gj/modelo-3d-03",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/area-gourmet-gj/modelo-3d-04.jpg": {
+    "width": 1600,
+    "height": 785,
+    "base": "/images/optimized/area-gourmet-gj/modelo-3d-04",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/area-gourmet-gj/modelo-3d-05.jpg": {
+    "width": 1600,
+    "height": 785,
+    "base": "/images/optimized/area-gourmet-gj/modelo-3d-05",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
   "/images/projects/area-gourmet-gj/planta-baixa.jpg": {
     "width": 2400,
     "height": 1607,
@@ -90,6 +150,17 @@
       640,
       1080,
       1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/capa-conjunto-monotrilho-entardecer.png": {
+    "width": 1672,
+    "height": 941,
+    "base": "/images/optimized/eixo-oratorio/capa-conjunto-monotrilho-entardecer",
+    "widths": [
+      640,
+      1080,
+      1600,
+      1672
     ]
   },
   "/images/projects/eixo-oratorio/cobertura-vista-aerea.jpg": {
@@ -228,6 +299,96 @@
       1080,
       1600,
       2400
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-01.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-01",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-02.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-02",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-03.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-03",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-04.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-04",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-05.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-05",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-06.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-06",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-07.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-07",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-08.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-08",
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/projects/eixo-oratorio/modelo-3d-09.jpg": {
+    "width": 1600,
+    "height": 801,
+    "base": "/images/optimized/eixo-oratorio/modelo-3d-09",
+    "widths": [
+      640,
+      1080,
+      1600
     ]
   },
   "/images/projects/eixo-oratorio/passagem-publica-terreo.jpg": {

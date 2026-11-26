@@ -8,8 +8,8 @@ import { TransitionLink, usePageTransition } from "./providers/PageTransition";
 import { scrollToElement } from "./providers/SmoothScroll";
 
 /**
- * Header: Pedro Braga à esquerda, Sobre mim e Contato à direita, 24/32
- * (20/24 no mobile). O link da seção atual fica preto, os outros em cinza
+ * Header: Pedro Braga (Medium) à esquerda, Sobre mim e Contato à direita,
+ * 16/24 em todas as telas. O link da seção atual fica preto, os outros em cinza
  * (a Home e as páginas de projeto contam como "Pedro Braga").
  *
  * Fica fixo no topo com fundo branco enquanto a página rola, para a
@@ -21,7 +21,7 @@ export function Header() {
   const { navigate } = usePageTransition();
   const isSobre = pathname === "/sobre-mim";
 
-  const base = "text-20 md:text-24 focus-ring tap-target link-underline";
+  const base = "text-16 focus-ring tap-target link-underline";
   const active = "text-ink";
   const inactive = "text-muted";
 
@@ -36,7 +36,7 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full bg-paper py-4 md:py-6">
       <Grid as="nav" aria-label="Principal">
         <div className="col-span-full flex items-center justify-between">
-          <TransitionLink href="/" className={`${base} ${isSobre ? inactive : active}`}>
+          <TransitionLink href="/" className={`${base} font-medium ${isSobre ? inactive : active}`}>
             Pedro Braga
           </TransitionLink>
           <div className="flex items-center gap-5 md:gap-10">

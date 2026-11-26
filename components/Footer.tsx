@@ -3,7 +3,7 @@ import { Grid } from "./Grid";
 
 /**
  * Rodapé de contato (âncora #contato do header): Email, LinkedIn e
- * Instagram numa linha, 24/32 (20/24 no mobile), alinhados com o header
+ * Instagram numa linha, 16/24, alinhados com o header
  * nas margens do grid. `theme="dark"` continua o bloco preto das páginas
  * de projeto e o Sobre mim.
  */
@@ -25,7 +25,7 @@ export function Footer({ theme = "light" }: { theme?: "light" | "dark" }) {
                   href={item.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="link-underline focus-ring tap-target text-20 text-muted md:text-24"
+                  className="link-underline focus-ring tap-target text-16 text-muted"
                 >
                   {item.label}
                 </a>

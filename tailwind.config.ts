@@ -33,7 +33,7 @@ const config: Config = {
         drawing: "#F4F3F0", // fundo dos desenhos técnicos
       },
       fontFamily: {
-        sans: ["var(--font-helvetica-now)", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+        sans: ["var(--font-neue-montreal)", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
       },
       fontSize: {
         // [tamanho, { entrelinha, tracking }] — nome = tamanho em px.

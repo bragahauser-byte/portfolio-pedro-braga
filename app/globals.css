@@ -175,3 +175,11 @@ html.lenis body {
     animation: none !important;
   }
 }
+
+/* PP Neue Montreal: títulos e rótulos em Medium, texto corrido em Book. */
+h1,
+h2,
+h3,
+dt {
+  font-weight: 500;
+}

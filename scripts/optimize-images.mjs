@@ -15,6 +15,16 @@ const WIDTHS = [640, 1080, 1600, 2400];
 // Desenhos técnicos mantêm a folha inteira; nas fotos/renders, faixas
 // brancas que vieram embutidas na exportação são aparadas (só nas variantes).
 const DRAWING = /^(planta|corte|elevacao|legenda|estudo)-/;
+// Renders do modelo 3D têm céu/fundo branco: também não são aparados.
+const NO_TRIM = /^(planta|corte|elevacao|legenda|estudo|modelo-3d)-/;
+// Capas (card da Home e primeira imagem do projeto): qualidade máxima,
+// na resolução original, compressão quase sem perda.
+const COVER = /^capa-/;
+const QUALITY = {
+  normal: { webp: 78, avif: 52 },
+  model: { webp: 90, avif: 68 },
+  cover: { webp: 95, avif: 82 },
+};
 
 async function exists(file) {
   try {
@@ -35,7 +45,7 @@ for (const slug of (await readdir(SOURCE_DIR)).sort()) {
     const source = path.join(SOURCE_DIR, slug, file);
     let input = source;
     let { width, height } = await sharp(source).metadata();
-    if (!DRAWING.test(file)) {
+    if (!NO_TRIM.test(file)) {
       const { data, info } = await sharp(source)
         .trim({ background: "#ffffff", threshold: 12 })
         .toBuffer({ resolveWithObject: true });
@@ -48,14 +58,15 @@ for (const slug of (await readdir(SOURCE_DIR)).sort()) {
     const name = file.replace(/\.[^.]+$/, "");
     // Nunca amplia: a maior versão é a própria largura original.
     const widths = [...new Set(WIDTHS.filter((w) => w < width).concat(Math.min(width, WIDTHS.at(-1))))];
+    const q = COVER.test(file) ? QUALITY.cover : /^modelo-3d-/.test(file) ? QUALITY.model : QUALITY.normal;
 
     for (const w of widths) {
       const base = path.join(OUTPUT_DIR, slug, `${name}-${w}`);
       if (!(await exists(`${base}.webp`))) {
-        await sharp(input).resize({ width: w }).webp({ quality: 78 }).toFile(`${base}.webp`);
+        await sharp(input).resize({ width: w, kernel: "lanczos3" }).webp({ quality: q.webp, smartSubsample: true, effort: 6 }).toFile(`${base}.webp`);
       }
       if (!(await exists(`${base}.avif`))) {
-        await sharp(input).resize({ width: w }).avif({ quality: 52, effort: 5 }).toFile(`${base}.avif`);
+        await sharp(input).resize({ width: w, kernel: "lanczos3" }).avif({ quality: q.avif, effort: 6, chromaSubsampling: COVER.test(file) ? "4:4:4" : "4:2:0" }).toFile(`${base}.avif`);
       }
     }
 

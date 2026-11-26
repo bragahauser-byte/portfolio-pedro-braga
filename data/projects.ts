@@ -92,6 +92,11 @@ export type Project = {
   metaDescription: string;
   /** Capa: card da Home, primeira imagem da abertura e imagem OG. */
   hero: ProjectImage;
+  /**
+   * Imagens do modelo 3D, mostradas logo depois da capa, no início da
+   * página: a primeira em largura total e as demais em pares.
+   */
+  model3d?: ProjectImage[];
   /** Demais imagens fortes empilhadas na abertura, depois da capa. */
   opening: ProjectImage[];
   sections: ProjectSection[];
@@ -126,9 +131,47 @@ export const projects: Project[] = [
       "Multifuncional Eixo Oratório: Trabalho Final de Graduação de Pedro Braga na zona leste de São Paulo, unindo metrô, comércio e moradia numa praça central.",
     // TODO: ano do TFG não consta nos dados — confirmar com o Pedro.
     hero: {
-      src: `${EIXO}/fachada-capa-conjunto-aereo.jpg`,
-      alt: "Vista aérea da fachada do conjunto do Multifuncional Eixo Oratório, com as torres residenciais e comerciais junto à Estação Oratório",
+      src: `${EIXO}/capa-conjunto-monotrilho-entardecer.png`,
+      alt: "Multifuncional Eixo Oratório ao entardecer: as torres residenciais sobre o embasamento comercial, com o monotrilho passando em primeiro plano",
     },
+    model3d: [
+      {
+        src: `${EIXO}/modelo-3d-01.jpg`,
+        alt: "Vista aérea do modelo 3D: as duas torres residenciais sobre o embasamento comercial, com a praça ajardinada e o acesso verde",
+      },
+      {
+        src: `${EIXO}/modelo-3d-02.jpg`,
+        alt: "Vista aérea do modelo 3D junto ao monotrilho, mostrando as torres, o embasamento e a passarela de acesso",
+      },
+      {
+        src: `${EIXO}/modelo-3d-03.jpg`,
+        alt: "Elevação frontal do modelo 3D a partir da avenida, com as torres e a galeria comercial no térreo",
+      },
+      {
+        src: `${EIXO}/modelo-3d-04.jpg`,
+        alt: "Perspectiva do modelo 3D ao nível da rua, com o embasamento comercial em balanço e as torres ao fundo",
+      },
+      {
+        src: `${EIXO}/modelo-3d-05.jpg`,
+        alt: "Modelo 3D da praça em níveis, com rampas, escadarias e canteiros que vencem o desnível do terreno",
+      },
+      {
+        src: `${EIXO}/modelo-3d-06.jpg`,
+        alt: "Modelo 3D do acesso pela praça, com a escadaria ajardinada levando à galeria sob a torre",
+      },
+      {
+        src: `${EIXO}/modelo-3d-07.jpg`,
+        alt: "Modelo 3D da passagem pública sob o edifício, com árvores e a escada verde de acesso",
+      },
+      {
+        src: `${EIXO}/modelo-3d-08.jpg`,
+        alt: "Modelo 3D da galeria em pilotis no térreo, aberta para o paisagismo",
+      },
+      {
+        src: `${EIXO}/modelo-3d-09.jpg`,
+        alt: "Implantação do modelo 3D vista de cima, com o conjunto, a praça central e a linha do monotrilho",
+      },
+    ],
     // TODO: implantacao-vista-aerea.jpg é idêntico byte a byte à capa
     // (fachada-capa-conjunto-aereo.jpg) — fica fora da diagramação para não
     // repetir a mesma imagem. O arquivo continua na pasta.
@@ -369,9 +412,31 @@ export const projects: Project[] = [
     metaDescription:
       "Área Gourmet G&J: reforma residencial de 106m² em Borda da Mata, MG, projetada por Pedro Braga, integrando cozinha, estar e lazer em um espaço acolhedor.",
     hero: {
-      src: `${GJ}/varanda-gourmet-noturna.jpg`,
-      alt: "Varanda gourmet iluminada à noite, com estrutura metálica e área de estar — Área Gourmet G&J",
+      src: `${GJ}/capa-terraco-cozinha-aberta.png`,
+      alt: "Terraço da Área Gourmet G&J no fim de tarde: lounge com sofá e plantas, a cozinha aberta atrás do pano de vidro e a borda da hidromassagem",
     },
+    model3d: [
+      {
+        src: `${GJ}/modelo-3d-01.jpg`,
+        alt: "Modelo 3D da área gourmet: lounge com sofá e plantas, a cozinha aberta ao fundo e a borda da banheira de hidromassagem",
+      },
+      {
+        src: `${GJ}/modelo-3d-02.jpg`,
+        alt: "Modelo 3D mostrando a cozinha com ilha e banquetas, a sala de jogos e a poltrona suspensa sob o pergolado",
+      },
+      {
+        src: `${GJ}/modelo-3d-03.jpg`,
+        alt: "Modelo 3D da varanda com pergolado, poltrona suspensa, deck de madeira e banheira de hidromassagem",
+      },
+      {
+        src: `${GJ}/modelo-3d-04.jpg`,
+        alt: "Modelo 3D da cozinha gourmet com ilha, banquetas, coifa e mesa de sinuca em primeiro plano",
+      },
+      {
+        src: `${GJ}/modelo-3d-05.jpg`,
+        alt: "Modelo 3D do lavabo, com bancada, espelho orgânico e revestimento cinza",
+      },
+    ],
     opening: [
       {
         src: `${GJ}/spa-pergolado-noturno.jpg`,

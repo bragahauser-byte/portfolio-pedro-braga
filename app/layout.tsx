@@ -6,11 +6,15 @@ import { PageTransition } from "@/components/providers/PageTransition";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
-// Helvetica Now Display Regular — a referência usa um peso só; a
-// hierarquia vem de tamanho e espaço, não de negrito.
-const helveticaNow = localFont({
-  src: [{ path: "./fonts/HelveticaNowDisplay-Regular.woff2", weight: "400", style: "normal" }],
-  variable: "--font-helvetica-now",
+// PP Neue Montreal: Book (400) no texto corrido, Medium (500) em títulos,
+// nome no header e nomes de projeto; Bold (700) só se precisar de ênfase.
+const neueMontreal = localFont({
+  src: [
+    { path: "./fonts/PPNeueMontreal-Book.otf", weight: "400", style: "normal" },
+    { path: "./fonts/PPNeueMontreal-Medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/PPNeueMontreal-Bold.otf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-neue-montreal",
   display: "swap",
   preload: true,
   fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
@@ -33,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={helveticaNow.variable}>
+    <html lang="pt-BR" className={neueMontreal.variable}>
       <body className="font-sans font-normal text-ink">
         {/* schema.org/Person fica na Home (app/page.tsx) — descreve quem o
             site apresenta, não cada página. */}

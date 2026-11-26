@@ -35,7 +35,7 @@ export function ProjectFeature({ project, index }: { project: Project; index: nu
       {/* Legenda em duas linhas alinhadas à esquerda: projeto em preto,
           autor/contexto em cinza embaixo. */}
       <div className="mt-4 text-16">
-        <TransitionLink href={href} className="link-underline focus-ring block w-fit">
+        <TransitionLink href={href} className="link-underline focus-ring block w-fit font-medium">
           {project.cardLabel}
         </TransitionLink>
         {project.cardAuthorHref ? (

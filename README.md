@@ -12,7 +12,7 @@ da fotografia.
 - [Tailwind CSS](https://tailwindcss.com/): tokens de tipografia, cor e espaçamento em `tailwind.config.ts`
 - [Framer Motion](https://www.framer.com/motion/): reveals, parallax, count-up e cortina entre páginas
 - [Lenis](https://lenis.darkroom.engineering/): smooth scroll (desligado com `prefers-reduced-motion`)
-- Helvetica Now Display Regular via `next/font/local`, em `app/fonts/`
+- PP Neue Montreal (Book 400 no texto, Medium 500 em títulos, Bold 700 se precisar) via `next/font/local`, em `app/fonts/`
 - [sharp](https://sharp.pixelplumbing.com/) (dev): gera as imagens responsivas
 
 ## Rodando localmente
