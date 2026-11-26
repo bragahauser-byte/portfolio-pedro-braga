@@ -1,57 +1,35 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
-import { Grid, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
-import { Header } from "@/components/Header";
-import { ProjectFeature } from "@/components/home/ProjectFeature";
-import { FadeIn } from "@/components/motion/FadeIn";
+import { HomeWheel, type WheelProject } from "@/components/home/HomeWheel";
 import { sortedProjects } from "@/data/projects";
+import { localizeProject } from "@/data/projects-en";
+import type { Lang } from "@/lib/i18n-core";
 import { buildMetadata, personJsonLd } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({ path: "/" });
 }
 
+function wheelProjects(lang: Lang): WheelProject[] {
+  return sortedProjects.map((project) => {
+    const p = localizeProject(project, lang);
+    return {
+      slug: p.slug,
+      name: p.wheelName,
+      caption: p.cardAuthor,
+      shots: [{ src: p.hero.src, alt: p.hero.alt }, ...p.shots],
+    };
+  });
+}
+
+/** Home: a roda de projetos (components/home/HomeWheel.tsx). */
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Header />
-
-      <main>
-        {/* Frase de apresentação — o <h1> da página. */}
-        <section className="pt-20 md:pt-24 xl:pt-28">
-          <Grid>
-            <FadeIn immediate delay={0.1} className={TEXT_COLUMN}>
-              <h1 className="max-w-text text-pretty text-24 md:text-32 xl:text-40-text">
-                Sou Pedro Braga, Arquiteto e Urbanista brasileiro, natural de São Paulo – SP, formado pela{" "}
-                <a
-                  href="https://portal.fmu.br/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline link-underline-static focus-ring"
-                >
-                  FMU – FIAM FAAM
-                </a>
-                .
-              </h1>
-            </FadeIn>
-          </Grid>
-        </section>
-
-        <section id="projetos" aria-label="Projetos" className={`scroll-mt-24 ${SECTION_SPACE} pb-30 md:pb-45 xl:pb-60`}>
-          <Grid className="gap-y-30 md:gap-y-45 xl:gap-y-60">
-            {sortedProjects.map((project, index) => (
-              <ProjectFeature key={project.slug} project={project} index={index} />
-            ))}
-          </Grid>
-        </section>
-
-      </main>
-
-      <Footer />
-    </div>
+      <HomeWheel pt={wheelProjects("pt")} en={wheelProjects("en")} />
+    </>
   );
 }

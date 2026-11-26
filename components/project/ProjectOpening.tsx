@@ -2,6 +2,7 @@ import { Grid, HEADING_SPACE, IMAGE_COLUMNS, SECTION_SPACE, TEXT_COLUMN } from "
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
 import type { Project, ProjectImage } from "@/data/projects";
+import { ui, type Lang } from "@/lib/i18n-core";
 
 // `sizes` generoso de propósito: o navegador escolhe sempre a variante
 // que cobre a tela inteira (qualidade máxima em telas retina).
@@ -13,7 +14,7 @@ const HALF = "(min-width: 768px) 50vw, 100vw";
  * primeira imagem em largura total e as demais em pares (proporção
  * natural, sem cortar o modelo). Se sobrar uma, ela fecha em largura total.
  */
-function Model3D({ images }: { images: ProjectImage[] }) {
+function Model3D({ images, label }: { images: ProjectImage[]; label: string }) {
   const [first, ...rest] = images;
   const paired = rest.length % 2 === 0 ? rest : rest.slice(0, -1);
   const last = rest.length % 2 === 0 ? null : rest[rest.length - 1];
@@ -22,7 +23,7 @@ function Model3D({ images }: { images: ProjectImage[] }) {
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="modelo-3d" className="text-20 md:text-24">
-            Modelo 3D
+            {label}
           </h2>
         </FadeIn>
       </Grid>
@@ -48,24 +49,25 @@ function Model3D({ images }: { images: ProjectImage[] }) {
  * as imagens mais fortes, cada bloco separado pelo mesmo respiro
  * (SECTION_SPACE).
  */
-export function ProjectOpening({ project }: { project: Project }) {
+export function ProjectOpening({ project, lang }: { project: Project; lang: Lang }) {
   const model = project.model3d ?? [];
 
   return (
     <>
-      <section aria-label="Capa" className="pt-20 md:pt-24 xl:pt-30">
+      <section aria-label="Capa" className="pt-12 md:pt-16 xl:pt-20">
         <Grid>
           <RevealImage
             src={project.hero.src}
             alt={project.hero.alt}
             focal={project.hero.focal}
             priority
+            cover
             sizes={FULL}
             className={`mobile-bleed ${IMAGE_COLUMNS.full}`}
           />
         </Grid>
       </section>
-      {model.length > 0 && <Model3D images={model} />}
+      {model.length > 0 && <Model3D images={model} label={ui(lang).model3d} />}
       {project.opening.length > 0 && (
         <section aria-label="Imagens de abertura" className={SECTION_SPACE}>
           <Grid className="gap-y-gutter">

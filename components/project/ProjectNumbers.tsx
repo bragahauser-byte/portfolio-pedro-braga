@@ -2,6 +2,7 @@ import { Grid, HEADING_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Gr
 import { CountUp } from "@/components/motion/CountUp";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { ProjectNumber } from "@/data/projects";
+import { ui, type Lang } from "@/lib/i18n-core";
 
 // Cada número começa numa coluna do grid, como na referência ("8" na
 // coluna 5, "430 m²" na 7, "3 à 4" na 10). Com 4 números, duas linhas de
@@ -25,7 +26,7 @@ const MD_POSITIONS = ["md:col-start-3 md:col-span-3", "md:col-start-6 md:col-spa
  * 24/32 na coluna da tipografia, números de 120px com o rótulo 14/20
  * embaixo e a unidade em sobrescrito.
  */
-export function ProjectNumbers({ numbers }: { numbers: ProjectNumber[] }) {
+export function ProjectNumbers({ numbers, lang }: { numbers: ProjectNumber[]; lang: Lang }) {
   const xl = XL_POSITIONS[numbers.length] ?? [];
 
   return (
@@ -33,7 +34,7 @@ export function ProjectNumbers({ numbers }: { numbers: ProjectNumber[] }) {
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="numeros" className="text-20 md:text-24">
-            Números do projeto
+            {ui(lang).numbers}
           </h2>
         </FadeIn>
       </Grid>

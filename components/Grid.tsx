@@ -43,19 +43,18 @@ export const TEXT_COLUMN_WIDE = "col-span-full md:col-start-3 md:col-span-6 xl:c
 
 /**
  * Posições de imagem — as únicas peças que mudam de lugar no grid. Toda
- * imagem do site usa uma destas, nunca um span solto:
+ * imagem divide ao menos uma borda com a coluna do texto (5–11 no desktop,
+ * 3–8 no tablet), então texto e imagem nunca ficam "tortos" entre si:
  * - full: colunas 1–12 (tablet 1–8)
- * - offset-left: 1–8 (tablet 1–6)
- * - offset-text: 5–12, alinhada com a coluna da tipografia (tablet 3–8)
- * - offset-right: 7–12 (tablet 5–8)
+ * - offset-left: 1–11, termina onde o texto termina (tablet 1–8)
+ * - offset-text: 5–11, exatamente a coluna do texto (tablet 3–8)
  * - half: metade do grid, 1–6 ou 7–12 (tablet 1–4 ou 5–8)
  * No mobile todas ocupam as 4 colunas.
  */
 export const IMAGE_COLUMNS = {
   full: "col-span-full",
-  "offset-left": "col-span-full md:col-span-6 xl:col-span-8",
-  "offset-text": "col-span-full md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-8",
-  "offset-right": "col-span-full md:col-start-5 md:col-span-4 xl:col-start-7 xl:col-span-6",
+  "offset-left": "col-span-full md:col-span-8 xl:col-span-11",
+  "offset-text": "col-span-full md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-7",
   half: "col-span-full md:col-span-4 xl:col-span-6",
 } as const;
 
@@ -74,14 +73,15 @@ export const MEDIA_SPACE = "mt-16 md:mt-24 xl:mt-30";
 export const MEDIA_GAP = "gap-16 md:gap-24 xl:gap-30";
 
 /**
- * Links do header e do rodapé, cada um começando numa coluna: o primeiro
- * na 1, o segundo na coluna da tipografia (5 / 3 / 3) e o terceiro duas
- * colunas depois (7 / 5 / 4).
+ * Links de contato do rodapé, cada um começando numa coluna: o primeiro na
+ * margem, o segundo na coluna da tipografia (5 / 3) e os outros de duas em
+ * duas colunas (7, 9 / 5, 7). No mobile, dois por linha (colunas 1 e 3).
  */
-export const NAV_COLUMNS = [
-  "col-span-2 xl:col-span-4",
-  "col-start-3 col-span-1 md:col-span-2 xl:col-start-5",
-  "col-start-4 col-span-1 md:col-start-5 md:col-span-2 xl:col-start-7",
+export const FOOTER_COLUMNS = [
+  "col-span-2 md:col-span-2 xl:col-span-4",
+  "col-span-2 md:col-start-3 md:col-span-2 xl:col-start-5",
+  "col-span-2 md:col-start-5 md:col-span-2 xl:col-start-7",
+  "col-span-2 md:col-start-7 md:col-span-2 xl:col-start-9",
 ] as const;
 
 /** Só as margens laterais do grid, sem colunas. */

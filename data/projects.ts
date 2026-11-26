@@ -10,17 +10,18 @@
 // à vontade, reescrever nunca.
 
 /**
- * Como as imagens de uma seção se compõem no grid de 12 colunas — sempre
- * na proporção natural do arquivo, nunca recortadas (posições em
- * IMAGE_COLUMNS, components/Grid.tsx):
- * - "full": colunas 1–12.
+ * Como as imagens de uma seção se compõem no grid de 12 colunas (posições
+ * em IMAGE_COLUMNS, components/Grid.tsx). Toda imagem divide pelo menos
+ * uma borda com o texto, que ocupa as colunas 5–11:
+ * - "full": colunas 1–12 (contém o texto inteiro).
  * - "pair": duas imagens lado a lado, colunas 1–6 e 7–12.
- * - "offset-left": colunas 1–8.
- * - "offset-text": colunas 5–12, alinhada com a coluna da tipografia.
- * - "offset-right": colunas 7–12 (boa para verticais).
+ * - "offset-left": colunas 1–11 — termina onde o texto termina.
+ * - "offset-text": colunas 5–11 — exatamente a coluna do texto.
+ * Proporção natural do arquivo; quando uma imagem precisa caber no grid
+ * (ex.: vertical muito alta), `aspect` recorta com `focal`.
  * No mobile tudo vira uma coluna, de borda a borda.
  */
-export type ImageLayout = "full" | "pair" | "offset-left" | "offset-text" | "offset-right";
+export type ImageLayout = "full" | "pair" | "offset-left" | "offset-text";
 
 export type ProjectImage = {
   src: string;
@@ -28,6 +29,8 @@ export type ProjectImage = {
   alt: string;
   /** object-position para recortes (ex.: "40% 50%"). Padrão: centro. */
   focal?: string;
+  /** Recorte para caber no grid (ex.: "4/5"). Sem ele, proporção natural. */
+  aspect?: string;
 };
 
 export type SectionMedia = {
@@ -84,6 +87,13 @@ export type Project = {
   /** Slug da URL — /projetos/[slug] */
   slug: string;
   title: string;
+  /** Nome curto na roda de projetos da home (em caixa alta lá). */
+  wheelName: string;
+  /**
+   * Fotos da faixa ao lado da roda, na home, depois da capa (que é sempre
+   * a primeira e é a que expande ao abrir o projeto).
+   */
+  shots: ProjectImage[];
   /** Frase de abertura, em lead sob o título. */
   subtitle: string;
   /** Linha factual curta, em cinza, sob a frase de abertura. */
@@ -125,6 +135,14 @@ export const projects: Project[] = [
   {
     slug: "eixo-oratorio",
     title: "Multifuncional Eixo Oratório",
+    wheelName: "Eixo Oratório",
+    shots: [
+      { src: `${EIXO}/vista-torres-jardins-avenida.png`, alt: "As duas torres vistas da avenida" },
+      { src: `${EIXO}/praca-niveis-monotrilho.png`, alt: "Praça em níveis junto ao monotrilho" },
+      { src: `${EIXO}/torre-fachada-vertical-b.jpg`, alt: "Fachada de uma das torres vista de baixo" },
+      { src: `${EIXO}/galeria-terreo-passeio.png`, alt: "Galeria coberta do térreo" },
+      { src: `${EIXO}/vista-superior-conjunto.png`, alt: "Vista superior do conjunto" },
+    ],
     subtitle:
       "Um eixo de convivência que conecta metrô, comércio e moradia a partir de uma praça central.",
     shortText: "Trabalho Final de Graduação — Parque São Lucas, zona leste de São Paulo, SP.",
@@ -228,7 +246,7 @@ export const projects: Project[] = [
         body: "Catorze lojas de diferentes dimensões ocupam o térreo, entre barbearia, loja de roupas, minimercado e lanchonetes. Um bicicletário para 200 bicicletas dialoga com a ciclovia da Avenida Anhaia Mello, tornando a galeria também um ponto de parada para ciclistas.",
         media: [
           {
-            layout: "offset-right",
+            layout: "offset-text",
             images: [
               {
                 src: `${EIXO}/torre-residencial-embasamento.png`,
@@ -246,12 +264,12 @@ export const projects: Project[] = [
             layout: "pair",
             images: [
               {
-                src: `${EIXO}/torre-fachada-vertical-a.jpg`,
-                alt: "Fachada de uma das torres vista de baixo, com as varandas, os painéis em tom terracota e a vegetação nos balcões",
-              },
-              {
                 src: `${EIXO}/torre-fachada-vertical-b.jpg`,
                 alt: "Quina de uma das torres vista de baixo contra o céu, com o ritmo das varandas e dos painéis coloridos da fachada",
+              },
+              {
+                src: `${EIXO}/torre-fachada-vertical-a.jpg`,
+                alt: "Fachada de uma das torres vista de baixo, com as varandas, os painéis em tom terracota e a vegetação nos balcões",
               },
             ],
           },
@@ -277,11 +295,13 @@ export const projects: Project[] = [
         body: "Inserido em um entorno predominantemente residencial e com baixa diversidade comercial, o projeto propõe maior ênfase em comércio e serviços, consolidando-se como um polo de atividades para a região.",
         media: [
           {
-            layout: "offset-right",
+            layout: "offset-text",
             images: [
               {
                 src: `${EIXO}/varanda-vista-cidade.png`,
                 alt: "Varanda de um apartamento ao sol, com poltrona e plantas, olhando para os telhados do bairro e os prédios ao longe",
+                aspect: "4/5",
+                focal: "50% 60%",
               },
             ],
           },
@@ -397,6 +417,14 @@ export const projects: Project[] = [
   {
     slug: "area-gourmet-gj",
     title: "Área Gourmet G&J",
+    wheelName: "Área Gourmet G&J",
+    shots: [
+      { src: `${GJ}/spa-pergolado-noturno.jpg`, alt: "Deck com hidromassagem e pergolado à noite" },
+      { src: `${GJ}/cozinha-ilha-detalhe.jpg`, alt: "Cozinha com ilha em madeira" },
+      { src: `${GJ}/cozinha-sala-de-jogos.jpg`, alt: "Lounge diante da cozinha e da sala de jogos" },
+      { src: `${GJ}/varanda-lounge-cozinha.jpg`, alt: "Lounge externo com fogueira" },
+      { src: `${GJ}/modelo-3d-01.jpg`, alt: "Modelo 3D da área gourmet" },
+    ],
     subtitle: "De quintal ocioso a espaço de convívio, descanso e encontro.",
     shortText: "Reforma residencial em Borda da Mata, MG, com cozinha, estar e lazer integrados.",
     location: "Borda da Mata, MG",
@@ -462,7 +490,7 @@ export const projects: Project[] = [
         body: "A linguagem contemporânea incorpora referências industriais por meio das estruturas metálicas, esquadrias e elementos em preto, equilibradas pela presença da madeira, da vegetação e de uma iluminação predominantemente quente. O paisagismo participa dos ambientes e contribui para tornar o conjunto mais leve e convidativo — mais do que uma nova função para o quintal, um espaço de permanência.",
         media: [
           {
-            layout: "offset-text",
+            layout: "offset-left",
             images: [
               {
                 src: `${GJ}/varanda-lounge-cozinha.jpg`,

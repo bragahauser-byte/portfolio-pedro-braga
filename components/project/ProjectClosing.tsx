@@ -4,13 +4,15 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { SplitLines } from "@/components/motion/SplitLines";
 import { TransitionLink } from "@/components/providers/PageTransition";
 import type { Project } from "@/data/projects";
+import { ui, type Lang } from "@/lib/i18n-core";
 
 /**
  * Fechamento escuro (referência: bloco "Magazine / Edifício Oito"): título
  * 24/32 com a segunda parte em cinza na coluna da tipografia, cards dos
  * outros projetos nas colunas 1–6 / 7–12 e o link para o próximo case.
  */
-export function ProjectClosing({ others, next }: { others: Project[]; next: Project }) {
+export function ProjectClosing({ others, next, lang }: { others: Project[]; next: Project; lang: Lang }) {
+  const t = ui(lang);
   return (
     <section
       aria-labelledby="outros"
@@ -21,7 +23,7 @@ export function ProjectClosing({ others, next }: { others: Project[]; next: Proj
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="outros" className="text-20 md:text-24">
-            Outros projetos <span className="text-muted">/ Pedro Braga</span>
+            {t.otherProjects} <span className="text-muted">/ Pedro Braga</span>
           </h2>
         </FadeIn>
       </Grid>
@@ -52,7 +54,7 @@ export function ProjectClosing({ others, next }: { others: Project[]; next: Proj
 
       <Grid className="pt-30 md:pt-45 xl:pt-60">
         <TransitionLink href={`/projetos/${next.slug}`} className={`group focus-ring ${TEXT_COLUMN_WIDE} block`}>
-          <span className="block text-14 text-muted">Próximo projeto</span>
+          <span className="block text-14 text-muted">{t.nextProject}</span>
           <SplitLines
             as="span"
             text={next.title}

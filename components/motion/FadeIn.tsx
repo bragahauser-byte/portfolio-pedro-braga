@@ -2,7 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ReactNode, useRef } from "react";
-import { useIntroDone } from "@/lib/intro";
+import { useEntranceReady } from "@/lib/stage";
 import { DURATION, EASE_EXPO_OUT, FADE_Y } from "@/lib/motion";
 
 const TAGS = { div: motion.div, p: motion.p, span: motion.span, li: motion.li, dl: motion.dl } as const;
@@ -27,7 +27,7 @@ export function FadeIn({
 }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  const introDone = useIntroDone();
+  const introDone = useEntranceReady();
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
   const MotionTag = TAGS[as];
   const shown = introDone && (immediate || inView);

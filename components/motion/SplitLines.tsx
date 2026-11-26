@@ -2,7 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ElementType, useLayoutEffect, useRef, useState } from "react";
-import { useIntroDone } from "@/lib/intro";
+import { useEntranceReady } from "@/lib/stage";
 import { DURATION, EASE_EXPO_OUT, LINE_STAGGER } from "@/lib/motion";
 
 /**
@@ -31,7 +31,7 @@ export function SplitLines({
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
   const [lines, setLines] = useState<number[]>([]);
   const words = text.split(" ");
-  const introDone = useIntroDone();
+  const introDone = useEntranceReady();
   const shown = introDone && (immediate || inView);
 
   useLayoutEffect(() => {

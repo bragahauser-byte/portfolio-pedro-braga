@@ -5,6 +5,7 @@ import { Grid, HEADING_SPACE, IMAGE_COLUMNS, TEXT_COLUMN } from "@/components/Gr
 import { Picture } from "@/components/media/Picture";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { Drawing } from "@/data/projects";
+import { useUi } from "@/lib/i18n";
 import { Lightbox } from "./Lightbox";
 
 /**
@@ -14,6 +15,7 @@ import { Lightbox } from "./Lightbox";
  */
 export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const t = useUi();
   if (drawings.length === 0) return null;
 
   return (
@@ -21,7 +23,7 @@ export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="desenhos" className="text-20 md:text-24">
-            Plantas e cortes
+            {t.drawings}
           </h2>
         </FadeIn>
       </Grid>
@@ -31,7 +33,7 @@ export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
             <button
               type="button"
               onClick={() => setOpen(index)}
-              aria-label={`Ampliar: ${drawing.caption}`}
+              aria-label={`${t.enlargeDrawing}: ${drawing.caption}`}
               className="focus-ring group block w-full text-left"
             >
               <span data-frame className="block aspect-[3/2] overflow-hidden bg-paper p-4 md:p-6">

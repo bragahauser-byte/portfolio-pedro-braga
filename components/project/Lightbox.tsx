@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { Picture } from "@/components/media/Picture";
 import { setScrollLocked } from "@/components/providers/SmoothScroll";
 import { DURATION, EASE_EXPO_OUT } from "@/lib/motion";
+import { useLang, useUi } from "@/lib/i18n";
 
 export type LightboxItem = { src: string; alt: string; caption: string };
 
@@ -29,6 +30,8 @@ export function Lightbox({
   onChange: (index: number) => void;
 }) {
   const reducedMotion = useReducedMotion();
+  const t = useUi();
+  const { lang } = useLang();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -127,7 +130,7 @@ export function Lightbox({
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`${item.caption} — ${index + 1} de ${items.length}`}
+          aria-label={`${item.caption} — ${index + 1} ${lang === "en" ? "of" : "de"} ${items.length}`}
           onKeyDown={onKeyDown}
           className="fixed inset-0 z-[400] flex flex-col bg-drawing"
           initial={{ opacity: 0 }}
@@ -140,7 +143,7 @@ export function Lightbox({
               {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
             </p>
             <div className="col-span-2 flex justify-end md:col-span-4 xl:col-span-6">
-              <button ref={closeRef} type="button" onClick={onClose} aria-label="Fechar" className={buttonClass}>
+              <button ref={closeRef} type="button" onClick={onClose} aria-label={t.close} className={buttonClass}>
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.25" />
                 </svg>
@@ -186,12 +189,12 @@ export function Lightbox({
             <p className="col-span-full text-14 md:col-span-4 xl:col-span-6">{item.caption}</p>
             <div className="col-span-full flex justify-end gap-2 md:col-span-4 xl:col-span-6">
               <button type="button" onClick={() => setZoomed((z) => !z)} className={buttonClass}>
-                {zoomed ? "Reduzir" : "Ampliar"}
+                {zoomed ? t.reduce : t.enlarge}
               </button>
-              <button type="button" onClick={() => go(-1)} aria-label="Desenho anterior" className={buttonClass}>
+              <button type="button" onClick={() => go(-1)} aria-label={t.prevDrawing} className={buttonClass}>
                 ←
               </button>
-              <button type="button" onClick={() => go(1)} aria-label="Próximo desenho" className={buttonClass}>
+              <button type="button" onClick={() => go(1)} aria-label={t.nextDrawing} className={buttonClass}>
                 →
               </button>
             </div>

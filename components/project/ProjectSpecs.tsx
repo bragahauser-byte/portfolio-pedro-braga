@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Grid, HEADING_SPACE, SECTION_SPACE, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { Project } from "@/data/projects";
+import { ui, type Lang } from "@/lib/i18n-core";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -17,15 +18,16 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  * Paisagismo Rodrigo Oliveira"): rótulo 24/32 e valor 14/20 embaixo, fio
  * de 1px #EEE entre as linhas, tudo na coluna da tipografia.
  */
-export function ProjectSpecs({ project }: { project: Project }) {
+export function ProjectSpecs({ project, lang }: { project: Project; lang: Lang }) {
   const { specs, software, credits } = project;
+  const t = ui(lang);
 
   return (
     <section aria-labelledby="ficha" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="ficha" className="text-20 md:text-24">
-            Ficha técnica
+            {t.specs}
           </h2>
         </FadeIn>
         <dl className={`${TEXT_COLUMN_WIDE} ${HEADING_SPACE} border-b border-rule`}>
@@ -34,13 +36,13 @@ export function ProjectSpecs({ project }: { project: Project }) {
               {spec.value}
             </Row>
           ))}
-          <Row label="Ferramentas">
+          <Row label={t.tools}>
             {software.value}
             <span className="block text-muted">{software.label}</span>
           </Row>
           {credits.office ? (
-            <Row label="Créditos">
-              Projeto de autoria de{" "}
+            <Row label={t.credits}>
+              {t.projectBy}{" "}
               <a
                 href={credits.office.href}
                 target="_blank"
@@ -49,11 +51,11 @@ export function ProjectSpecs({ project }: { project: Project }) {
               >
                 {credits.office.name}
               </a>
-              . Modelagem e desenho técnico por Pedro Braga.
+              . {t.modeledBy}
             </Row>
           ) : (
             credits.authorship && (
-              <Row label="Autoria">
+              <Row label={t.authorship}>
                 {credits.authorship.title}
                 <span className="block text-muted">{credits.authorship.body}</span>
               </Row>

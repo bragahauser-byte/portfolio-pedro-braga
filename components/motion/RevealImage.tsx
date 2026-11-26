@@ -3,7 +3,7 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Picture, getImageSize } from "@/components/media/Picture";
-import { useIntroDone } from "@/lib/intro";
+import { useEntranceReady } from "@/lib/stage";
 import { DURATION, EASE_SOFT } from "@/lib/motion";
 
 /**
@@ -26,6 +26,7 @@ export function RevealImage({
   aspect,
   focal,
   priority = false,
+  cover = false,
   className = "",
 }: {
   src: string;
@@ -34,12 +35,14 @@ export function RevealImage({
   aspect?: string;
   focal?: string;
   priority?: boolean;
+  /** Capa do projeto: o alvo da foto que expande ao abrir o projeto. */
+  cover?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const reducedMotion = useReducedMotion();
-  const introDone = useIntroDone();
+  const introDone = useEntranceReady();
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const [loaded, setLoaded] = useState(false);
   const onLoad = useCallback(() => setLoaded(true), []);
@@ -53,7 +56,12 @@ export function RevealImage({
   const shown = loaded && introDone && (priority || inView);
 
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`} style={{ aspectRatio: aspect ?? `${width}/${height}` }}>
+    <div
+      ref={ref}
+      data-cover={cover ? "" : undefined}
+      className={`relative overflow-hidden ${className}`}
+      style={{ aspectRatio: aspect ?? `${width}/${height}` }}
+    >
       <motion.div
         data-motion
         className="absolute inset-0"

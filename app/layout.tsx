@@ -5,6 +5,7 @@ import { GridOverlay } from "@/components/dev/GridOverlay";
 import { Intro } from "@/components/providers/Intro";
 import { PageTransition } from "@/components/providers/PageTransition";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { LangProvider } from "@/lib/i18n";
 import { INTRO_HEAD_SCRIPT } from "@/lib/intro";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
@@ -51,9 +52,11 @@ export default function RootLayout({
         <noscript>
           <style>{"[data-motion]{clip-path:none!important;opacity:1!important;transform:none!important}#pb-intro{display:none!important}"}</style>
         </noscript>
-        <Intro />
-        <SmoothScroll />
-        <PageTransition>{children}</PageTransition>
+        <LangProvider>
+          <Intro />
+          <SmoothScroll />
+          <PageTransition>{children}</PageTransition>
+        </LangProvider>
         {process.env.NODE_ENV === "development" && <GridOverlay />}
       </body>
     </html>

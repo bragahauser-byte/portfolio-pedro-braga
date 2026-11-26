@@ -2,9 +2,11 @@
 
 Portfólio de Pedro Braga, arquiteto e urbanista — https://phbraga.com.br
 
-Linguagem editorial inspirada na Paravela e na Idea Zarvos: tipografia grande,
-grid assimétrico de 12 colunas, muito respiro e um movimento contido, a serviço
-da fotografia.
+Linguagem editorial inspirada na Idea Zarvos (tipografia, respiro, grid de 12
+colunas) com a home, as transições e os tempos de movimento do
+guidopardini.com: roda de projetos, foto que expande até a capa ao abrir o
+projeto e volta ao fechar, loading com disco que abre. PT / EN no topo
+(português é o padrão).
 
 ## Stack
 

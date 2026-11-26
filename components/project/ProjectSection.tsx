@@ -6,15 +6,15 @@ import type { ImageLayout, ProjectSection as SectionData, SectionMedia } from "@
 // `sizes` generoso: sempre a variante que cobre a tela retina inteira.
 const SIZES: Record<ImageLayout, string> = {
   full: "100vw",
-  "offset-left": "(min-width: 768px) 75vw, 100vw",
+  "offset-left": "100vw",
   "offset-text": "(min-width: 768px) 75vw, 100vw",
-  "offset-right": "(min-width: 768px) 50vw, 100vw",
   pair: "(min-width: 768px) 50vw, 100vw",
 };
 
 /**
- * Composições de imagem, todas na proporção natural do arquivo (nada é
- * cortado) e nas posições fixas de IMAGE_COLUMNS (Grid.tsx).
+ * Composições de imagem nas posições fixas de IMAGE_COLUMNS (Grid.tsx) —
+ * toda imagem divide uma borda com a coluna do texto. Proporção natural,
+ * ou o recorte `aspect` quando a imagem precisa caber no grid.
  */
 function MediaBlock({ media }: { media: SectionMedia }) {
   const images = media.layout === "pair" ? media.images.slice(0, 2) : media.images.slice(0, 1);
@@ -28,6 +28,7 @@ function MediaBlock({ media }: { media: SectionMedia }) {
           src={image.src}
           alt={image.alt}
           focal={image.focal}
+          aspect={image.aspect}
           sizes={SIZES[media.layout]}
           className={`mobile-bleed ${columns}`}
         />
@@ -50,7 +51,7 @@ export function ProjectSection({ section }: { section: SectionData }) {
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 className="text-balance text-20 md:text-24">{section.title}</h2>
-          <p className="mt-4 max-w-text text-pretty text-20-loose md:mt-6 md:text-24 xl:text-32">{section.body}</p>
+          <p className="mt-4 text-pretty text-20-loose md:mt-6 md:text-24 xl:text-32">{section.body}</p>
         </FadeIn>
       </Grid>
 

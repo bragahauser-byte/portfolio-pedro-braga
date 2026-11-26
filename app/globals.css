@@ -185,6 +185,65 @@ dt {
   font-weight: 500;
 }
 
+/* Home (roda de projetos), medidas da referência guidopardini.com:
+   eixo no meio da tela, fotos de clamp(80px, 8.5vw, 132px) de altura,
+   faixa começando numa coluna do grid (8 no desktop, 6 no tablet) e
+   sumindo num degradê na borda direita. No mobile a faixa desce para
+   baixo da roda e ocupa a largura toda. */
+.home {
+  --axis: 50%;
+  --shot-h: clamp(80px, 8.5vw, 132px);
+  --shot-gap: 12px;
+  --shot-fade: clamp(64px, 10vw, 160px);
+  --shots-col: 7;
+  --col: calc((min(100vw, 1920px) - 2 * var(--grid-margin) - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
+}
+@media (max-width: 1279px) {
+  .home {
+    --shots-col: 5;
+  }
+}
+.home-wheel {
+  top: var(--axis);
+}
+.home-counter {
+  top: calc(var(--axis) - 10px);
+}
+.home-shots {
+  left: calc((100vw - min(100vw, 1920px)) / 2 + var(--grid-margin) + var(--shots-col) * (var(--col) + var(--grid-gutter)));
+  top: calc(var(--axis) - var(--shot-h) / 2);
+  height: calc(var(--shot-h) + 40px);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--shot-fade)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--shot-fade)), transparent);
+}
+@media (max-width: 767px) {
+  .home {
+    --axis: 40%;
+    --shot-h: 44vw;
+    --shot-gap: 8px;
+    --shot-fade: 48px;
+  }
+  .home-counter {
+    display: none;
+  }
+  .home-shots {
+    left: var(--grid-margin);
+    top: calc(var(--axis) + 72px);
+  }
+}
+
+/* Abrir / fechar projeto (components/providers/PageTransition.tsx). */
+html[data-pt="opening"] [data-cover] {
+  visibility: hidden;
+}
+html[data-pt="closing"] [data-pt-hide] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.55s cubic-bezier(0.32, 0, 0.67, 0),
+    transform 0.55s cubic-bezier(0.32, 0, 0.67, 0);
+}
+
 /* Abertura: escondida já no primeiro paint quando não vai tocar. */
 html[data-intro="skip"] #pb-intro {
   display: none;

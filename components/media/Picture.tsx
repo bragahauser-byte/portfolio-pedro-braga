@@ -18,6 +18,12 @@ function srcSet(entry: ManifestEntry, ext: "avif" | "webp") {
   return entry.widths.map((w) => `${withBasePath(`${entry.base}-${w}.${ext}`)} ${w}w`).join(", ");
 }
 
+/** srcset AVIF/WebP de uma imagem (para montar <picture> fora do React). */
+export function imageSources(src: string) {
+  const entry = entries[src];
+  return entry ? { avif: srcSet(entry, "avif"), webp: srcSet(entry, "webp") } : null;
+}
+
 /**
  * <picture> com AVIF/WebP responsivos gerados por `npm run images`, com
  * fallback para o arquivo original. Sempre leva width/height reais (zero

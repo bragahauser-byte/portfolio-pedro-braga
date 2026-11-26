@@ -1,0 +1,80 @@
+// Idiomas do site: português (padrão, sempre) e inglês. Este arquivo não
+// tem "use client" — serve tanto aos componentes de servidor (que recebem
+// `lang` por prop) quanto aos de cliente (via useLang, lib/i18n.tsx).
+
+export type Lang = "pt" | "en";
+export const LANGS: Lang[] = ["pt", "en"];
+export const LANG_KEY = "pb:lang";
+
+const UI = {
+  pt: {
+    home: "Início",
+    about: "Sobre mim",
+    contact: "Contato",
+    model3d: "Modelo 3D",
+    drawings: "Plantas e cortes",
+    numbers: "Números do projeto",
+    specs: "Ficha técnica",
+    tools: "Ferramentas",
+    credits: "Créditos",
+    authorship: "Autoria",
+    projectBy: "Projeto de autoria de",
+    modeledBy: "Modelagem e desenho técnico por Pedro Braga.",
+    otherProjects: "Outros projetos",
+    nextProject: "Próximo projeto",
+    viewProject: "Ver projeto",
+    enlarge: "Ampliar",
+    reduce: "Reduzir",
+    close: "Fechar",
+    closeBack: "Fechar e voltar",
+    prevDrawing: "Desenho anterior",
+    nextDrawing: "Próximo desenho",
+    enlargeDrawing: "Ampliar",
+    rights: "Todos os direitos reservados.",
+    role: "Arquiteto e Urbanista",
+    city: "São Paulo, SP",
+    language: "Idioma",
+    projects: "Projetos",
+    loaderWords: ["Arquitetura.", "Urbanismo.", "Interiores."],
+    bioBefore: "Sou Pedro Braga, Arquiteto e Urbanista brasileiro, natural de São Paulo – SP, formado pela ",
+    bioAfter: ".",
+  },
+  en: {
+    home: "Home",
+    about: "About",
+    contact: "Contact",
+    model3d: "3D model",
+    drawings: "Plans and sections",
+    numbers: "Project figures",
+    specs: "Technical sheet",
+    tools: "Tools",
+    credits: "Credits",
+    authorship: "Authorship",
+    projectBy: "Project by",
+    modeledBy: "Modeling and technical drawings by Pedro Braga.",
+    otherProjects: "Other projects",
+    nextProject: "Next project",
+    viewProject: "View project",
+    enlarge: "Enlarge",
+    reduce: "Reduce",
+    close: "Close",
+    closeBack: "Close and go back",
+    prevDrawing: "Previous drawing",
+    nextDrawing: "Next drawing",
+    enlargeDrawing: "Enlarge",
+    rights: "All rights reserved.",
+    role: "Architect and Urban Planner",
+    city: "São Paulo, SP",
+    language: "Language",
+    projects: "Projects",
+    loaderWords: ["Architecture.", "Urbanism.", "Interiors."],
+    bioBefore: "I'm Pedro Braga, a Brazilian architect and urban planner from São Paulo – SP, graduated from ",
+    bioAfter: ".",
+  },
+} as const;
+
+export type UiStrings = (typeof UI)["pt"];
+
+export function ui(lang: Lang): UiStrings {
+  return UI[lang] as UiStrings;
+}

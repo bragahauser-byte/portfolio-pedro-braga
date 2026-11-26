@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { ProjectClosing } from "@/components/project/ProjectClosing";
 import { ProjectDrawings } from "@/components/project/ProjectDrawings";
 import { ProjectHero } from "@/components/project/ProjectHero";
@@ -9,7 +8,10 @@ import { ProjectNumbers } from "@/components/project/ProjectNumbers";
 import { ProjectOpening } from "@/components/project/ProjectOpening";
 import { ProjectSection } from "@/components/project/ProjectSection";
 import { ProjectSpecs } from "@/components/project/ProjectSpecs";
-import { getNextProject, getProjectBySlug, projects, sortedProjects } from "@/data/projects";
+import { getNextProject, getProjectBySlug, projects, sortedProjects, type Project } from "@/data/projects";
+import { localizeProject } from "@/data/projects-en";
+import { Localized } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n-core";
 import { buildMetadata, projectJsonLd } from "@/lib/seo";
 
 // Static export: toda rota dinâmica precisa ser gerada no build.
@@ -31,11 +33,34 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   });
 }
 
+function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
+  const others = sortedProjects.filter((other) => other.slug !== project.slug).map((p) => localizeProject(p, lang));
+  const next = localizeProject(getNextProject(project.slug), lang);
+  const localized = localizeProject(project, lang);
+
+  return (
+    <>
+      <main>
+        <ProjectHero project={localized} />
+        <ProjectOpening project={localized} lang={lang} />
+        {localized.sections.map((section) => (
+          <ProjectSection key={section.title} section={section} />
+        ))}
+        <ProjectDrawings drawings={localized.drawings} />
+        <ProjectNumbers numbers={localized.numbers} lang={lang} />
+        <ProjectSpecs project={localized} lang={lang} />
+        <ProjectClosing others={others} next={next} lang={lang} />
+      </main>
+      <Footer theme="dark" lang={lang} />
+    </>
+  );
+}
+
 /**
- * Página de projeto, de cima para baixo: hero (título + frase) → imagens
- * de abertura → seções com composições assimétricas
- * → plantas e cortes → números → ficha técnica → fechamento escuro com os
- * outros projetos e o próximo case → contato. Tudo vem de data/projects.ts.
+ * Página de projeto, de cima para baixo: topo (título, PT/EN, Início e a
+ * linha de informação) → capa → modelo 3D → seções → plantas e cortes →
+ * números → ficha técnica → fechamento escuro → contato. Renderizada nos
+ * dois idiomas; <Localized> mostra o escolhido. Tudo vem de data/.
  */
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = getProjectBySlug(params.slug);
@@ -43,30 +68,13 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     notFound();
   }
 
-  const others = sortedProjects.filter((other) => other.slug !== project.slug);
-  const next = getNextProject(project.slug);
-
   return (
     <div className="min-h-screen bg-paper text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
       />
-      <Header />
-
-      <main>
-        <ProjectHero project={project} />
-        <ProjectOpening project={project} />
-        {project.sections.map((section) => (
-          <ProjectSection key={section.title} section={section} />
-        ))}
-        <ProjectDrawings drawings={project.drawings} />
-        <ProjectNumbers numbers={project.numbers} />
-        <ProjectSpecs project={project} />
-        <ProjectClosing others={others} next={next} />
-      </main>
-
-      <Footer theme="dark" />
+      <Localized pt={<ProjectBody project={project} lang="pt" />} en={<ProjectBody project={project} lang="en" />} />
     </div>
   );
 }
