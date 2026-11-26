@@ -16,7 +16,7 @@ export function ProjectHero({ project }: { project: Project }) {
           text={project.title}
           immediate
           delay={0.15}
-          className={`${TEXT_COLUMN_WIDE} text-balance text-40 md:text-80 xl:text-120`}
+          className={`${TEXT_COLUMN_WIDE} text-balance text-40 font-normal md:text-80 xl:text-120`}
         />
         <div className={`${TEXT_COLUMN} mt-6 md:mt-12 xl:mt-20`}>
           <FadeIn as="p" immediate delay={0.45} className="max-w-text text-pretty text-16 md:text-20">

@@ -1,12 +1,12 @@
 {
   "/images/projects/area-gourmet-gj/capa-terraco-cozinha-aberta.png": {
-    "width": 1536,
-    "height": 1024,
+    "width": 1359,
+    "height": 872,
     "base": "/images/optimized/area-gourmet-gj/capa-terraco-cozinha-aberta",
     "widths": [
       640,
       1080,
-      1536
+      1359
     ]
   },
   "/images/projects/area-gourmet-gj/corte-a-tecnico.png": {
@@ -31,23 +31,23 @@
     ]
   },
   "/images/projects/area-gourmet-gj/cozinha-ilha-detalhe.jpg": {
-    "width": 1600,
-    "height": 811,
+    "width": 1376,
+    "height": 768,
     "base": "/images/optimized/area-gourmet-gj/cozinha-ilha-detalhe",
     "widths": [
       640,
       1080,
-      1600
+      1376
     ]
   },
   "/images/projects/area-gourmet-gj/cozinha-sala-de-jogos.jpg": {
-    "width": 1600,
-    "height": 758,
+    "width": 1376,
+    "height": 768,
     "base": "/images/optimized/area-gourmet-gj/cozinha-sala-de-jogos",
     "widths": [
       640,
       1080,
-      1600
+      1376
     ]
   },
   "/images/projects/area-gourmet-gj/estudo-croqui-tecnico.jpg": {
@@ -58,17 +58,6 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/images/projects/area-gourmet-gj/lounge-spa-fogueira.jpg": {
-    "width": 1797,
-    "height": 1288,
-    "base": "/images/optimized/area-gourmet-gj/lounge-spa-fogueira",
-    "widths": [
-      640,
-      1080,
-      1600,
-      1797
     ]
   },
   "/images/projects/area-gourmet-gj/modelo-3d-01.jpg": {
@@ -133,44 +122,36 @@
     ]
   },
   "/images/projects/area-gourmet-gj/spa-pergolado-noturno.jpg": {
-    "width": 1600,
-    "height": 784,
+    "width": 1376,
+    "height": 768,
     "base": "/images/optimized/area-gourmet-gj/spa-pergolado-noturno",
     "widths": [
       640,
       1080,
-      1600
+      1376
     ]
   },
-  "/images/projects/area-gourmet-gj/varanda-gourmet-noturna.jpg": {
-    "width": 1600,
-    "height": 800,
-    "base": "/images/optimized/area-gourmet-gj/varanda-gourmet-noturna",
+  "/images/projects/area-gourmet-gj/varanda-lounge-cozinha.jpg": {
+    "width": 1376,
+    "height": 768,
+    "base": "/images/optimized/area-gourmet-gj/varanda-lounge-cozinha",
     "widths": [
       640,
       1080,
-      1600
+      1376
     ]
   },
   "/images/projects/eixo-oratorio/capa-conjunto-monotrilho-entardecer.png": {
-    "width": 1672,
-    "height": 941,
+    "width": 3268,
+    "height": 2344,
     "base": "/images/optimized/eixo-oratorio/capa-conjunto-monotrilho-entardecer",
     "widths": [
       640,
       1080,
       1600,
-      1672
-    ]
-  },
-  "/images/projects/eixo-oratorio/cobertura-vista-aerea.jpg": {
-    "width": 1600,
-    "height": 800,
-    "base": "/images/optimized/eixo-oratorio/cobertura-vista-aerea",
-    "widths": [
-      640,
-      1080,
-      1600
+      2400,
+      3200,
+      3268
     ]
   },
   "/images/projects/eixo-oratorio/corte-a-tecnico.jpg": {
@@ -239,55 +220,26 @@
       1704
     ]
   },
-  "/images/projects/eixo-oratorio/fachada-capa-conjunto-aereo.jpg": {
-    "width": 1543,
+  "/images/projects/eixo-oratorio/galeria-expositiva.png": {
+    "width": 1774,
     "height": 887,
-    "base": "/images/optimized/eixo-oratorio/fachada-capa-conjunto-aereo",
-    "widths": [
-      640,
-      1080,
-      1543
-    ]
-  },
-  "/images/projects/eixo-oratorio/fachada-rua-angulo-alternativo.jpg": {
-    "width": 1600,
-    "height": 800,
-    "base": "/images/optimized/eixo-oratorio/fachada-rua-angulo-alternativo",
-    "widths": [
-      640,
-      1080,
-      1600
-    ]
-  },
-  "/images/projects/eixo-oratorio/fachada-rua-diurna.jpg": {
-    "width": 1600,
-    "height": 800,
-    "base": "/images/optimized/eixo-oratorio/fachada-rua-diurna",
-    "widths": [
-      640,
-      1080,
-      1600
-    ]
-  },
-  "/images/projects/eixo-oratorio/fachadas-comparativo.jpg": {
-    "width": 1784,
-    "height": 1249,
-    "base": "/images/optimized/eixo-oratorio/fachadas-comparativo",
+    "base": "/images/optimized/eixo-oratorio/galeria-expositiva",
     "widths": [
       640,
       1080,
       1600,
-      1784
+      1774
     ]
   },
-  "/images/projects/eixo-oratorio/implantacao-vista-aerea.jpg": {
-    "width": 1543,
+  "/images/projects/eixo-oratorio/galeria-terreo-passeio.png": {
+    "width": 1774,
     "height": 887,
-    "base": "/images/optimized/eixo-oratorio/implantacao-vista-aerea",
+    "base": "/images/optimized/eixo-oratorio/galeria-terreo-passeio",
     "widths": [
       640,
       1080,
-      1543
+      1600,
+      1774
     ]
   },
   "/images/projects/eixo-oratorio/legenda-tipologias-apartamento.jpg": {
@@ -391,16 +343,6 @@
       1600
     ]
   },
-  "/images/projects/eixo-oratorio/passagem-publica-terreo.jpg": {
-    "width": 1600,
-    "height": 800,
-    "base": "/images/optimized/eixo-oratorio/passagem-publica-terreo",
-    "widths": [
-      640,
-      1080,
-      1600
-    ]
-  },
   "/images/projects/eixo-oratorio/planta-coberturas.jpg": {
     "width": 2400,
     "height": 1607,
@@ -478,46 +420,94 @@
       2400
     ]
   },
-  "/images/projects/eixo-oratorio/praca-acesso-paisagismo.jpg": {
-    "width": 1797,
-    "height": 1290,
-    "base": "/images/optimized/eixo-oratorio/praca-acesso-paisagismo",
+  "/images/projects/eixo-oratorio/praca-niveis-monotrilho.png": {
+    "width": 1774,
+    "height": 887,
+    "base": "/images/optimized/eixo-oratorio/praca-niveis-monotrilho",
     "widths": [
       640,
       1080,
       1600,
-      1797
+      1774
     ]
   },
-  "/images/projects/eixo-oratorio/vista-aerea-metro-alternativa.jpg": {
-    "width": 1796,
-    "height": 1196,
-    "base": "/images/optimized/eixo-oratorio/vista-aerea-metro-alternativa",
+  "/images/projects/eixo-oratorio/torre-fachada-vertical-a.jpg": {
+    "width": 1197,
+    "height": 1789,
+    "base": "/images/optimized/eixo-oratorio/torre-fachada-vertical-a",
+    "widths": [
+      640,
+      1080,
+      1197
+    ]
+  },
+  "/images/projects/eixo-oratorio/torre-fachada-vertical-b.jpg": {
+    "width": 1197,
+    "height": 1789,
+    "base": "/images/optimized/eixo-oratorio/torre-fachada-vertical-b",
+    "widths": [
+      640,
+      1080,
+      1197
+    ]
+  },
+  "/images/projects/eixo-oratorio/torre-residencial-embasamento.png": {
+    "width": 1223,
+    "height": 1286,
+    "base": "/images/optimized/eixo-oratorio/torre-residencial-embasamento",
+    "widths": [
+      640,
+      1080,
+      1223
+    ]
+  },
+  "/images/projects/eixo-oratorio/varanda-vista-cidade.png": {
+    "width": 1024,
+    "height": 1536,
+    "base": "/images/optimized/eixo-oratorio/varanda-vista-cidade",
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "/images/projects/eixo-oratorio/vista-superior-conjunto.png": {
+    "width": 1774,
+    "height": 887,
+    "base": "/images/optimized/eixo-oratorio/vista-superior-conjunto",
     "widths": [
       640,
       1080,
       1600,
-      1796
+      1774
     ]
   },
-  "/images/projects/eixo-oratorio/vista-aerea-torres-contexto.jpg": {
-    "width": 1190,
-    "height": 1249,
-    "base": "/images/optimized/eixo-oratorio/vista-aerea-torres-contexto",
+  "/images/projects/eixo-oratorio/vista-torres-jardins-avenida.png": {
+    "width": 1774,
+    "height": 887,
+    "base": "/images/optimized/eixo-oratorio/vista-torres-jardins-avenida",
     "widths": [
       640,
       1080,
-      1190
+      1600,
+      1774
     ]
   },
-  "/images/projects/eixo-oratorio/vista-aerea-torres-metro.jpg": {
-    "width": 1600,
-    "height": 800,
-    "base": "/images/optimized/eixo-oratorio/vista-aerea-torres-metro",
+  "/images/pages/sobre-mim/retrato-maquete.jpg": {
+    "width": 960,
+    "height": 1280,
+    "base": "/images/optimized/pages-sobre-mim/retrato-maquete",
     "widths": [
       640,
-      1080,
-      1600
+      960
+    ]
+  },
+  "/images/pages/sobre-mim/retrato-parque.jpg": {
+    "width": 960,
+    "height": 1280,
+    "base": "/images/optimized/pages-sobre-mim/retrato-parque",
+    "widths": [
+      640,
+      960
     ]
   }
 }

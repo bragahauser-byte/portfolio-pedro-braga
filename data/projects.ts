@@ -10,15 +10,17 @@
 // à vontade, reescrever nunca.
 
 /**
- * Como as imagens de uma seção se compõem no grid de 12 colunas:
- * - "full": largura total, proporção natural da imagem (nunca corta).
- * - "panorama": largura total, recorte 21:9 (só para fotos/renders).
- * - "pair": duas imagens lado a lado, 3:2, colunas 1–6 e 7–12.
- * - "offset-left": horizontal nas colunas 1–8, proporção natural.
- * - "offset-right": vertical 3:4 nas colunas 7–12 (recorte com `focal`).
+ * Como as imagens de uma seção se compõem no grid de 12 colunas — sempre
+ * na proporção natural do arquivo, nunca recortadas (posições em
+ * IMAGE_COLUMNS, components/Grid.tsx):
+ * - "full": colunas 1–12.
+ * - "pair": duas imagens lado a lado, colunas 1–6 e 7–12.
+ * - "offset-left": colunas 1–8.
+ * - "offset-text": colunas 5–12, alinhada com a coluna da tipografia.
+ * - "offset-right": colunas 7–12 (boa para verticais).
  * No mobile tudo vira uma coluna, de borda a borda.
  */
-export type ImageLayout = "full" | "pair" | "offset-left" | "offset-right" | "panorama";
+export type ImageLayout = "full" | "pair" | "offset-left" | "offset-text" | "offset-right";
 
 export type ProjectImage = {
   src: string;
@@ -172,17 +174,10 @@ export const projects: Project[] = [
         alt: "Implantação do modelo 3D vista de cima, com o conjunto, a praça central e a linha do monotrilho",
       },
     ],
-    // TODO: implantacao-vista-aerea.jpg é idêntico byte a byte à capa
-    // (fachada-capa-conjunto-aereo.jpg) — fica fora da diagramação para não
-    // repetir a mesma imagem. O arquivo continua na pasta.
     opening: [
       {
-        src: `${EIXO}/vista-aerea-torres-metro.jpg`,
-        alt: "Vista frontal das duas torres a partir da avenida, com o embasamento comercial e o acesso marcado em verde",
-      },
-      {
-        src: `${EIXO}/fachada-rua-diurna.jpg`,
-        alt: "Vista diurna da escadaria e das rampas ajardinadas que vencem o desnível entre a avenida e a galeria",
+        src: `${EIXO}/vista-torres-jardins-avenida.png`,
+        alt: "Vista frontal das duas torres a partir da avenida, sobre o embasamento comercial com jardins e o acesso marcado em verde",
       },
     ],
     sections: [
@@ -191,12 +186,11 @@ export const projects: Project[] = [
         body: "O Eixo Oratório nasce de uma praça central que articula o fluxo de pedestres entre as avenidas Oratório e Anhaia Mello. O projeto amplia os espaços coletivos do bairro, integrando comércio, serviços e moradia em um só percurso urbano.",
         media: [
           {
-            layout: "panorama",
+            layout: "full",
             images: [
               {
-                src: `${EIXO}/cobertura-vista-aerea.jpg`,
-                alt: "Vista aérea vertical do conjunto, com as coberturas ajardinadas, o entorno de casas e a via elevada da estação",
-                focal: "50% 45%",
+                src: `${EIXO}/vista-superior-conjunto.png`,
+                alt: "Vista superior do conjunto: as coberturas, os pátios ajardinados e a praça central entre a via elevada do monotrilho e as ruas do bairro",
               },
             ],
           },
@@ -210,18 +204,17 @@ export const projects: Project[] = [
             layout: "offset-left",
             images: [
               {
-                src: `${EIXO}/praca-acesso-paisagismo.jpg`,
-                alt: "Praça de acesso com escadaria, rampas e canteiros ajardinados junto à base do edifício",
+                src: `${EIXO}/praca-niveis-monotrilho.png`,
+                alt: "Praça em níveis ao entardecer, com escadarias, rampas e canteiros entre a avenida sob o monotrilho e a base do edifício",
               },
             ],
           },
           {
-            layout: "offset-right",
+            layout: "offset-text",
             images: [
               {
-                src: `${EIXO}/fachada-rua-angulo-alternativo.jpg`,
+                src: `${EIXO}/galeria-terreo-passeio.png`,
                 alt: "Galeria coberta do térreo com pessoas circulando entre árvores e bancos, e a escada verde de acesso ao fundo",
-                focal: "38% 50%",
               },
             ],
           },
@@ -235,11 +228,11 @@ export const projects: Project[] = [
         body: "Catorze lojas de diferentes dimensões ocupam o térreo, entre barbearia, loja de roupas, minimercado e lanchonetes. Um bicicletário para 200 bicicletas dialoga com a ciclovia da Avenida Anhaia Mello, tornando a galeria também um ponto de parada para ciclistas.",
         media: [
           {
-            layout: "offset-left",
+            layout: "offset-right",
             images: [
               {
-                src: `${EIXO}/vista-aerea-torres-contexto.jpg`,
-                alt: "Vista da rua com as torres residenciais e as lojas do térreo comercial abertas para a calçada",
+                src: `${EIXO}/torre-residencial-embasamento.png`,
+                alt: "Vista da rua ao fim de tarde, com as torres residenciais e as lojas envidraçadas do térreo comercial abertas para a calçada",
               },
             ],
           },
@@ -248,15 +241,17 @@ export const projects: Project[] = [
       {
         title: "A fachada norte",
         body: "Vãos amplos garantem ventilação cruzada, luz natural e visibilidade entre o interior e o espaço público. O setor recebe ainda eventos temporários, como feiras e atividades comunitárias, reforçando o caráter aberto do projeto.",
-        // fachadas-comparativo.jpg já é um comparativo de 2 vistas num só
-        // arquivo — sempre "full", na proporção natural, sem recorte.
         media: [
           {
-            layout: "full",
+            layout: "pair",
             images: [
               {
-                src: `${EIXO}/fachadas-comparativo.jpg`,
-                alt: "Comparativo de duas vistas das fachadas das torres, lado a lado",
+                src: `${EIXO}/torre-fachada-vertical-a.jpg`,
+                alt: "Fachada de uma das torres vista de baixo, com as varandas, os painéis em tom terracota e a vegetação nos balcões",
+              },
+              {
+                src: `${EIXO}/torre-fachada-vertical-b.jpg`,
+                alt: "Quina de uma das torres vista de baixo contra o céu, com o ritmo das varandas e dos painéis coloridos da fachada",
               },
             ],
           },
@@ -267,12 +262,11 @@ export const projects: Project[] = [
         body: "Além do térreo comercial, o multifuncional reúne escritórios, coworking, auditório, espaços expositivos e ambientes multiuso. No primeiro pavimento, uma academia e uma livraria ancoram áreas flexíveis para exposições e apresentações artísticas.",
         media: [
           {
-            layout: "offset-right",
+            layout: "offset-left",
             images: [
               {
-                src: `${EIXO}/passagem-publica-terreo.jpg`,
+                src: `${EIXO}/galeria-expositiva.png`,
                 alt: "Espaço expositivo amplo, com obras nas paredes, bancos e visitantes, aberto para a vegetação",
-                focal: "55% 50%",
               },
             ],
           },
@@ -283,11 +277,11 @@ export const projects: Project[] = [
         body: "Inserido em um entorno predominantemente residencial e com baixa diversidade comercial, o projeto propõe maior ênfase em comércio e serviços, consolidando-se como um polo de atividades para a região.",
         media: [
           {
-            layout: "full",
+            layout: "offset-right",
             images: [
               {
-                src: `${EIXO}/vista-aerea-metro-alternativa.jpg`,
-                alt: "Vista aérea das duas torres sobre o embasamento comercial, ao lado da via elevada da Estação Oratório",
+                src: `${EIXO}/varanda-vista-cidade.png`,
+                alt: "Varanda de um apartamento ao sol, com poltrona e plantas, olhando para os telhados do bairro e os prédios ao longe",
               },
             ],
           },
@@ -440,7 +434,7 @@ export const projects: Project[] = [
     opening: [
       {
         src: `${GJ}/spa-pergolado-noturno.jpg`,
-        alt: "Deck com spa, cadeira suspensa e pergolado metálico iluminados à noite, com a sala de jogos ao fundo",
+        alt: "Deck com hidromassagem, poltrona suspensa e pergolado metálico iluminados à noite, com a cozinha e a sala de jogos atrás do vidro",
       },
     ],
     sections: [
@@ -454,7 +448,6 @@ export const projects: Project[] = [
               {
                 src: `${GJ}/cozinha-ilha-detalhe.jpg`,
                 alt: "Cozinha com ilha em madeira, banquetas pretas e prateleiras iluminadas, com a mesa de bilhar em primeiro plano",
-                focal: "42% 50%",
               },
               {
                 src: `${GJ}/cozinha-sala-de-jogos.jpg`,
@@ -469,11 +462,11 @@ export const projects: Project[] = [
         body: "A linguagem contemporânea incorpora referências industriais por meio das estruturas metálicas, esquadrias e elementos em preto, equilibradas pela presença da madeira, da vegetação e de uma iluminação predominantemente quente. O paisagismo participa dos ambientes e contribui para tornar o conjunto mais leve e convidativo — mais do que uma nova função para o quintal, um espaço de permanência.",
         media: [
           {
-            layout: "full",
+            layout: "offset-text",
             images: [
               {
-                src: `${GJ}/lounge-spa-fogueira.jpg`,
-                alt: "Lounge externo com fogueira, spa em deck de madeira e iluminação quente nas paredes",
+                src: `${GJ}/varanda-lounge-cozinha.jpg`,
+                alt: "Lounge externo à noite, com sofá, plantas iluminadas e fogueira diante da cozinha aberta, e a borda da hidromassagem em primeiro plano",
               },
             ],
           },

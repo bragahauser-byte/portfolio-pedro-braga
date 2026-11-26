@@ -4,11 +4,14 @@
 
 export const EASE_EXPO_OUT = [0.22, 1, 0.36, 1] as const;
 
+/** Curva suave e simétrica dos fades de imagem (surgem do branco). */
+export const EASE_SOFT = [0.25, 0.1, 0.25, 1] as const;
+
 export const DURATION = {
   /** Fades de parágrafo, legendas. */
   fade: 0.7,
-  /** Reveal de imagem (clip-path + scale). */
-  reveal: 1.1,
+  /** Fade de imagem surgindo do branco — lento e leve. */
+  image: 1.6,
   /** Linhas de título. */
   line: 0.9,
   /** Count-up dos números. */
@@ -24,11 +27,5 @@ export const DURATION = {
 /** Atraso entre linhas de um título. */
 export const LINE_STAGGER = 0.06;
 
-/** Deslocamento do parágrafo no fade de entrada. */
-export const FADE_Y = 12;
-
-/** Escala inicial da imagem no reveal (1.08 → 1). */
-export const REVEAL_SCALE = 1.08;
-
-/** Amplitude do parallax das imagens grandes (±7%). */
-export const PARALLAX_RANGE = 7;
+/** Deslocamento do parágrafo no fade de entrada (sutil). */
+export const FADE_Y = 8;

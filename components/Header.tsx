@@ -3,7 +3,7 @@
 import { MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { normalizePathname } from "@/lib/paths";
-import { Grid } from "./Grid";
+import { Grid, NAV_COLUMNS } from "./Grid";
 import { TransitionLink, usePageTransition } from "./providers/PageTransition";
 import { scrollToElement } from "./providers/SmoothScroll";
 
@@ -13,8 +13,10 @@ import { scrollToElement } from "./providers/SmoothScroll";
  * (a Home e as páginas de projeto contam como "Pedro Braga").
  *
  * Fica fixo no topo com fundo branco enquanto a página rola, para a
- * navegação estar sempre à mão. É a única faixa fora da coluna da
- * tipografia: usa as margens do grid, alinhado com o rodapé.
+ * navegação estar sempre à mão. Cada link começa numa coluna, como na
+ * Idea Zarvos: o nome na 1, "Sobre mim" na coluna da tipografia (5 no
+ * desktop, 3 no tablet e no mobile) e "Contato" duas colunas depois — as
+ * mesmas posições do rodapé (NAV_COLUMNS, Grid.tsx).
  */
 export function Header() {
   const pathname = normalizePathname(usePathname());
@@ -34,19 +36,21 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-paper py-4 md:py-6">
-      <Grid as="nav" aria-label="Principal">
-        <div className="col-span-full flex items-center justify-between">
+      <Grid as="nav" aria-label="Principal" className="items-center">
+        <div className={NAV_COLUMNS[0]}>
           <TransitionLink href="/" className={`${base} font-medium ${isSobre ? inactive : active}`}>
             Pedro Braga
           </TransitionLink>
-          <div className="flex items-center gap-5 md:gap-10">
-            <TransitionLink href="/sobre-mim" className={`${base} ${isSobre ? active : inactive}`}>
-              Sobre mim
-            </TransitionLink>
-            <a href="#contato" onClick={handleContato} className={`${base} ${inactive}`}>
-              Contato
-            </a>
-          </div>
+        </div>
+        <div className={NAV_COLUMNS[1]}>
+          <TransitionLink href="/sobre-mim" className={`${base} whitespace-nowrap ${isSobre ? active : inactive}`}>
+            Sobre mim
+          </TransitionLink>
+        </div>
+        <div className={NAV_COLUMNS[2]}>
+          <a href="#contato" onClick={handleContato} className={`${base} ${inactive}`}>
+            Contato
+          </a>
         </div>
       </Grid>
     </header>

@@ -1,97 +1,52 @@
-import { Grid, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, IMAGE_COLUMNS, MEDIA_GAP, MEDIA_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
 import type { ImageLayout, ProjectSection as SectionData, SectionMedia } from "@/data/projects";
 
+// `sizes` generoso: sempre a variante que cobre a tela retina inteira.
 const SIZES: Record<ImageLayout, string> = {
-  full: "(min-width: 768px) calc(100vw - 80px), 100vw",
-  panorama: "(min-width: 768px) calc(100vw - 80px), 100vw",
-  "offset-left": "(min-width: 1280px) 60vw, (min-width: 768px) 75vw, 100vw",
-  "offset-right": "(min-width: 1280px) 45vw, (min-width: 768px) 62vw, 100vw",
-  pair: "(min-width: 768px) 48vw, 100vw",
+  full: "100vw",
+  "offset-left": "(min-width: 768px) 75vw, 100vw",
+  "offset-text": "(min-width: 768px) 75vw, 100vw",
+  "offset-right": "(min-width: 768px) 50vw, 100vw",
+  pair: "(min-width: 768px) 50vw, 100vw",
 };
 
 /**
- * Composições de imagem — as únicas peças que mudam de posição no grid
- * (posições medidas na referência, 12 colunas):
- * - full / panorama: colunas 1–12
- * - offset-left: colunas 1–8, proporção natural
- * - offset-right: colunas 7–12, vertical 3:4
- * - pair: colunas 1–6 e 7–12, 3:2
+ * Composições de imagem, todas na proporção natural do arquivo (nada é
+ * cortado) e nas posições fixas de IMAGE_COLUMNS (Grid.tsx).
  */
 function MediaBlock({ media }: { media: SectionMedia }) {
-  const [first, second] = media.images;
+  const images = media.layout === "pair" ? media.images.slice(0, 2) : media.images.slice(0, 1);
+  const columns = media.layout === "pair" ? IMAGE_COLUMNS.half : IMAGE_COLUMNS[media.layout];
 
-  switch (media.layout) {
-    case "full":
-    case "panorama":
-      return (
-        <Grid>
-          <RevealImage
-            src={first.src}
-            alt={first.alt}
-            focal={first.focal}
-            aspect={media.layout === "panorama" ? "21/9" : undefined}
-            sizes={SIZES[media.layout]}
-            parallax
-            className="mobile-bleed col-span-full"
-          />
-        </Grid>
-      );
-    case "offset-left":
-      return (
-        <Grid>
-          <RevealImage
-            src={first.src}
-            alt={first.alt}
-            focal={first.focal}
-            sizes={SIZES["offset-left"]}
-            className="mobile-bleed col-span-full md:col-span-6 xl:col-span-8"
-          />
-        </Grid>
-      );
-    case "offset-right":
-      return (
-        <Grid>
-          <RevealImage
-            src={first.src}
-            alt={first.alt}
-            focal={first.focal}
-            aspect="3/4"
-            sizes={SIZES["offset-right"]}
-            className="mobile-bleed col-span-full md:col-span-5 md:col-start-4 xl:col-span-6 xl:col-start-7"
-          />
-        </Grid>
-      );
-    case "pair":
-      return (
-        <Grid className="gap-y-gutter">
-          {[first, second].filter(Boolean).map((image) => (
-            <RevealImage
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              focal={image.focal}
-              aspect="3/2"
-              sizes={SIZES.pair}
-              className="mobile-bleed col-span-full md:col-span-4 xl:col-span-6"
-            />
-          ))}
-        </Grid>
-      );
-  }
+  return (
+    <Grid className="items-start gap-y-gutter">
+      {images.map((image) => (
+        <RevealImage
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          focal={image.focal}
+          sizes={SIZES[media.layout]}
+          className={`mobile-bleed ${columns}`}
+        />
+      ))}
+    </Grid>
+  );
 }
 
 /**
- * Bloco do corpo do projeto: título de seção (24/32) e parágrafo em lead
- * (32/40 no desktop) na coluna da tipografia, seguidos das imagens da seção.
- * Ritmo vertical medido na referência: 160px entre imagem e texto.
+ * Bloco do corpo do projeto: título de seção (24/32, Medium) e parágrafo em
+ * lead (32/40 no desktop, Book) na coluna da tipografia, seguidos das
+ * imagens da seção. Respiros: SECTION_SPACE antes do bloco, MEDIA_SPACE
+ * entre texto e imagens, MEDIA_GAP entre composições.
  */
 export function ProjectSection({ section }: { section: SectionData }) {
   const media = section.media ?? [];
 
   return (
-    <section className="pt-20 md:pt-30 xl:pt-40">
+    <section className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 className="text-balance text-20 md:text-24">{section.title}</h2>
@@ -100,7 +55,7 @@ export function ProjectSection({ section }: { section: SectionData }) {
       </Grid>
 
       {media.length > 0 && (
-        <div className="mt-16 flex flex-col gap-16 md:mt-30 md:gap-30 xl:mt-40 xl:gap-40">
+        <div className={`${MEDIA_SPACE} flex flex-col ${MEDIA_GAP}`}>
           {media.map((block) => (
             <MediaBlock key={block.images.map((image) => image.src).join("|")} media={block} />
           ))}

@@ -1,3 +1,4 @@
+import { IMAGE_COLUMNS } from "@/components/Grid";
 import { RevealImage } from "@/components/motion/RevealImage";
 import { TransitionLink } from "@/components/providers/PageTransition";
 import type { Project } from "@/data/projects";
@@ -12,7 +13,7 @@ export function ProjectFeature({ project, index }: { project: Project; index: nu
   const href = `/projetos/${project.slug}`;
 
   return (
-    <article className="col-span-full">
+    <article className={IMAGE_COLUMNS.full}>
       <TransitionLink
         href={href}
         aria-label={`Ver projeto: ${project.title}`}
@@ -25,8 +26,7 @@ export function ProjectFeature({ project, index }: { project: Project; index: nu
               alt={project.hero.alt}
               focal={project.hero.focal}
               priority={index === 0}
-              parallax={index > 0}
-              sizes="(min-width: 768px) calc(100vw - 80px), 100vw"
+              sizes="100vw"
             />
           </span>
         </span>

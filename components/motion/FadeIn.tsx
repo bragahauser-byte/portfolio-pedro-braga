@@ -1,12 +1,17 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ReactNode, useRef } from "react";
+import { useIntroDone } from "@/lib/intro";
 import { DURATION, EASE_EXPO_OUT, FADE_Y } from "@/lib/motion";
 
 const TAGS = { div: motion.div, p: motion.p, span: motion.span, li: motion.li, dl: motion.dl } as const;
 
-/** Fade + y 12px ao entrar na tela (uma vez). Reduced motion: só o fade. */
+/**
+ * Fade + y 8px ao entrar na tela (uma vez). `immediate`: no carregamento,
+ * sem esperar a rolagem. Tudo espera a abertura da primeira visita
+ * terminar. Reduced motion: só o fade.
+ */
 export function FadeIn({
   children,
   as = "div",
@@ -20,27 +25,22 @@ export function FadeIn({
   delay?: number;
   immediate?: boolean;
 }) {
+  const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  const introDone = useIntroDone();
+  const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
   const MotionTag = TAGS[as];
-  const hidden = { opacity: 0, y: reducedMotion ? 0 : FADE_Y };
-  const visible = { opacity: 1, y: 0 };
-  const transition = {
-    duration: reducedMotion ? DURATION.reduced : DURATION.fade,
-    ease: EASE_EXPO_OUT,
-    delay,
-  };
+  const shown = introDone && (immediate || inView);
 
-  return immediate ? (
-    <MotionTag data-motion className={className} initial={hidden} animate={visible} transition={transition}>
-      {children}
-    </MotionTag>
-  ) : (
+  return (
     <MotionTag
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- o ref serve a qualquer uma das tags
+      ref={ref as any}
+      data-motion
       className={className}
-      initial={hidden}
-      whileInView={visible}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={transition}
+      initial={{ opacity: 0, y: reducedMotion ? 0 : FADE_Y }}
+      animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: reducedMotion ? 0 : FADE_Y }}
+      transition={{ duration: reducedMotion ? DURATION.reduced : DURATION.fade, ease: EASE_EXPO_OUT, delay }}
     >
       {children}
     </MotionTag>

@@ -10,7 +10,7 @@ da fotografia.
 
 - [Next.js 14](https://nextjs.org/) (App Router) + TypeScript, `output: "export"` (site estático)
 - [Tailwind CSS](https://tailwindcss.com/): tokens de tipografia, cor e espaçamento em `tailwind.config.ts`
-- [Framer Motion](https://www.framer.com/motion/): reveals, parallax, count-up e cortina entre páginas
+- [Framer Motion](https://www.framer.com/motion/): abertura da primeira visita, fades, count-up e cortina entre páginas
 - [Lenis](https://lenis.darkroom.engineering/): smooth scroll (desligado com `prefers-reduced-motion`)
 - PP Neue Montreal (Book 400 no texto, Medium 500 em títulos, Bold 700 se precisar) via `next/font/local`, em `app/fonts/`
 - [sharp](https://sharp.pixelplumbing.com/) (dev): gera as imagens responsivas
@@ -34,7 +34,7 @@ Todo push na `main` dispara `.github/workflows/deploy.yml`, que builda e publica
 
 ```
 /app
-  layout.tsx               fonte, Lenis, cortina de transição, overlay do grid (dev)
+  layout.tsx               fonte, abertura, Lenis, cortina de transição, overlay do grid (dev)
   page.tsx                 Home
   projetos/[slug]/page.tsx página de projeto (gerada para cada item de data/projects.ts)
   sobre-mim/page.tsx       Sobre mim
@@ -42,7 +42,7 @@ Todo push na `main` dispara `.github/workflows/deploy.yml`, que builda e publica
 /components
   Grid.tsx                 grid 12/8/4 colunas (obrigatório em toda página)
   Header.tsx / Footer.tsx
-  providers/               SmoothScroll (Lenis) e PageTransition (cortina + TransitionLink)
+  providers/               Intro (abertura), SmoothScroll (Lenis) e PageTransition (cortina + TransitionLink)
   motion/                  RevealImage, SplitLines, FadeIn, CountUp
   media/Picture.tsx        <picture> com AVIF/WebP responsivos + width/height reais
   home/  project/  about/  blocos de cada página
@@ -52,6 +52,7 @@ Todo push na `main` dispara `.github/workflows/deploy.yml`, que builda e publica
   image-manifest.json      gerado por `npm run images`
 /lib
   motion.ts                easing e durações (fonte única)
+  intro.ts                 quando a abertura toca (1ª página de cada aba) e quando termina
   seo.ts                   metadata, Open Graph e JSON-LD
   contact.ts               e-mail e redes
 /scripts
@@ -73,8 +74,22 @@ a 3 no tablet, a margem no mobile (`TEXT_COLUMN` / `TEXT_COLUMN_WIDE` em
 `components/Grid.tsx`). Só as imagens mudam de posição. Valores medidos nas
 referências da Idea Zarvos.
 
-**Tamanhos:** 12, 14, 16, 20, 24, 28, 32, 40, 56, 80 e 120px (classes `text-12`…`text-120`),
-um peso só (Regular). Entrelinhas e espaçamentos sempre em múltiplos de 4.
+**Imagens:** só nas posições de `IMAGE_COLUMNS` (full 1–12, offset-left 1–8,
+offset-text 5–12, offset-right 7–12, half 1–6 / 7–12), sempre na proporção
+natural do arquivo. Entram com um fade lento, surgindo do branco.
+
+**Ritmo vertical:** `SECTION_SPACE` (120 / 180 / 240px) entre blocos,
+`HEADING_SPACE` do título ao conteúdo, `MEDIA_SPACE` do texto às imagens e
+`MEDIA_GAP` entre composições — todos em `components/Grid.tsx`.
+
+**Tamanhos:** 12, 14, 16, 20, 24, 28, 32, 40, 56, 80 e 120px (classes `text-12`…`text-120`).
+Títulos grandes em Book, títulos de seção e rótulos em Medium, texto corrido em
+Book. Entrelinhas e espaçamentos sempre em múltiplos de 4.
+
+**Qualidade das imagens:** `npm run images` mantém a resolução original (a
+maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
+4:4:4, WebP q100). Fotos novas entram em `public/images/projects/<slug>/` ou
+`public/images/pages/<página>/`.
 **Cores:** texto #000, secundário #999, fios #EEE.
 
 ## Adicionando um projeto

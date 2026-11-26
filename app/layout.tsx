@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { GridOverlay } from "@/components/dev/GridOverlay";
+import { Intro } from "@/components/providers/Intro";
 import { PageTransition } from "@/components/providers/PageTransition";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { INTRO_HEAD_SCRIPT } from "@/lib/intro";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
 // PP Neue Montreal: Book (400) no texto corrido, Medium (500) em títulos,
@@ -37,14 +39,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={neueMontreal.variable}>
+    <html lang="pt-BR" className={neueMontreal.variable} suppressHydrationWarning>
+      <head>
+        {/* Decide antes do primeiro paint se a abertura toca (lib/intro.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
+      </head>
       <body className="font-sans font-normal text-ink">
         {/* schema.org/Person fica na Home (app/page.tsx) — descreve quem o
             site apresenta, não cada página. */}
         {/* Sem JavaScript, nada fica preso no estado inicial das animações. */}
         <noscript>
-          <style>{"[data-motion]{clip-path:none!important;opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-motion]{clip-path:none!important;opacity:1!important;transform:none!important}#pb-intro{display:none!important}"}</style>
         </noscript>
+        <Intro />
         <SmoothScroll />
         <PageTransition>{children}</PageTransition>
         {process.env.NODE_ENV === "development" && <GridOverlay />}

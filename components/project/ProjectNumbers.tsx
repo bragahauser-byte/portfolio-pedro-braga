@@ -1,4 +1,4 @@
-import { Grid, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, HEADING_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
 import { CountUp } from "@/components/motion/CountUp";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { ProjectNumber } from "@/data/projects";
@@ -29,7 +29,7 @@ export function ProjectNumbers({ numbers }: { numbers: ProjectNumber[] }) {
   const xl = XL_POSITIONS[numbers.length] ?? [];
 
   return (
-    <section aria-labelledby="numeros" className="pt-20 md:pt-30 xl:pt-45">
+    <section aria-labelledby="numeros" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="numeros" className="text-20 md:text-24">
@@ -37,7 +37,7 @@ export function ProjectNumbers({ numbers }: { numbers: ProjectNumber[] }) {
           </h2>
         </FadeIn>
       </Grid>
-      <Grid as="dl" className="mt-12 gap-y-12 md:mt-16 xl:mt-28 xl:gap-y-20">
+      <Grid as="dl" className={`${HEADING_SPACE} gap-y-12 xl:gap-y-20`}>
         {numbers.map((number, index) => (
           <FadeIn
             key={number.label}

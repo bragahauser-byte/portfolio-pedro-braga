@@ -1,4 +1,4 @@
-import { Grid, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
+import { Grid, HEADING_SPACE, IMAGE_COLUMNS, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
 import { Picture } from "@/components/media/Picture";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { SplitLines } from "@/components/motion/SplitLines";
@@ -14,7 +14,7 @@ export function ProjectClosing({ others, next }: { others: Project[]; next: Proj
   return (
     <section
       aria-labelledby="outros"
-      className="theme-dark mt-20 bg-night pt-20 text-paper md:mt-30 md:pt-30 xl:mt-45 xl:pt-40"
+      className="theme-dark mt-30 bg-night pt-30 text-paper md:mt-45 md:pt-45 xl:mt-60 xl:pt-60"
     >
       {/* TODO: a referência tem um subtítulo pequeno sob este título — não
           há texto para ele nos dados; incluir quando o Pedro definir. */}
@@ -26,19 +26,19 @@ export function ProjectClosing({ others, next }: { others: Project[]; next: Proj
         </FadeIn>
       </Grid>
 
-      <Grid className="mt-12 gap-y-12 md:mt-16">
+      <Grid className={`${HEADING_SPACE} gap-y-12`}>
         {others.map((project) => (
           <TransitionLink
             key={project.slug}
             href={`/projetos/${project.slug}`}
-            className="group focus-ring col-span-full md:col-span-4 xl:col-span-6"
+            className={`group focus-ring ${IMAGE_COLUMNS.half}`}
           >
             <span className="block aspect-[3/2] overflow-hidden">
               <Picture
                 src={project.hero.src}
                 alt={project.hero.alt}
                 focal={project.hero.focal}
-                sizes="(min-width: 768px) 48vw, 100vw"
+                sizes="(min-width: 768px) 50vw, 100vw"
                 imgClassName="transition-transform duration-[1200ms] ease-expo-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </span>
@@ -50,13 +50,13 @@ export function ProjectClosing({ others, next }: { others: Project[]; next: Proj
         ))}
       </Grid>
 
-      <Grid className="pt-20 md:pt-30 xl:pt-40">
+      <Grid className="pt-30 md:pt-45 xl:pt-60">
         <TransitionLink href={`/projetos/${next.slug}`} className={`group focus-ring ${TEXT_COLUMN_WIDE} block`}>
           <span className="block text-14 text-muted">Próximo projeto</span>
           <SplitLines
             as="span"
             text={next.title}
-            className="link-underline mt-4 block text-balance text-40 md:text-80 xl:text-120"
+            className="link-underline mt-4 block text-balance text-40 font-normal md:text-80 xl:text-120"
           />
         </TransitionLink>
       </Grid>

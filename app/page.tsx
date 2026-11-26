@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { Grid, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
 import { Header } from "@/components/Header";
 import { ProjectFeature } from "@/components/home/ProjectFeature";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -22,7 +22,7 @@ export default function HomePage() {
 
       <main>
         {/* Frase de apresentação — o <h1> da página. */}
-        <section className="pb-20 pt-20 md:pb-30 md:pt-24 xl:pb-40 xl:pt-28">
+        <section className="pt-20 md:pt-24 xl:pt-28">
           <Grid>
             <FadeIn immediate delay={0.1} className={TEXT_COLUMN}>
               <h1 className="max-w-text text-pretty text-24 md:text-32 xl:text-40-text">
@@ -41,8 +41,8 @@ export default function HomePage() {
           </Grid>
         </section>
 
-        <section id="projetos" aria-label="Projetos" className="scroll-mt-24 pb-20 md:pb-30 xl:pb-40">
-          <Grid className="gap-y-20 md:gap-y-30 xl:gap-y-40">
+        <section id="projetos" aria-label="Projetos" className={`scroll-mt-24 ${SECTION_SPACE} pb-30 md:pb-45 xl:pb-60`}>
+          <Grid className="gap-y-30 md:gap-y-45 xl:gap-y-60">
             {sortedProjects.map((project, index) => (
               <ProjectFeature key={project.slug} project={project} index={index} />
             ))}

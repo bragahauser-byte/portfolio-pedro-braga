@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Grid, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
+import { Grid, HEADING_SPACE, SECTION_SPACE, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { Project } from "@/data/projects";
 
@@ -21,14 +21,14 @@ export function ProjectSpecs({ project }: { project: Project }) {
   const { specs, software, credits } = project;
 
   return (
-    <section aria-labelledby="ficha" className="pt-20 md:pt-30 xl:pt-40">
+    <section aria-labelledby="ficha" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="ficha" className="text-20 md:text-24">
             Ficha técnica
           </h2>
         </FadeIn>
-        <dl className={`${TEXT_COLUMN_WIDE} mt-12 border-b border-rule xl:mt-16`}>
+        <dl className={`${TEXT_COLUMN_WIDE} ${HEADING_SPACE} border-b border-rule`}>
           {specs.map((spec) => (
             <Row key={spec.label} label={spec.label}>
               {spec.value}

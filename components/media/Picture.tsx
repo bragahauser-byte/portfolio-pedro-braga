@@ -1,5 +1,5 @@
 /// <reference types="react-dom/canary" />
-import { CSSProperties } from "react";
+import { CSSProperties, Ref } from "react";
 import { preload } from "react-dom";
 import manifest from "@/data/image-manifest.json";
 import { withBasePath } from "@/lib/paths";
@@ -37,6 +37,8 @@ export function Picture({
   className = "",
   imgClassName = "",
   style,
+  imgRef,
+  onLoad,
 }: {
   src: string;
   alt: string;
@@ -47,6 +49,8 @@ export function Picture({
   className?: string;
   imgClassName?: string;
   style?: CSSProperties;
+  imgRef?: Ref<HTMLImageElement>;
+  onLoad?: () => void;
 }) {
   const entry = entries[src];
   const { width, height } = getImageSize(src);
@@ -67,6 +71,8 @@ export function Picture({
       {entry && <source type="image/webp" srcSet={srcSet(entry, "webp")} sizes={sizes} />}
       {/* eslint-disable-next-line @next/next/no-img-element -- static export: as variantes vêm do script de imagens, não do next/image */}
       <img
+        ref={imgRef}
+        onLoad={onLoad}
         src={withBasePath(src)}
         alt={alt}
         width={width}

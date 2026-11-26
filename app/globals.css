@@ -176,10 +176,16 @@ html.lenis body {
   }
 }
 
-/* PP Neue Montreal: títulos e rótulos em Medium, texto corrido em Book. */
-h1,
+/* PP Neue Montreal, como nas referências: títulos de exibição grandes em
+   Book (o peso vem do tamanho), rótulos e títulos de seção em Medium,
+   texto corrido em Book. */
 h2,
 h3,
 dt {
   font-weight: 500;
+}
+
+/* Abertura: escondida já no primeiro paint quando não vai tocar. */
+html[data-intro="skip"] #pb-intro {
+  display: none;
 }
