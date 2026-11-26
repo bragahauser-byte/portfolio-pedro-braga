@@ -13,15 +13,15 @@
  * Como as imagens de uma seção se compõem no grid de 12 colunas (posições
  * em IMAGE_COLUMNS, components/Grid.tsx). Toda imagem divide pelo menos
  * uma borda com o texto, que ocupa as colunas 5–11:
- * - "full": colunas 1–12 (contém o texto inteiro).
+ * - "full": colunas 1–12, de margem a margem.
  * - "pair": duas imagens lado a lado, colunas 1–6 e 7–12.
- * - "offset-left": colunas 1–11 — termina onde o texto termina.
- * - "offset-text": colunas 5–11 — exatamente a coluna do texto.
+ * - "offset-text": colunas 5–12 — começa com o texto e vai até a margem
+ *   direita (boa para verticais).
  * Proporção natural do arquivo; quando uma imagem precisa caber no grid
  * (ex.: vertical muito alta), `aspect` recorta com `focal`.
  * No mobile tudo vira uma coluna, de borda a borda.
  */
-export type ImageLayout = "full" | "pair" | "offset-left" | "offset-text";
+export type ImageLayout = "full" | "pair" | "offset-text";
 
 export type ProjectImage = {
   src: string;
@@ -109,6 +109,8 @@ export type Project = {
    * página: a primeira em largura total e as demais em pares.
    */
   model3d?: ProjectImage[];
+  /** Texto curto que apresenta o modelo 3D (como o das seções). */
+  model3dText?: string;
   /** Demais imagens fortes empilhadas na abertura, depois da capa. */
   opening: ProjectImage[];
   sections: ProjectSection[];
@@ -192,17 +194,23 @@ export const projects: Project[] = [
         alt: "Implantação do modelo 3D vista de cima, com o conjunto, a praça central e a linha do monotrilho",
       },
     ],
-    opening: [
-      {
-        src: `${EIXO}/vista-torres-jardins-avenida.png`,
-        alt: "Vista frontal das duas torres a partir da avenida, sobre o embasamento comercial com jardins e o acesso marcado em verde",
-      },
-    ],
+    model3dText:
+      "Modelado no SketchUp, o conjunto foi estudado em 3D da implantação ao nível da rua: a volumetria das torres sobre o embasamento, a relação com o monotrilho e a praça em níveis que conduz o percurso do pedestre.",
+    opening: [],
     sections: [
       {
         title: "O conceito",
         body: "O Eixo Oratório nasce de uma praça central que articula o fluxo de pedestres entre as avenidas Oratório e Anhaia Mello. O projeto amplia os espaços coletivos do bairro, integrando comércio, serviços e moradia em um só percurso urbano.",
         media: [
+          {
+            layout: "full",
+            images: [
+              {
+                src: `${EIXO}/vista-torres-jardins-avenida.png`,
+                alt: "Vista frontal das duas torres a partir da avenida, sobre o embasamento comercial com jardins e o acesso marcado em verde",
+              },
+            ],
+          },
           {
             layout: "full",
             images: [
@@ -219,17 +227,12 @@ export const projects: Project[] = [
         body: "A galeria vence o desnível entre as duas avenidas por meio de uma escadaria e rampa na fachada oeste, com bancos e árvores que transformam a circulação em uma praça verticalizada — acessível a moradores, trabalhadores e usuários da Estação Oratório.",
         media: [
           {
-            layout: "offset-left",
+            layout: "pair",
             images: [
               {
                 src: `${EIXO}/praca-niveis-monotrilho.png`,
                 alt: "Praça em níveis ao entardecer, com escadarias, rampas e canteiros entre a avenida sob o monotrilho e a base do edifício",
               },
-            ],
-          },
-          {
-            layout: "offset-text",
-            images: [
               {
                 src: `${EIXO}/galeria-terreo-passeio.png`,
                 alt: "Galeria coberta do térreo com pessoas circulando entre árvores e bancos, e a escada verde de acesso ao fundo",
@@ -280,7 +283,7 @@ export const projects: Project[] = [
         body: "Além do térreo comercial, o multifuncional reúne escritórios, coworking, auditório, espaços expositivos e ambientes multiuso. No primeiro pavimento, uma academia e uma livraria ancoram áreas flexíveis para exposições e apresentações artísticas.",
         media: [
           {
-            layout: "offset-left",
+            layout: "full",
             images: [
               {
                 src: `${EIXO}/galeria-expositiva.png`,
@@ -459,12 +462,9 @@ export const projects: Project[] = [
         alt: "Modelo 3D do lavabo, com bancada, espelho orgânico e revestimento cinza",
       },
     ],
-    opening: [
-      {
-        src: `${GJ}/spa-pergolado-noturno.jpg`,
-        alt: "Deck com hidromassagem, poltrona suspensa e pergolado metálico iluminados à noite, com a cozinha e a sala de jogos atrás do vidro",
-      },
-    ],
+    model3dText:
+      "O modelo 3D, feito no SketchUp, guiou a integração entre cozinha, estar e lazer: a posição da ilha, o pergolado sobre o deck e a distribuição do mobiliário antes da obra.",
+    opening: [],
     sections: [
       {
         title: "O conceito",
@@ -483,6 +483,15 @@ export const projects: Project[] = [
               },
             ],
           },
+          {
+            layout: "full",
+            images: [
+              {
+                src: `${GJ}/spa-pergolado-noturno.jpg`,
+                alt: "Deck com hidromassagem, poltrona suspensa e pergolado metálico iluminados à noite, com a cozinha e a sala de jogos atrás do vidro",
+              },
+            ],
+          },
         ],
       },
       {
@@ -490,7 +499,7 @@ export const projects: Project[] = [
         body: "A linguagem contemporânea incorpora referências industriais por meio das estruturas metálicas, esquadrias e elementos em preto, equilibradas pela presença da madeira, da vegetação e de uma iluminação predominantemente quente. O paisagismo participa dos ambientes e contribui para tornar o conjunto mais leve e convidativo — mais do que uma nova função para o quintal, um espaço de permanência.",
         media: [
           {
-            layout: "offset-left",
+            layout: "full",
             images: [
               {
                 src: `${GJ}/varanda-lounge-cozinha.jpg`,

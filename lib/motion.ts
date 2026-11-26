@@ -52,17 +52,19 @@ export const WHEEL = {
   pxPerProject: 220,
   touchFactor: 1.6,
   maxDelta: 120,
-  maxAhead: 1.25,
+  // Mais macio que a referência (0,085 / 140ms / 1,25): o tambor desliza
+  // com mais inércia e nunca pula mais de um projeto por gesto.
+  maxAhead: 1,
   /** Fração do caminho percorrida por quadro (60 fps). */
-  follow: 0.085,
-  snapDelay: 140,
+  follow: 0.06,
+  snapDelay: 180,
   neighbourOpacity: 0.28,
   /** Mínimo de itens no tambor (projetos são clonados até chegar nisso). */
   minItems: 5,
-  shotsIn: 0.7,
-  shotsStagger: 0.06,
-  shotsOut: 0.4,
-  catIn: 0.6,
+  shotsIn: 0.95,
+  shotsStagger: 0.07,
+  shotsOut: 0.5,
+  catIn: 0.8,
   catDelay: 0.08,
   introDelay: 0.3,
   introFade: 0.6,

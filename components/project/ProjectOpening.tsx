@@ -1,4 +1,4 @@
-import { Grid, HEADING_SPACE, IMAGE_COLUMNS, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, HEADING_SPACE, IMAGE_COLUMNS, MEDIA_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
 import type { Project, ProjectImage } from "@/data/projects";
@@ -14,7 +14,7 @@ const HALF = "(min-width: 768px) 50vw, 100vw";
  * primeira imagem em largura total e as demais em pares (proporção
  * natural, sem cortar o modelo). Se sobrar uma, ela fecha em largura total.
  */
-function Model3D({ images, label }: { images: ProjectImage[]; label: string }) {
+function Model3D({ images, label, text }: { images: ProjectImage[]; label: string; text?: string }) {
   const [first, ...rest] = images;
   const paired = rest.length % 2 === 0 ? rest : rest.slice(0, -1);
   const last = rest.length % 2 === 0 ? null : rest[rest.length - 1];
@@ -22,12 +22,13 @@ function Model3D({ images, label }: { images: ProjectImage[]; label: string }) {
     <section aria-labelledby="modelo-3d" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 id="modelo-3d" className="text-20 md:text-24">
+          <h2 id="modelo-3d" className="text-balance text-20 md:text-24">
             {label}
           </h2>
+          {text && <p className="mt-4 text-pretty text-20-loose md:mt-6 md:text-24 xl:text-32">{text}</p>}
         </FadeIn>
       </Grid>
-      <Grid className={`${HEADING_SPACE} gap-y-gutter`}>
+      <Grid className={`${text ? MEDIA_SPACE : HEADING_SPACE} gap-y-gutter`}>
         <RevealImage src={first.src} alt={first.alt} sizes={FULL} className={`mobile-bleed ${IMAGE_COLUMNS.full}`} />
         {paired.map((image) => (
           <RevealImage
@@ -54,7 +55,7 @@ export function ProjectOpening({ project, lang }: { project: Project; lang: Lang
 
   return (
     <>
-      <section aria-label="Capa" className="pt-20 md:pt-24 xl:pt-30">
+      <section aria-label="Capa" className="pt-12 md:pt-16">
         <Grid>
           <RevealImage
             src={project.hero.src}
@@ -67,7 +68,7 @@ export function ProjectOpening({ project, lang }: { project: Project; lang: Lang
           />
         </Grid>
       </section>
-      {model.length > 0 && <Model3D images={model} label={ui(lang).model3d} />}
+      {model.length > 0 && <Model3D images={model} label={ui(lang).model3d} text={project.model3dText} />}
       {project.opening.length > 0 && (
         <section aria-label="Imagens de abertura" className={SECTION_SPACE}>
           <Grid className="gap-y-gutter">

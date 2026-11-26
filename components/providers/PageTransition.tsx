@@ -17,7 +17,7 @@ import { imageSources } from "@/components/media/Picture";
 import { EASE, PAGE, PROJECT } from "@/lib/motion";
 import { normalizePathname, withBasePath } from "@/lib/paths";
 import { setStage } from "@/lib/stage";
-import { getLenis, scrollToTop } from "./SmoothScroll";
+import { scrollToTop } from "./SmoothScroll";
 
 type OpenArgs = { href: string; slug: string; from: HTMLElement; src: string; alt: string };
 
@@ -26,7 +26,8 @@ const TransitionContext = createContext<{
   back: (fallbackHref: string) => void;
   openProject: (args: OpenArgs) => void;
   closeProject: (slug: string) => void;
-}>({ navigate: () => {}, back: () => {}, openProject: () => {}, closeProject: () => {} });
+  closeAbout: () => void;
+}>({ navigate: () => {}, back: () => {}, openProject: () => {}, closeProject: () => {}, closeAbout: () => {} });
 
 export function usePageTransition() {
   return useContext(TransitionContext);
@@ -54,11 +55,15 @@ async function waitFor<T extends Element>(find: () => T | null, timeout = 2000):
  *   (sine.inOut) e a nova entra com as próprias animações.
  * - Abrir projeto (chamado pela home): uma cópia da primeira foto da faixa
  *   sai do lugar dela e expande, em 1,9s (power2.inOut), até a posição
- *   exata da capa na página do projeto, que já montou por baixo; o título
- *   do projeto entra 0,2s depois. No fim a cópia dá lugar à capa real.
- * - Fechar projeto ("Início"): volta ao topo (0,6s), o texto do topo sai,
- *   a cópia da capa encolhe em 1,6s até o lugar dela na faixa da home, e
- *   aos 0,95s a home reaparece em volta.
+ *   exata da capa na página do projeto, que já montou por baixo. Só depois
+ *   que a foto assenta o texto do projeto entra, subindo num fade leve.
+ * - Fechar projeto (×): se a capa está na tela, o texto do topo sai e a
+ *   cópia da capa encolhe em 1,6s até o lugar dela na faixa da home, que
+ *   reaparece em volta aos 0,95s. Se a pessoa está longe da capa (no fim
+ *   da página), nada de rolar tudo de volta: a página some num fade suave
+ *   e a home entra normalmente.
+ * - Fechar o Sobre mim: o conteúdo some e o painel preto desce (1,2s,
+ *   power3.inOut), revelando a home — o caminho inverso da entrada.
  *
  * Com prefers-reduced-motion, tudo vira troca direta.
  */
@@ -195,16 +200,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
       scrollToTop();
       await frame();
       const toRect = cover.getBoundingClientRect();
-      const titleTimer = window.setTimeout(
-        () => setStage({ blocked: false }),
-        (PROJECT.titleAt - PROJECT.expandAt) * 1000
-      );
       await fly(clone, fromRect, toRect, PROJECT.expand);
-      clearTimeout(titleTimer);
-      setStage({ blocked: false });
+      // A foto assentou: capa real no lugar da cópia, e só agora o texto entra.
       delete html.dataset.pt;
       await frame();
       clone.remove();
+      setStage({ blocked: false });
       busy.current = false;
     },
     [reducedMotion, router]
@@ -219,17 +220,16 @@ export function PageTransition({ children }: { children: ReactNode }) {
         router.push("/");
         return;
       }
+      // Longe da capa (ex.: no fim da página): fade suave, sem rolar tudo.
+      const fromRect = cover.getBoundingClientRect();
+      const visible = fromRect.bottom > 120 && fromRect.top < window.innerHeight - 120;
+      if (!visible) {
+        navigate("/");
+        return;
+      }
       busy.current = true;
 
-      if (window.scrollY > 2) {
-        const lenis = getLenis();
-        if (lenis) lenis.scrollTo(0, { duration: PROJECT.scrollTop, easing: (t: number) => 1 - Math.pow(1 - t, 3) });
-        else window.scrollTo({ top: 0, behavior: "smooth" });
-        await wait(PROJECT.scrollTop * 1000 + 50);
-      }
-
       html.dataset.pt = "closing";
-      const fromRect = cover.getBoundingClientRect();
       const coverImg = cover.querySelector("img");
       const clone = makeClone(
         coverImg?.getAttribute("src") ?? "",
@@ -265,11 +265,35 @@ export function PageTransition({ children }: { children: ReactNode }) {
       setStage({ returnSlug: null, returnPhase: "none" });
       busy.current = false;
     },
-    [reducedMotion, router]
+    [reducedMotion, router, navigate]
   );
 
+  const closeAbout = useCallback(async () => {
+    if (busy.current) return;
+    if (reducedMotion || !layer.current) {
+      router.push("/");
+      return;
+    }
+    busy.current = true;
+    // Painel preto por cima de tudo (igual ao fundo do Sobre mim); a home
+    // monta por baixo e o painel desce, revelando-a de cima para baixo.
+    const panel = document.createElement("div");
+    Object.assign(panel.style, { position: "absolute", inset: "0", background: "#000", clipPath: "inset(0% 0% 0% 0%)" });
+    layer.current.appendChild(panel);
+    setStage({ blocked: true });
+    router.push("/");
+    await waitFor(() => document.querySelector("[data-home-name]"));
+    await frame();
+    const reveal = animate(panel, { clipPath: ["inset(0% 0% 0% 0%)", "inset(100% 0% 0% 0%)"] }, { duration: PAGE.cover, ease: EASE.power3InOut });
+    await wait(PAGE.cover * 450);
+    setStage({ blocked: false });
+    await reveal;
+    panel.remove();
+    busy.current = false;
+  }, [reducedMotion, router]);
+
   return (
-    <TransitionContext.Provider value={{ navigate, back, openProject, closeProject }}>
+    <TransitionContext.Provider value={{ navigate, back, openProject, closeProject, closeAbout }}>
       <div ref={page} data-page>
         {children}
       </div>

@@ -43,18 +43,16 @@ export const TEXT_COLUMN_WIDE = "col-span-full md:col-start-3 md:col-span-6 xl:c
 
 /**
  * Posições de imagem — as únicas peças que mudam de lugar no grid. Toda
- * imagem divide ao menos uma borda com a coluna do texto (5–11 no desktop,
- * 3–8 no tablet), então texto e imagem nunca ficam "tortos" entre si:
- * - full: colunas 1–12 (tablet 1–8)
- * - offset-left: 1–11, termina onde o texto termina (tablet 1–8)
- * - offset-text: 5–11, exatamente a coluna do texto (tablet 3–8)
+ * imagem encosta nas margens do site e divide uma borda com o texto:
+ * - full: colunas 1–12, de margem a margem (tablet 1–8)
+ * - offset-text: 5–12, do início da coluna do texto até a margem direita
+ *   (tablet 3–8) — para verticais
  * - half: metade do grid, 1–6 ou 7–12 (tablet 1–4 ou 5–8)
  * No mobile todas ocupam as 4 colunas.
  */
 export const IMAGE_COLUMNS = {
   full: "col-span-full",
-  "offset-left": "col-span-full md:col-span-8 xl:col-span-11",
-  "offset-text": "col-span-full md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-7",
+  "offset-text": "col-span-full md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-8",
   half: "col-span-full md:col-span-4 xl:col-span-6",
 } as const;
 

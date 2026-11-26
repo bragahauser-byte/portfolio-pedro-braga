@@ -12,6 +12,7 @@ type ProjectEn = {
   shortText: string;
   location: string;
   sections: { title: string; body: string }[];
+  model3dText: string;
   numbers: string[];
   specs: { label: string; value: string }[];
   software: { value: string; label: string };
@@ -28,6 +29,8 @@ const EN: Record<string, ProjectEn> = {
     subtitle: "A shared axis that connects metro, retail and housing around a central square.",
     shortText: "Undergraduate Final Project — Parque São Lucas, east side of São Paulo, SP.",
     location: "São Paulo, SP",
+    model3dText:
+      "Modeled in SketchUp, the complex was studied in 3D from the site plan down to street level: the massing of the towers over the podium, the relationship with the monorail and the stepped square that guides the pedestrian route.",
     sections: [
       {
         title: "The concept",
@@ -97,6 +100,8 @@ const EN: Record<string, ProjectEn> = {
     subtitle: "From an idle backyard to a space for gathering, rest and connection.",
     shortText: "Residential renovation in Borda da Mata, MG, with integrated kitchen, lounge and leisure areas.",
     location: "Borda da Mata, MG",
+    model3dText:
+      "The 3D model, built in SketchUp, guided the integration of kitchen, lounge and leisure: the position of the island, the pergola over the deck and the layout of the furniture before construction.",
     sections: [
       {
         title: "The concept",
@@ -127,6 +132,7 @@ export function localizeProject(project: Project, lang: Lang): Project {
     subtitle: en.subtitle,
     shortText: en.shortText,
     location: en.location,
+    model3dText: en.model3dText,
     sections: project.sections.map((section, i) => ({ ...section, ...(en.sections[i] ?? {}) })),
     numbers: project.numbers.map((number, i) => ({ ...number, label: en.numbers[i] ?? number.label })),
     specs: project.specs.map((spec, i) => en.specs[i] ?? spec),

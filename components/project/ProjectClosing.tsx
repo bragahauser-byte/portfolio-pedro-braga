@@ -33,7 +33,7 @@ export function ProjectClosing({ others, next, lang }: { others: Project[]; next
           <TransitionLink
             key={project.slug}
             href={`/projetos/${project.slug}`}
-            className={`group focus-ring ${IMAGE_COLUMNS.half}`}
+            className={`group focus-ring ${others.length === 1 ? IMAGE_COLUMNS["offset-text"] : IMAGE_COLUMNS.half}`}
           >
             <span className="block aspect-[3/2] overflow-hidden">
               <Picture

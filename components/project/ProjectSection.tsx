@@ -6,7 +6,6 @@ import type { ImageLayout, ProjectSection as SectionData, SectionMedia } from "@
 // `sizes` generoso: sempre a variante que cobre a tela retina inteira.
 const SIZES: Record<ImageLayout, string> = {
   full: "100vw",
-  "offset-left": "100vw",
   "offset-text": "(min-width: 768px) 75vw, 100vw",
   pair: "(min-width: 768px) 50vw, 100vw",
 };

@@ -5,6 +5,7 @@ import { Grid } from "@/components/Grid";
 import { useProjectTransition } from "@/components/providers/PageTransition";
 import { RollText } from "@/components/RollText";
 import { useUi } from "@/lib/i18n";
+import { useEntranceReady } from "@/lib/stage";
 
 /**
  * Faixa fixa no topo do projeto: "Pedro Braga" na coluna 1 e o × na 12.
@@ -14,6 +15,8 @@ import { useUi } from "@/lib/i18n";
 export function ProjectTopBar({ slug }: { slug: string }) {
   const t = useUi();
   const { closeProject } = useProjectTransition();
+  // Ao abrir pela home, a faixa entra junto com o texto, depois da foto.
+  const ready = useEntranceReady();
 
   function close(e: MouseEvent) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -22,7 +25,10 @@ export function ProjectTopBar({ slug }: { slug: string }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-paper py-3 md:py-5">
+    <header
+      className="sticky top-0 z-40 w-full bg-paper py-3 md:py-5"
+      style={{ opacity: ready ? 1 : 0, transition: "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)" }}
+    >
       <Grid as="nav" aria-label="Principal" className="items-center">
         <div data-pt-hide className="col-span-2 xl:col-span-4">
           <a href="/" onClick={close} className="roll-host focus-ring tap-target text-16 font-medium">

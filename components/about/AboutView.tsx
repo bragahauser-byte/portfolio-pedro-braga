@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { animate, motion, useReducedMotion } from "framer-motion";
 import { Grid } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
@@ -55,7 +55,15 @@ const PARAGRAPH = "max-w-text text-pretty text-16 md:text-16 xl:text-20-loose";
  * todas as imagens do site.
  */
 export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }) {
-  const { back } = usePageTransition();
+  const { closeAbout } = usePageTransition();
+
+  // Fechar: o conteúdo some (0,4s) no fundo preto e o painel desce,
+  // revelando a home — o caminho inverso da entrada.
+  async function close() {
+    const parts = Array.from(document.querySelectorAll<HTMLElement>("[data-about-content]"));
+    if (!reducedMotion) await Promise.all(parts.map((el) => animate(el, { opacity: 0 }, { duration: 0.4, ease: EASE.power2Out })));
+    closeAbout();
+  }
   const { lang } = useLang();
   const t = useUi();
   const reducedMotion = useReducedMotion();
@@ -69,7 +77,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
       animate={reducedMotion ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
       transition={{ duration: reducedMotion ? DURATION.reduced : PAGE.cover, ease: EASE.power3InOut }}
     >
-      <header className="pt-4 md:pt-6">
+      <header data-about-content className="pt-4 md:pt-6">
         <Grid className="gap-y-6">
           {META[lang].map((item, index) => (
             <div key={item.label} className={`text-16 ${META_COLUMNS[index]}`}>
@@ -88,7 +96,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
           <div className={CLOSE_COLUMN}>
             <button
               type="button"
-              onClick={() => back("/")}
+              onClick={close}
               aria-label={t.closeBack}
               className="focus-ring group -mr-3 -mt-3 flex h-14 w-14 items-center justify-center rounded-full"
             >
@@ -107,7 +115,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
         </Grid>
       </header>
 
-      <main className="pt-20 md:pt-30 xl:pt-40">
+      <main data-about-content className="pt-20 md:pt-30 xl:pt-40">
         <Grid className="items-start gap-y-16 md:gap-y-gutter">
           {/* Retrato maior recortado no topo (quadrado, ancorado embaixo):
               fica menor sem perder o rosto. */}
@@ -162,7 +170,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
         </Grid>
       </main>
 
-      <div className="pt-30 md:pt-45 xl:pt-60">
+      <div data-about-content className="pt-30 md:pt-45 xl:pt-60">
         <Footer theme="dark" lang={lang} />
       </div>
     </motion.div>
