@@ -122,10 +122,16 @@ export function PageTransition({ children }: { children: ReactNode }) {
       }
     }
     const img = document.createElement("img");
-    img.src = withBasePath(src);
     img.alt = alt;
     img.decoding = "async";
     img.style.cssText = imgStyle;
+    // A versão em alta entra num fade curto por cima da leve — sem "pulo".
+    if (lowSrc) {
+      img.style.opacity = "0";
+      img.style.transition = "opacity 0.35s ease-out";
+      img.addEventListener("load", () => (img.style.opacity = "1"), { once: true });
+    }
+    img.src = withBasePath(src);
     picture.appendChild(img);
     clone.appendChild(picture);
     layer.current?.appendChild(clone);

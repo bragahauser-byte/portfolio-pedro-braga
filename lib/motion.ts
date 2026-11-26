@@ -81,9 +81,11 @@ export const ENTRANCE = {
 
 /** Abrir / fechar projeto (a foto expande até a capa e volta). */
 export const PROJECT = {
-  fadeOut: 0.9,
-  nameAt: 0.5,
-  nameOut: 0.5,
+  // Tudo em volta (e o nome) termina de sumir antes da troca de página aos
+  // 0,65s — nada desaparece "de uma vez" quando a home desmonta.
+  fadeOut: 0.6,
+  nameAt: 0.12,
+  nameOut: 0.45,
   expandAt: 0.65,
   expand: 1.9,
   titleAt: 0.85,

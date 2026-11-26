@@ -53,7 +53,7 @@ function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
         <ProjectSpecs project={localized} lang={lang} />
         <ProjectClosing others={others} next={next} lang={lang} />
       </main>
-      <Footer theme="dark" lang={lang} />
+      <Footer theme="dark" lang={lang} variant="links" />
     </>
   );
 }

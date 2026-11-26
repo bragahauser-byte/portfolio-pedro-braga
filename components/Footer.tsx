@@ -9,9 +9,54 @@ import { RollText } from "./RollText";
  * na coluna da tipografia (5), de duas em duas colunas (FOOTER_COLUMNS).
  * `theme="dark"` continua o bloco preto das páginas de projeto e o Sobre mim.
  */
-export function Footer({ theme = "light", lang = "pt" }: { theme?: "light" | "dark"; lang?: Lang }) {
+// Rodapé das páginas de projeto (o de antes): só os contatos, o primeiro
+// na margem, o segundo na coluna da tipografia e o terceiro duas colunas
+// depois (1 / 5 / 7 no desktop, 1 / 3 / 5 no tablet).
+const LINK_COLUMNS = [
+  "col-span-2 md:col-span-2 xl:col-span-4",
+  "col-span-2 md:col-start-3 md:col-span-2 xl:col-start-5",
+  "col-span-2 md:col-start-5 md:col-span-2 xl:col-start-7",
+];
+
+export function Footer({
+  theme = "light",
+  lang = "pt",
+  variant = "full",
+}: {
+  theme?: "light" | "dark";
+  lang?: Lang;
+  /** "links": só os contatos (páginas de projeto). */
+  variant?: "full" | "links";
+}) {
   const dark = theme === "dark";
   const t = ui(lang);
+
+  if (variant === "links") {
+    return (
+      <footer
+        id="contato"
+        className={`w-full py-6 md:py-10 ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
+      >
+        <Grid as="ul" className="items-center gap-y-2">
+          {contactLinks(lang).map((item, index) => {
+            const external = item.href.startsWith("http");
+            return (
+              <li key={item.label} className={LINK_COLUMNS[index]}>
+                <a
+                  href={item.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="link-underline focus-ring tap-target text-16 text-muted"
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </Grid>
+      </footer>
+    );
+  }
 
   return (
     <footer

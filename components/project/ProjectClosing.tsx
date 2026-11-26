@@ -1,7 +1,6 @@
 import { Grid, HEADING_SPACE, IMAGE_COLUMNS, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
 import { Picture } from "@/components/media/Picture";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { SplitLines } from "@/components/motion/SplitLines";
 import { TransitionLink } from "@/components/providers/PageTransition";
 import type { Project } from "@/data/projects";
 import { ui, type Lang } from "@/lib/i18n-core";
@@ -53,13 +52,16 @@ export function ProjectClosing({ others, next, lang }: { others: Project[]; next
       </Grid>
 
       <Grid className="pt-30 md:pt-45 xl:pt-60">
-        <TransitionLink href={`/projetos/${next.slug}`} className={`group focus-ring ${TEXT_COLUMN_WIDE} block`}>
+        {/* O sublinhado do hover fica só sob as palavras (inline, uma linha
+            por linha de texto), nunca correndo até a margem. */}
+        <TransitionLink
+          href={`/projetos/${next.slug}`}
+          className={`group focus-ring ${TEXT_COLUMN_WIDE} block justify-self-start`}
+        >
           <span className="block text-14 text-muted">{t.nextProject}</span>
-          <SplitLines
-            as="span"
-            text={next.title}
-            className="link-underline mt-4 block text-balance text-40 font-normal md:text-80 xl:text-120"
-          />
+          <FadeIn as="span" className="mt-4 block text-balance text-40 font-normal md:text-80 xl:text-120">
+            <span className="link-underline [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">{next.title}</span>
+          </FadeIn>
         </TransitionLink>
       </Grid>
     </section>
