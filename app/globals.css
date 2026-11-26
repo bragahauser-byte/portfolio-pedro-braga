@@ -288,8 +288,10 @@ dt {
 }
 
 /* Abrir / fechar projeto (components/providers/PageTransition.tsx). */
+/* opacity (não visibility): a capa continua pintada e decodificada por
+   baixo da cópia, para a troca no fim ser invisível e sem travada. */
 html[data-pt="opening"] [data-cover] {
-  visibility: hidden;
+  opacity: 0;
 }
 html[data-pt="closing"] [data-pt-hide] {
   opacity: 0;

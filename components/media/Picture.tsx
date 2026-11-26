@@ -84,7 +84,7 @@ export function Picture({
         width={width}
         height={height}
         loading={priority ? "eager" : "lazy"}
-        decoding={priority ? "sync" : "async"}
+        decoding="async"
         className={`block h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"} ${imgClassName}`}
         style={{ objectPosition: focal, ...style }}
       />

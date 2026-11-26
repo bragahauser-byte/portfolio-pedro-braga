@@ -53,7 +53,9 @@ export function RevealImage({
     if (img.current?.complete && img.current.naturalWidth > 0) setLoaded(true);
   }, []);
 
-  const shown = loaded && introDone && (priority || inView);
+  // A capa nunca espera: ela é o pouso da foto que expande ao abrir o
+  // projeto, então já está pintada (e decodificada) por baixo da cópia.
+  const shown = cover || (loaded && introDone && (priority || inView));
 
   return (
     <div
@@ -65,7 +67,7 @@ export function RevealImage({
       <motion.div
         data-motion
         className="absolute inset-0"
-        initial={{ opacity: 0 }}
+        initial={cover ? false : { opacity: 0 }}
         animate={{ opacity: shown ? 1 : 0 }}
         transition={{ duration: reducedMotion ? DURATION.reduced : DURATION.image, ease: EASE_SOFT }}
       >

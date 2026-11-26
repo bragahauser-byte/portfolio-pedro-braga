@@ -200,11 +200,17 @@ export function PageTransition({ children }: { children: ReactNode }) {
       scrollToTop();
       await frame();
       const toRect = cover.getBoundingClientRect();
+      const coverImg = cover.querySelector("img");
+      const decoded = coverImg?.decode ? coverImg.decode().catch(() => {}) : Promise.resolve();
       await fly(clone, fromRect, toRect, PROJECT.expand);
-      // A foto assentou: capa real no lugar da cópia, e só agora o texto entra.
+      // A foto assentou: a capa real (já decodificada) aparece por baixo da
+      // cópia, a cópia sai no quadro seguinte e só então o texto entra.
+      await Promise.race([decoded, wait(600)]);
       delete html.dataset.pt;
       await frame();
+      await frame();
       clone.remove();
+      await frame();
       setStage({ blocked: false });
       busy.current = false;
     },
