@@ -17,7 +17,6 @@ export function contactLinks(lang: Lang = "pt") {
   return [
     { label: "WhatsApp", href: whatsappHref(lang) },
     { label: "Email", href: `mailto:${EMAIL}` },
-    { label: "Instagram", href: "https://www.instagram.com/ph_braga10/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pedro-braga10/" },
   ];
 }

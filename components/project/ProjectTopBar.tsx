@@ -1,0 +1,54 @@
+"use client";
+
+import { MouseEvent } from "react";
+import { Grid } from "@/components/Grid";
+import { useProjectTransition } from "@/components/providers/PageTransition";
+import { RollText } from "@/components/RollText";
+import { useUi } from "@/lib/i18n";
+
+/**
+ * Faixa fixa no topo do projeto: "Pedro Braga" na coluna 1 e o × na 12.
+ * Os dois fecham o projeto — a capa encolhe de volta para a faixa de
+ * fotos da home (PageTransition). O × gira no hover, como no Sobre mim.
+ */
+export function ProjectTopBar({ slug }: { slug: string }) {
+  const t = useUi();
+  const { closeProject } = useProjectTransition();
+
+  function close(e: MouseEvent) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    closeProject(slug);
+  }
+
+  return (
+    <header className="sticky top-0 z-40 w-full bg-paper py-3 md:py-5">
+      <Grid as="nav" aria-label="Principal" className="items-center">
+        <div data-pt-hide className="col-span-2 xl:col-span-4">
+          <a href="/" onClick={close} className="roll-host focus-ring tap-target text-16 font-medium">
+            <RollText>Pedro Braga</RollText>
+          </a>
+        </div>
+        <div data-pt-hide className="col-span-2 col-start-3 flex justify-end md:col-start-7 xl:col-start-11">
+          <a
+            href="/"
+            onClick={close}
+            aria-label={t.closeBack}
+            className="focus-ring group -mr-3 flex h-12 w-12 items-center justify-center rounded-full"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
+              className="transition-transform duration-[450ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:rotate-90 group-focus-visible:rotate-90 motion-reduce:transition-none"
+            >
+              <path d="M4 4l20 20M24 4L4 24" stroke="currentColor" strokeWidth="1.25" />
+            </svg>
+          </a>
+        </div>
+      </Grid>
+    </header>
+  );
+}

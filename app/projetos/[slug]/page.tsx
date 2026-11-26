@@ -8,6 +8,7 @@ import { ProjectNumbers } from "@/components/project/ProjectNumbers";
 import { ProjectOpening } from "@/components/project/ProjectOpening";
 import { ProjectSection } from "@/components/project/ProjectSection";
 import { ProjectSpecs } from "@/components/project/ProjectSpecs";
+import { ProjectTopBar } from "@/components/project/ProjectTopBar";
 import { getNextProject, getProjectBySlug, projects, sortedProjects, type Project } from "@/data/projects";
 import { localizeProject } from "@/data/projects-en";
 import { Localized } from "@/lib/i18n";
@@ -40,6 +41,7 @@ function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
 
   return (
     <>
+      <ProjectTopBar slug={project.slug} />
       <main>
         <ProjectHero project={localized} />
         <ProjectOpening project={localized} lang={lang} />
@@ -57,8 +59,8 @@ function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
 }
 
 /**
- * Página de projeto, de cima para baixo: topo (título, PT/EN, Início e a
- * linha de informação) → capa → modelo 3D → seções → plantas e cortes →
+ * Página de projeto, de cima para baixo: faixa fixa (Pedro Braga / ×) →
+ * título e frase na coluna da tipografia → capa → modelo 3D → seções → plantas e cortes →
  * números → ficha técnica → fechamento escuro → contato. Renderizada nos
  * dois idiomas; <Localized> mostra o escolhido. Tudo vem de data/.
  */

@@ -54,7 +54,7 @@ export function ProjectOpening({ project, lang }: { project: Project; lang: Lang
 
   return (
     <>
-      <section aria-label="Capa" className="pt-12 md:pt-16 xl:pt-20">
+      <section aria-label="Capa" className="pt-20 md:pt-24 xl:pt-30">
         <Grid>
           <RevealImage
             src={project.hero.src}

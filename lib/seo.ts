@@ -101,7 +101,7 @@ export const personJsonLd = {
     "Tocos do Moji, MG",
     "Monte Sião, MG",
   ],
-  sameAs: ["https://www.linkedin.com/in/pedro-braga10/", "https://www.instagram.com/ph_braga10/"],
+  sameAs: ["https://www.linkedin.com/in/pedro-braga10/"],
 };
 
 /** schema.org/CreativeWork — um por página de projeto. */

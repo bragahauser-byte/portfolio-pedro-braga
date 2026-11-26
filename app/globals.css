@@ -192,7 +192,7 @@ dt {
    baixo da roda e ocupa a largura toda. */
 .home {
   --axis: 50%;
-  --shot-h: clamp(80px, 8.5vw, 132px);
+  --shot-h: clamp(96px, 10vw, 156px);
   --shot-gap: 12px;
   --shot-fade: clamp(64px, 10vw, 160px);
   --shots-col: 7;
@@ -218,8 +218,8 @@ dt {
 }
 @media (max-width: 767px) {
   .home {
-    --axis: 40%;
-    --shot-h: 44vw;
+    --axis: 38%;
+    --shot-h: 50vw;
     --shot-gap: 8px;
     --shot-fade: 48px;
   }
@@ -230,6 +230,61 @@ dt {
     left: var(--grid-margin);
     top: calc(var(--axis) + 72px);
   }
+}
+
+/* Hover que rola letra a letra (components/RollText.tsx), tempos da
+   referência: entra em 0,45s (power3.out), sai em 0,38s (power2.out),
+   30ms entre letras. */
+.roll {
+  display: inline-block;
+  vertical-align: top;
+}
+.roll-mask {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.roll-ch {
+  position: relative;
+  display: inline-block;
+}
+.roll-a,
+.roll-b {
+  display: inline-block;
+  transition: transform 0.38s cubic-bezier(0.33, 1, 0.68, 1);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.roll-b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(125%);
+}
+.roll-host:hover .roll-a,
+.roll-host:focus-visible .roll-a {
+  transform: translateY(-105%);
+  transition-duration: 0.45s;
+  transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+.roll-host:hover .roll-b,
+.roll-host:focus-visible .roll-b {
+  transform: translateY(0);
+  transition-duration: 0.45s;
+  transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-a,
+  .roll-b {
+    transition: none;
+  }
+}
+
+/* Alinha o topo da primeira linha com o topo de uma imagem ao lado
+   (corta o espaço acima das maiúsculas). */
+.trim-cap {
+  text-box: trim-start cap alphabetic;
 }
 
 /* Abrir / fechar projeto (components/providers/PageTransition.tsx). */

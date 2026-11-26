@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
+import { RollText } from "@/components/RollText";
 import { Lang, LANG_KEY, ui } from "./i18n-core";
 
 const LangContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void }>({
@@ -58,7 +59,7 @@ export function Localized({ pt, en }: { pt: ReactNode; en: ReactNode }) {
   return <>{lang === "en" ? en : pt}</>;
 }
 
-/** "PT / EN" — o idioma atual em preto, o outro em cinza. */
+/** "PT / EN" — o idioma atual em preto, o outro em cinza; hover que rola. */
 export function LangSwitch({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLang();
   const item = (value: Lang, label: string) => (
@@ -67,9 +68,9 @@ export function LangSwitch({ className = "" }: { className?: string }) {
       onClick={() => setLang(value)}
       aria-pressed={lang === value}
       lang={value === "en" ? "en" : "pt-BR"}
-      className={`focus-ring transition-colors duration-300 ${lang === value ? "text-current" : "text-muted hover:text-current"}`}
+      className={`roll-host focus-ring transition-colors duration-300 ${lang === value ? "text-current" : "text-muted hover:text-current"}`}
     >
-      {label}
+      <RollText>{label}</RollText>
     </button>
   );
   return (

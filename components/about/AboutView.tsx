@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
 import { usePageTransition } from "@/components/providers/PageTransition";
 import { Footer } from "@/components/Footer";
-import { LangSwitch, useLang, useUi } from "@/lib/i18n";
+import { useLang, useUi } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n-core";
 import { DURATION, EASE, PAGE } from "@/lib/motion";
 
@@ -36,12 +36,13 @@ const META: Record<Lang, { label: string; value: string; href?: string }[]> = {
 const META_COLUMNS = [
   "col-span-3 md:col-span-4 xl:col-span-4",
   "col-span-3 md:col-span-2 xl:col-span-4",
-  "col-span-3 md:col-start-5 md:col-span-4 xl:col-start-9 xl:col-span-2",
+  "col-span-3 md:col-start-5 md:col-span-3 xl:col-start-9 xl:col-span-3",
 ];
-const LANG_COLUMN = "col-start-4 row-start-2 md:row-start-1 md:col-start-7 xl:col-start-11";
 const CLOSE_COLUMN = "col-start-4 row-start-1 flex justify-end md:col-start-8 xl:col-start-12";
 const PHOTO_LARGE = "col-span-full md:col-span-4 md:row-start-1";
-const TEXT_A = "col-span-full md:col-start-5 md:col-span-4 md:row-start-1 md:pt-30 xl:pt-45";
+// O texto começa na mesma altura da foto: o topo das maiúsculas da
+// primeira linha alinha com o topo da imagem (.trim-cap).
+const TEXT_A = "col-span-full md:col-start-5 md:col-span-4 md:row-start-1";
 const PHOTO_SMALL = "col-start-3 col-span-2 md:col-start-3 md:col-span-2 md:row-start-2";
 const TEXT_B = "col-span-full md:col-start-5 md:col-span-4 md:row-start-2 xl:col-start-9";
 
@@ -49,8 +50,8 @@ const PARAGRAPH = "max-w-text text-pretty text-16 md:text-16 xl:text-20-loose";
 
 /**
  * Sobre mim: fundo preto que sobe como cortina (1,2s, power3.inOut — o
- * mesmo tempo da referência), metadados no topo, "PT / EN" e o × para
- * voltar (gira no hover). Os retratos surgem do fundo num fade, como
+ * mesmo tempo da referência), metadados no topo e o × para voltar (gira
+ * no hover). Os retratos surgem do fundo num fade, como
  * todas as imagens do site.
  */
 export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }) {
@@ -84,9 +85,6 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
               </p>
             </div>
           ))}
-          <div className={`text-16 ${LANG_COLUMN}`}>
-            <LangSwitch />
-          </div>
           <div className={CLOSE_COLUMN}>
             <button
               type="button"
@@ -129,7 +127,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
 
           <div className={`${TEXT_A} flex flex-col gap-6`}>
             <FadeIn immediate delay={0.5}>
-              <h1 className="text-20 md:text-24">{t.about}</h1>
+              <h1 className="trim-cap text-20 md:text-24">{t.about}</h1>
             </FadeIn>
             {text.slice(0, half).map((paragraph, index) => (
               <FadeIn key={`${lang}-${index}`} as="p" immediate delay={0.6 + index * 0.08} className={PARAGRAPH}>
@@ -151,7 +149,12 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
 
           <div className={`${TEXT_B} flex flex-col gap-6 md:mt-30 xl:mt-45`}>
             {text.slice(half).map((paragraph, index) => (
-              <FadeIn key={`${lang}-${index}`} as="p" delay={index * 0.08} className={PARAGRAPH}>
+              <FadeIn
+                key={`${lang}-${index}`}
+                as="p"
+                delay={index * 0.08}
+                className={`${PARAGRAPH} ${index === 0 ? "trim-cap" : ""}`}
+              >
                 {paragraph}
               </FadeIn>
             ))}

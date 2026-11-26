@@ -73,15 +73,15 @@ export const MEDIA_SPACE = "mt-16 md:mt-24 xl:mt-30";
 export const MEDIA_GAP = "gap-16 md:gap-24 xl:gap-30";
 
 /**
- * Links de contato do rodapé, cada um começando numa coluna: o primeiro na
- * margem, o segundo na coluna da tipografia (5 / 3) e os outros de duas em
- * duas colunas (7, 9 / 5, 7). No mobile, dois por linha (colunas 1 e 3).
+ * Rodapé: créditos nas colunas 1–4 e os três contatos começando na coluna
+ * da tipografia — 5, 7 e 9 no desktop; 5, 6 e 7 no tablet; no mobile, uma
+ * linha abaixo dos créditos, nas colunas 1, 2 e 3.
  */
 export const FOOTER_COLUMNS = [
-  "col-span-2 md:col-span-2 xl:col-span-4",
-  "col-span-2 md:col-start-3 md:col-span-2 xl:col-start-5",
-  "col-span-2 md:col-start-5 md:col-span-2 xl:col-start-7",
-  "col-span-2 md:col-start-7 md:col-span-2 xl:col-start-9",
+  "col-span-full md:col-span-4 md:row-start-1",
+  "col-start-1 col-span-1 row-start-2 md:row-start-1 md:col-start-5 xl:col-start-5",
+  "col-start-2 col-span-1 row-start-2 md:row-start-1 md:col-start-6 xl:col-start-7",
+  "col-start-3 col-span-1 row-start-2 md:row-start-1 md:col-start-7 xl:col-start-9",
 ] as const;
 
 /** Só as margens laterais do grid, sem colunas. */
