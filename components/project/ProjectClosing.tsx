@@ -1,4 +1,4 @@
-import { Grid, HEADING_SPACE, IMAGE_COLUMNS, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
+import { Grid, HEADING_SPACE, SECTION_TITLE, IMAGE_COLUMNS, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
 import { Picture } from "@/components/media/Picture";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { TransitionLink } from "@/components/providers/PageTransition";
@@ -21,7 +21,7 @@ export function ProjectClosing({ others, next, lang }: { others: Project[]; next
           há texto para ele nos dados; incluir quando o Pedro definir. */}
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 id="outros" className="text-20 md:text-24">
+          <h2 id="outros" className={SECTION_TITLE}>
             {t.otherProjects} <span className="text-muted">/ Pedro Braga</span>
           </h2>
         </FadeIn>
@@ -46,7 +46,7 @@ export function ProjectClosing({ others, next, lang }: { others: Project[]; next
             <span className="mt-4 block text-16">
               <span className="link-underline">{project.title}</span>
             </span>
-            <span className="block text-14 text-muted">{project.cardAuthor}</span>
+            <span className="block text-16 text-muted">{project.cardAuthor}</span>
           </TransitionLink>
         ))}
       </Grid>
@@ -58,7 +58,7 @@ export function ProjectClosing({ others, next, lang }: { others: Project[]; next
           href={`/projetos/${next.slug}`}
           className={`group focus-ring ${TEXT_COLUMN_WIDE} block justify-self-start`}
         >
-          <span className="block text-14 text-muted">{t.nextProject}</span>
+          <span className="block text-16 text-muted">{t.nextProject}</span>
           <FadeIn as="span" className="mt-4 block text-balance text-40 font-normal md:text-80 xl:text-120">
             <span className="link-underline [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">{next.title}</span>
           </FadeIn>

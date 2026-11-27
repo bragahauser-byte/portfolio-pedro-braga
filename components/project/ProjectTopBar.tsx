@@ -42,15 +42,18 @@ export function ProjectTopBar({ slug }: { slug: string }) {
             aria-label={t.closeBack}
             className="focus-ring group -mr-3 flex h-12 w-12 items-center justify-center rounded-full"
           >
+            {/* Do tamanho da altura de maiúscula do "Pedro Braga" e com o
+                mesmo traço da haste da Medium 16 (1,6px): o × lê como uma
+                letra da mesma família, não como um ícone mais fino. */}
             <svg
-              width="24"
-              height="24"
-              viewBox="0 0 28 28"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
               fill="none"
               aria-hidden="true"
               className="transition-transform duration-[450ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:rotate-90 group-focus-visible:rotate-90 motion-reduce:transition-none"
             >
-              <path d="M4 4l20 20M24 4L4 24" stroke="currentColor" strokeWidth="1.25" />
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
             </svg>
           </a>
         </div>

@@ -6,7 +6,7 @@ import { Picture, getImageSize } from "@/components/media/Picture";
 import { usePageTransition } from "@/components/providers/PageTransition";
 import { setScrollLocked } from "@/components/providers/SmoothScroll";
 import { RollText } from "@/components/RollText";
-import { contactLinks, whatsappHref } from "@/lib/contact";
+import { whatsappHref } from "@/lib/contact";
 import { LangSwitch, useLang, useUi } from "@/lib/i18n";
 import { ENTRANCE, EASE, PROJECT, WHEEL } from "@/lib/motion";
 import { getStage, useEntranceReady, useStage } from "@/lib/stage";
@@ -21,14 +21,6 @@ const CLIP_FROM_TOP = "inset(0% 0% 100% 0%)";
 const CLIP_FROM_BOTTOM = "inset(100% 0% 0% 0%)";
 const CLIP_FROM_RIGHT = "inset(0% 0% 0% 100%)";
 const CLIP_FROM_LEFT = "inset(0% 100% 0% 0%)";
-
-// Contatos do rodapé: começam na mesma coluna da bio (10 no desktop, 6 no
-// tablet, margem no mobile), um por coluna.
-const CONTACT_COLUMNS = [
-  "col-start-1 md:col-start-6 xl:col-start-10",
-  "col-start-2 md:col-start-7 xl:col-start-11",
-  "col-start-3 md:col-start-8 xl:col-start-12",
-];
 
 const mod = (x: number, m: number) => ((x % m) + m) % m;
 const clamp = (min: number, max: number, v: number) => Math.min(max, Math.max(min, v));
@@ -465,7 +457,7 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
           }}
           data-motion
           style={hiddenFrame}
-          className="col-span-full row-start-2 max-w-[420px] text-pretty text-14 md:col-span-3 md:col-start-6 md:row-start-1 xl:col-span-3 xl:col-start-10"
+          className="sr-only"
         >
           {t.bioBefore}
           <a href="https://portal.fmu.br/" target="_blank" rel="noopener noreferrer" className="link-underline link-underline-static focus-ring">
@@ -509,13 +501,13 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
         style={hiddenFrame}
         className="home-counter site-grid pointer-events-none absolute inset-x-0"
       >
-        <span ref={counter} className="col-span-1 text-14 text-muted" />
+        <span ref={counter} className="sr-only" />
       </div>
 
       <div
         ref={wheel}
         data-motion
-        className="home-wheel absolute left-1/2 h-0 w-0 text-[14px] uppercase tracking-[0.06em] xl:text-[15px]"
+        className="home-wheel absolute left-1/2 h-0 w-0 text-[16px] uppercase tracking-[0.04em] xl:text-[17px] min-[1440px]:text-[20px]"
         style={{ opacity: initial.returning ? 1 : 0, transformStyle: "preserve-3d" }}
       >
         <ol aria-label={t.projects}>
@@ -610,7 +602,7 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
                 );
               })}
             </div>
-            <p className="mt-[10px] overflow-hidden text-14">
+            <p className="mt-3 overflow-hidden text-16">
               <span
                 ref={(el) => {
                   captions.current[g] = el;
@@ -626,33 +618,9 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
         ))}
       </div>
 
-      {/* Rodapé: créditos (1–4) e contatos, um por coluna, começando na
-          mesma coluna da bio (10 / 6 / margem). */}
-      <footer
-        ref={(el) => {
-          frameEls.current[3] = el;
-        }}
-        data-motion
-        style={hiddenFrame}
-        className="site-grid absolute inset-x-0 bottom-0 items-end gap-y-3 pb-6 text-12 md:pb-10 md:text-14"
-      >
-        <p className="col-span-full text-muted md:col-span-4 md:row-start-1">
-          © 2026 Pedro Braga. {t.rights}
-          <br />
-          {t.role} — {t.city}
-        </p>
-        {contactLinks(lang).map((item, i) => (
-          <a
-            key={item.label}
-            href={item.href}
-            target={item.href.startsWith("http") ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className={`roll-host focus-ring col-span-1 row-start-2 w-fit md:row-start-1 ${CONTACT_COLUMNS[i]}`}
-          >
-            <RollText>{item.label}</RollText>
-          </a>
-        ))}
-      </footer>
+      {/* Sem rodapé na home: créditos e contatos ficam no Sobre mim e nas
+          páginas de projeto. Com o nome, o menu e a roda, os quatro cantos
+          não fecham mais uma caixa em volta das fotos. */}
     </div>
   );
 }

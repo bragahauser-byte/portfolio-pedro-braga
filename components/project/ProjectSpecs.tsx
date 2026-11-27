@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Grid, HEADING_SPACE, SECTION_SPACE, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
+import { Grid, HEADING_SPACE, SECTION_TITLE, SECTION_SPACE, TEXT_COLUMN, TEXT_COLUMN_WIDE } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { Project } from "@/data/projects";
 import { ui, type Lang } from "@/lib/i18n-core";
@@ -8,14 +8,14 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <FadeIn className="border-t border-rule py-10 first:border-t-0 first:pt-0">
       <dt className="text-20 md:text-24">{label}</dt>
-      <dd className="mt-2 max-w-small text-pretty text-14">{children}</dd>
+      <dd className="mt-2 max-w-small text-pretty text-16">{children}</dd>
     </FadeIn>
   );
 }
 
 /**
  * Ficha técnica nas linhas da referência ("Arquitetura Isay Weinfeld /
- * Paisagismo Rodrigo Oliveira"): rótulo 24/32 e valor 14/20 embaixo, fio
+ * Paisagismo Rodrigo Oliveira"): rótulo 24/32 e valor 16/24 embaixo, fio
  * de 1px #EEE entre as linhas, tudo na coluna da tipografia.
  */
 export function ProjectSpecs({ project, lang }: { project: Project; lang: Lang }) {
@@ -26,7 +26,7 @@ export function ProjectSpecs({ project, lang }: { project: Project; lang: Lang }
     <section aria-labelledby="ficha" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 id="ficha" className="text-20 md:text-24">
+          <h2 id="ficha" className={SECTION_TITLE}>
             {t.specs}
           </h2>
         </FadeIn>

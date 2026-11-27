@@ -1,4 +1,4 @@
-import { Grid, HEADING_SPACE, IMAGE_COLUMNS, MEDIA_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, HEADING_SPACE, IMAGE_COLUMNS, MEDIA_SPACE, SECTION_LEAD, SECTION_SPACE, SECTION_TITLE, TEXT_COLUMN } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
 import type { Project, ProjectImage } from "@/data/projects";
@@ -22,10 +22,10 @@ function Model3D({ images, label, text }: { images: ProjectImage[]; label: strin
     <section aria-labelledby="modelo-3d" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 id="modelo-3d" className="text-balance text-20 md:text-24">
+          <h2 id="modelo-3d" className={SECTION_TITLE}>
             {label}
           </h2>
-          {text && <p className="mt-4 text-pretty text-20-loose md:mt-6 md:text-24 xl:text-32">{text}</p>}
+          {text && <p className={SECTION_LEAD}>{text}</p>}
         </FadeIn>
       </Grid>
       <Grid className={`${text ? MEDIA_SPACE : HEADING_SPACE} gap-y-gutter`}>

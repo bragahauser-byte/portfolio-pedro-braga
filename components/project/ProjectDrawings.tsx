@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Grid, HEADING_SPACE, IMAGE_COLUMNS, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, HEADING_SPACE, SECTION_TITLE, IMAGE_COLUMNS, TEXT_COLUMN } from "@/components/Grid";
 import { Picture } from "@/components/media/Picture";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { Drawing } from "@/data/projects";
@@ -11,7 +11,7 @@ import { Lightbox } from "./Lightbox";
 /**
  * "Plantas e cortes": título na coluna da tipografia; desenhos em grade
  * 2×N (colunas 1–6 / 7–12) sobre off-white, sempre inteiros
- * (object-contain), com legenda 12/16. Clique abre o lightbox.
+ * (object-contain), com legenda 14/20. Clique abre o lightbox.
  */
 export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -22,7 +22,7 @@ export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
     <section aria-labelledby="desenhos" className="mt-30 bg-drawing py-30 md:mt-45 md:py-45 xl:mt-60 xl:py-60">
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 id="desenhos" className="text-20 md:text-24">
+          <h2 id="desenhos" className={SECTION_TITLE}>
             {t.drawings}
           </h2>
         </FadeIn>
@@ -45,7 +45,7 @@ export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
                   imgClassName="transition-transform duration-[1200ms] ease-expo-out group-hover:scale-[1.02] motion-reduce:transition-none"
                 />
               </span>
-              <span className="mt-2 flex gap-4 text-12">
+              <span className="mt-3 flex gap-4 text-14">
                 <span className="tnum text-muted">{String(index + 1).padStart(2, "0")}</span>
                 <span>{drawing.caption}</span>
               </span>

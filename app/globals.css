@@ -185,6 +185,23 @@ dt {
   font-weight: 500;
 }
 
+/* Cursor próprio (só com mouse): uma cruz com o mesmo traço de 1,6px do ×
+   e da haste do "Pedro Braga" (Medium 16), com halo branco para aparecer
+   sobre foto escura. Em link/botão vira um círculo com a cruz. A seta do
+   sistema era mais grossa que todo o resto da página. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/cursor/cruz.svg") 10 10, crosshair;
+  }
+  a,
+  button,
+  [role="button"],
+  label,
+  summary {
+    cursor: url("/cursor/cruz-ativa.svg") 14 14, pointer;
+  }
+}
+
 /* Home (roda de projetos), medidas da referência guidopardini.com:
    eixo no meio da tela, fotos de clamp(80px, 8.5vw, 132px) de altura,
    faixa começando numa coluna do grid (8 no desktop, 6 no tablet) e
@@ -192,8 +209,9 @@ dt {
    baixo da roda e ocupa a largura toda. */
 .home {
   --axis: 50%;
-  --shot-h: clamp(110px, 11.5vw, 180px);
-  --shot-gap: 12px;
+  /* Editorial: fotos grandes (eram 110–180px). */
+  --shot-h: clamp(160px, 20vw, 380px);
+  --shot-gap: 16px;
   --shot-fade: clamp(64px, 10vw, 160px);
   --shots-col: 7;
   --col: calc((min(100vw, 1920px) - 2 * var(--grid-margin) - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));

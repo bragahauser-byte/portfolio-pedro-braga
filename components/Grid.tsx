@@ -65,6 +65,15 @@ export const IMAGE_COLUMNS = {
  * - MEDIA_GAP: entre composições de imagem seguidas, 64 / 96 / 120px.
  * Entre imagens de uma mesma composição o intervalo é o gutter.
  */
+/**
+ * Título e texto de abertura de toda seção do projeto. O título é sempre
+ * MAIOR que o texto (56 > 32 no desktop), os dois em Book: a hierarquia
+ * vem só da escala, sem peso ou cor competindo. Medium fica só para o
+ * nome "Pedro Braga" na faixa do topo (e o × e o cursor seguem esse traço).
+ */
+export const SECTION_TITLE = "text-balance text-32 md:text-40 xl:text-56";
+export const SECTION_LEAD = "mt-6 text-pretty text-20-loose md:mt-8 md:text-24 xl:mt-10 xl:text-32";
+
 export const SECTION_SPACE = "pt-30 md:pt-45 xl:pt-60";
 export const HEADING_SPACE = "mt-8 md:mt-12 xl:mt-16";
 export const MEDIA_SPACE = "mt-16 md:mt-24 xl:mt-30";

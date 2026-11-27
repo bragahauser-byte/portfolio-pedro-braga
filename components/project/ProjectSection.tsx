@@ -1,4 +1,4 @@
-import { Grid, IMAGE_COLUMNS, MEDIA_GAP, MEDIA_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, IMAGE_COLUMNS, MEDIA_GAP, MEDIA_SPACE, SECTION_LEAD, SECTION_SPACE, SECTION_TITLE, TEXT_COLUMN } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
 import type { ImageLayout, ProjectSection as SectionData, SectionMedia } from "@/data/projects";
@@ -37,8 +37,8 @@ function MediaBlock({ media }: { media: SectionMedia }) {
 }
 
 /**
- * Bloco do corpo do projeto: título de seção (24/32, Medium) e parágrafo em
- * lead (32/40 no desktop, Book) na coluna da tipografia, seguidos das
+ * Bloco do corpo do projeto: título de seção (SECTION_TITLE, maior) e parágrafo
+ * (SECTION_LEAD, menor), os dois em Book, na coluna da tipografia, seguidos das
  * imagens da seção. Respiros: SECTION_SPACE antes do bloco, MEDIA_SPACE
  * entre texto e imagens, MEDIA_GAP entre composições.
  */
@@ -49,8 +49,8 @@ export function ProjectSection({ section }: { section: SectionData }) {
     <section className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 className="text-balance text-20 md:text-24">{section.title}</h2>
-          <p className="mt-4 text-pretty text-20-loose md:mt-6 md:text-24 xl:text-32">{section.body}</p>
+          <h2 className={SECTION_TITLE}>{section.title}</h2>
+          <p className={SECTION_LEAD}>{section.body}</p>
         </FadeIn>
       </Grid>
 

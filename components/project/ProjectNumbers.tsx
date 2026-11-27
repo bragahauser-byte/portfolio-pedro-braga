@@ -1,4 +1,4 @@
-import { Grid, HEADING_SPACE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
+import { Grid, HEADING_SPACE, SECTION_TITLE, SECTION_SPACE, TEXT_COLUMN } from "@/components/Grid";
 import { CountUp } from "@/components/motion/CountUp";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { ProjectNumber } from "@/data/projects";
@@ -23,7 +23,7 @@ const MD_POSITIONS = ["md:col-start-3 md:col-span-3", "md:col-start-6 md:col-spa
 
 /**
  * "Números do projeto" (referência: "Diferenciais e ficha técnica"): título
- * 24/32 na coluna da tipografia, números de 120px com o rótulo 14/20
+ * de seção (SECTION_TITLE) na coluna da tipografia, números de 120px com o rótulo 16/24
  * embaixo e a unidade em sobrescrito.
  */
 export function ProjectNumbers({ numbers, lang }: { numbers: ProjectNumber[]; lang: Lang }) {
@@ -33,7 +33,7 @@ export function ProjectNumbers({ numbers, lang }: { numbers: ProjectNumber[]; la
     <section aria-labelledby="numeros" className={SECTION_SPACE}>
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
-          <h2 id="numeros" className="text-20 md:text-24">
+          <h2 id="numeros" className={SECTION_TITLE}>
             {ui(lang).numbers}
           </h2>
         </FadeIn>
@@ -44,7 +44,7 @@ export function ProjectNumbers({ numbers, lang }: { numbers: ProjectNumber[]; la
             key={number.label}
             className={`col-span-2 flex flex-col-reverse ${MD_POSITIONS[index % 2]} ${xl[index] ?? "xl:col-span-4"}`}
           >
-            <dt className="mt-4 text-14 md:mt-6">{number.label}</dt>
+            <dt className="mt-4 text-14 md:mt-6 md:text-16">{number.label}</dt>
             <dd className="whitespace-nowrap text-40 md:text-56 xl:text-120">
               <CountUp value={number.value} animate={number.animate} plain={number.plain} />
               {number.unit && (
