@@ -210,43 +210,77 @@ dt {
   }
 }
 
-/* Home (roda de projetos), medidas da referência guidopardini.com:
-   eixo no meio da tela, fotos de clamp(80px, 8.5vw, 132px) de altura,
-   faixa começando numa coluna do grid (8 no desktop, 6 no tablet) e
-   sumindo num degradê na borda direita. No mobile a faixa desce para
-   baixo da roda e ocupa a largura toda. */
+/* Home (galeria horizontal, motion do brandonyasin.com): cartões do mesmo
+   tamanho em 4:3, ~3,25 por tela, encostados embaixo; o branco fica entre o
+   cabeçalho e a fila. Nome do projeto acima da foto, só no hover (em telas
+   de toque ele fica sempre visível). */
 .home {
-  /* Peso em cima (cabeçalho) e peso embaixo (roda + fotos), com o branco
-     no meio. As fotos encostam na margem de baixo; a roda fica logo acima
-     delas, a --wheel-gap da borda superior da faixa. */
-  --shots-bottom: var(--grid-margin);
-  --shot-h: clamp(200px, min(30vw, 100svh - 300px), 560px);
-  --shot-gap: 16px;
-  --shot-fade: clamp(64px, 14vw, 280px);
-  --wheel-gap: 56px;
-  --axis: calc(100% - var(--shots-bottom) - var(--shot-h) - var(--wheel-gap));
-}
-.home-wheel {
-  top: var(--axis);
-}
-.home-counter {
-  display: none;
-}
-.home-shots {
-  left: 0;
-  right: 0;
-  bottom: var(--shots-bottom);
-  height: var(--shot-h);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--shot-fade), #000 calc(100% - var(--shot-fade)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--shot-fade), #000 calc(100% - var(--shot-fade)), transparent);
+  --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 3.25), calc((100svh - 240px) * 4 / 3));
+  --card-gap: 8px;
+  --gallery-bottom: 24px;
 }
 @media (max-width: 767px) {
   .home {
-    --shots-bottom: 48px;
-    --shot-h: min(64vw, 100svh - 320px);
-    --shot-gap: 8px;
-    --shot-fade: 32px;
-    --wheel-gap: 40px;
+    --card-w: min(78vw, calc((100svh - 260px) * 4 / 3));
+    --gallery-bottom: 40px;
+  }
+}
+.home-gallery {
+  bottom: var(--gallery-bottom);
+  height: calc(var(--card-w) * 3 / 4 + 32px);
+}
+.home-card {
+  width: var(--card-w);
+  will-change: transform;
+}
+.home-card-wrap,
+.home-card-roll,
+.home-card-move {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-card-stage {
+  transform-origin: 50% 50%;
+}
+.home-card-name {
+  display: block;
+  height: 20px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.home-card-roll,
+.home-card-roll > span {
+  display: block;
+}
+.home-card-shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.home-card-zoom {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.15);
+}
+.home-card-move {
+  position: absolute;
+  inset: 0;
+}
+.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-wrap {
+  transform: scale(0.94);
+}
+.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-roll {
+  transform: translateY(-50%);
+}
+.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-move {
+  transform: translateY(4px);
+}
+@media (hover: none) {
+  .home-card-roll {
+    transform: translateY(-50%);
   }
 }
 

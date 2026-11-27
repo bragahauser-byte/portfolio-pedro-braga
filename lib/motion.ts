@@ -42,35 +42,26 @@ export const LINE_STAGGER = 0.06;
 /** Deslocamento do parágrafo no fade de entrada (sutil). */
 export const FADE_Y = 8;
 
-/** Roda de projetos da home. */
-export const WHEEL = {
-  stepDeg: 30,
-  /** Altura da linha da roda, em em (raio = fonte × line / sin(step)). */
-  line: 2.1,
-  /** Perspectiva = fonte × 14. */
-  perspective: 14,
-  pxPerProject: 220,
-  touchFactor: 1.6,
-  maxDelta: 120,
-  // Mais macio que a referência (0,085 / 140ms / 1,25): o tambor desliza
-  // com mais inércia e nunca pula mais de um projeto por gesto.
-  maxAhead: 1,
+/**
+ * Galeria da home (motion medido no brandonyasin.com): fila infinita com
+ * inércia; entrada com os cartões empilhados no centro (40% → 70%) que
+ * depois se espalham até o lugar; foto de 1,5× a 1,15× (repouso).
+ */
+export const GALLERY = {
   /** Fração do caminho percorrida por quadro (60 fps). */
-  follow: 0.06,
-  snapDelay: 180,
-  neighbourOpacity: 0.28,
-  /** Mínimo de itens no tambor (projetos são clonados até chegar nisso). */
-  // 10 posições no círculo: passo de 36°, os vizinhos giram pouco (não
-  // ficam espremidos) e os de trás aparecem bem fracos, dando a volta.
-  minItems: 10,
-  shotsIn: 0.95,
-  shotsStagger: 0.07,
-  shotsOut: 0.5,
-  catIn: 0.8,
-  catDelay: 0.08,
-  introDelay: 0.3,
-  introFade: 0.6,
-  introCatDelay: 0.15,
+  follow: 0.075,
+  wheelFactor: 1.4,
+  touchFactor: 1.6,
+  maxDelta: 160,
+  introDelay: 0.2,
+  introFade: 0.4,
+  introScale: [0.4, 0.7],
+  introZoom: [1.5, 1.2],
+  rest: 1.15,
+  introGrow: 1.3,
+  introPause: 0.15,
+  introSpread: 1.1,
+  backFade: 0.6,
 } as const;
 
 /** Entrada da home (nome, bio, moldura). */
