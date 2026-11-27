@@ -24,7 +24,6 @@ const CLIP_FROM_LEFT = "inset(0% 100% 0% 0%)";
 
 const mod = (x: number, m: number) => ((x % m) + m) % m;
 const clamp = (min: number, max: number, v: number) => Math.min(max, Math.max(min, v));
-const MOBILE = "(max-width: 767px)";
 
 /**
  * Home no formato da referência (guidopardini.com), na linguagem do site:
@@ -95,12 +94,13 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
     running.current.delete(el);
   }, []);
 
-  // Mede o tambor: vertical (desktop) ou horizontal (celular).
+  // Mede o tambor: sempre horizontal (um carrossel redondo que gira para os
+  // lados), em todas as larguras.
   const measure = useCallback(() => {
     const el = wheel.current;
     if (!el) return;
     const fs = parseFloat(getComputedStyle(el).fontSize) || 14;
-    const mobile = window.matchMedia(MOBILE).matches;
+    const mobile = true;
     if (mobile) {
       const widest = Math.max(...slotInner.current.map((s) => s?.offsetWidth ?? 0));
       const spacing = widest + fs * 2;
@@ -444,7 +444,7 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
       {/* Topo: nome (coluna 1) e bio (10–12); a navegação fica centrada no
           eixo do grid, o mesmo da roda. */}
       <header className="site-grid relative items-start gap-y-4 pt-6 md:pt-10 xl:pt-12">
-        <p className="col-span-2 text-20 font-medium md:col-span-2 xl:col-span-4">
+        <p className="col-span-2 text-16 font-medium md:col-span-2 xl:col-span-4">
           <span className="inline-block overflow-hidden align-top">
             <span ref={nameInner} data-home-name data-motion className="inline-block" style={{ transform: "translateY(105%)" }}>
               Pedro Braga
@@ -472,7 +472,7 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
           }}
           data-motion
           style={hiddenFrame}
-          className="col-span-2 col-start-3 row-start-1 flex items-center justify-end gap-5 text-16 md:absolute md:left-1/2 md:top-0 md:col-span-full md:col-start-1 md:-translate-x-1/2 md:justify-center md:gap-6"
+          className="col-span-2 col-start-3 row-start-1 flex items-center justify-end gap-5 text-16 md:col-span-4 md:col-start-5 md:gap-6 xl:col-span-6 xl:col-start-7"
         >
           <a href={whatsappHref(lang)} target="_blank" rel="noopener noreferrer" className="roll-host focus-ring hidden md:inline-block">
             <RollText>{t.contact}</RollText>
@@ -507,7 +507,7 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
       <div
         ref={wheel}
         data-motion
-        className="home-wheel absolute left-1/2 h-0 w-0 text-[16px] uppercase tracking-[0.04em] xl:text-[17px] min-[1440px]:text-[20px]"
+        className="home-wheel absolute left-1/2 h-0 w-0 text-[16px] uppercase tracking-[0.04em] md:text-[18px] xl:text-[20px]"
         style={{ opacity: initial.returning ? 1 : 0, transformStyle: "preserve-3d" }}
       >
         <ol aria-label={t.projects}>
@@ -549,71 +549,72 @@ export function HomeWheel({ pt, en }: { pt: WheelProject[]; en: WheelProject[] }
             ref={(el) => {
               groups.current[g] = el;
             }}
-            className="absolute left-0 top-0"
+            className="absolute inset-0"
             style={{ opacity: g === initial.index ? 1 : 0, zIndex: g === initial.index ? 2 : 1 }}
           >
-            <div className="flex gap-[var(--shot-gap)]">
-              {project.shots.map((shot, i) => {
-                const { width, height } = getImageSize(shot.src);
-                const first = i === 0;
-                const isReturnShot = initial.returning && g === initial.index;
-                const style = {
-                  height: "var(--shot-h)",
-                  aspectRatio: `${width}/${height}`,
-                  clipPath: isReturnShot && first ? CLIP_OPEN : CLIP_FROM_TOP,
-                  visibility: isReturnShot && first ? ("hidden" as const) : undefined,
-                };
-                const picture = (
-                  <Picture src={shot.src} alt={first ? shot.alt : ""} sizes="(min-width: 768px) 30vw, 70vw" className="block h-full w-full" />
+            {/* Faixa centralizada: a capa (a foto que abre o projeto) fica
+                exatamente no meio da tela e as outras se dividem para os
+                dois lados (grade 1fr / capa / 1fr). */}
+            <div className="grid h-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-[var(--shot-gap)]">
+              {(() => {
+                const nodes = project.shots.map((shot, i) => {
+                  const { width, height } = getImageSize(shot.src);
+                  const first = i === 0;
+                  const isReturnShot = initial.returning && g === initial.index;
+                  const style = {
+                    height: "var(--shot-h)",
+                    aspectRatio: `${width}/${height}`,
+                    clipPath: isReturnShot && first ? CLIP_OPEN : CLIP_FROM_TOP,
+                    visibility: isReturnShot && first ? ("hidden" as const) : undefined,
+                  };
+                  const picture = (
+                    <Picture src={shot.src} alt={first ? shot.alt : ""} sizes="(min-width: 768px) 30vw, 70vw" className="block h-full w-full" />
+                  );
+                  return first ? (
+                    <a
+                      key={shot.src}
+                      href={`/projetos/${project.slug}`}
+                      ref={(el) => {
+                        (shots.current[g] ??= [])[i] = el;
+                      }}
+                      data-motion
+                      data-first-shot={project.slug}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        if (g === active.current) open(g);
+                      }}
+                      tabIndex={-1}
+                      className="relative block shrink-0 overflow-hidden"
+                      style={style}
+                    >
+                      {picture}
+                    </a>
+                  ) : (
+                    <div
+                      key={shot.src}
+                      ref={(el) => {
+                        (shots.current[g] ??= [])[i] = el;
+                      }}
+                      data-motion
+                      className="relative shrink-0 overflow-hidden"
+                      style={style}
+                      aria-hidden="true"
+                    >
+                      {picture}
+                    </div>
+                  );
+  });
+                const k = Math.floor((nodes.length - 1) / 2);
+                return (
+                  <>
+                    <div className="flex min-w-0 justify-end gap-[var(--shot-gap)]">{nodes.slice(1, 1 + k)}</div>
+                    {nodes[0]}
+                    <div className="flex min-w-0 gap-[var(--shot-gap)]">{nodes.slice(1 + k)}</div>
+                  </>
                 );
-                return first ? (
-                  <a
-                    key={shot.src}
-                    href={`/projetos/${project.slug}`}
-                    ref={(el) => {
-                      (shots.current[g] ??= [])[i] = el;
-                    }}
-                    data-motion
-                    data-first-shot={project.slug}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                      e.preventDefault();
-                      if (g === active.current) open(g);
-                    }}
-                    tabIndex={-1}
-                    className="relative block shrink-0 overflow-hidden"
-                    style={style}
-                  >
-                    {picture}
-                  </a>
-                ) : (
-                  <div
-                    key={shot.src}
-                    ref={(el) => {
-                      (shots.current[g] ??= [])[i] = el;
-                    }}
-                    data-motion
-                    className="relative shrink-0 overflow-hidden"
-                    style={style}
-                    aria-hidden="true"
-                  >
-                    {picture}
-                  </div>
-                );
-              })}
+              })()}
             </div>
-            <p className="mt-3 overflow-hidden text-16">
-              <span
-                ref={(el) => {
-                  captions.current[g] = el;
-                }}
-                data-motion
-                className="block whitespace-nowrap"
-                style={{ transform: "translateY(-105%)" }}
-              >
-                {project.caption}
-              </span>
-            </p>
           </div>
         ))}
       </div>

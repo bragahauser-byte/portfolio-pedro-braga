@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { useLang, useUi } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n-core";
 import { DURATION, EASE, PAGE } from "@/lib/motion";
+import { CloseIcon, CLOSE_BUTTON } from "@/components/CloseIcon";
 
 const META: Record<Lang, { label: string; value: string; href?: string }[]> = {
   pt: [
@@ -94,22 +95,8 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
             </div>
           ))}
           <div className={CLOSE_COLUMN}>
-            <button
-              type="button"
-              onClick={close}
-              aria-label={t.closeBack}
-              className="focus-ring group -mr-3 -mt-3 flex h-14 w-14 items-center justify-center rounded-full"
-            >
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 28 28"
-                fill="none"
-                aria-hidden="true"
-                className="transition-transform duration-[450ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:rotate-90 group-focus-visible:rotate-90 motion-reduce:transition-none"
-              >
-                <path d="M4 4l20 20M24 4L4 24" stroke="currentColor" strokeWidth="1.25" />
-              </svg>
+            <button type="button" onClick={close} aria-label={t.closeBack} className={`${CLOSE_BUTTON} -mt-3`}>
+              <CloseIcon />
             </button>
           </div>
         </Grid>

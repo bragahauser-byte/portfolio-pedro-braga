@@ -60,7 +60,9 @@ export const WHEEL = {
   snapDelay: 180,
   neighbourOpacity: 0.28,
   /** Mínimo de itens no tambor (projetos são clonados até chegar nisso). */
-  minItems: 5,
+  // 10 posições no círculo: passo de 36°, os vizinhos giram pouco (não
+  // ficam espremidos) e os de trás aparecem bem fracos, dando a volta.
+  minItems: 10,
   shotsIn: 0.95,
   shotsStagger: 0.07,
   shotsOut: 0.5,

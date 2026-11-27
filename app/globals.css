@@ -185,20 +185,28 @@ dt {
   font-weight: 500;
 }
 
-/* Cursor próprio (só com mouse): uma cruz com o mesmo traço de 1,6px do ×
-   e da haste do "Pedro Braga" (Medium 16), com halo branco para aparecer
-   sobre foto escura. Em link/botão vira um círculo com a cruz. A seta do
-   sistema era mais grossa que todo o resto da página. */
+/* Cursor próprio (só com mouse), no comportamento do zehfernandes.com:
+   seta preta sólida, sem contorno, que vira um ponto preto sólido sobre
+   tudo o que é clicável. Menor que o original (14px de seta, ponto de
+   12px), na escala do × (desenho de 12px). Nos blocos escuros, branco. */
 @media (hover: hover) and (pointer: fine) {
   html {
-    cursor: url("/cursor/cruz.svg") 10 10, crosshair;
+    cursor: url("/cursor/seta.svg") 0 0, auto;
   }
   a,
   button,
   [role="button"],
   label,
   summary {
-    cursor: url("/cursor/cruz-ativa.svg") 14 14, pointer;
+    cursor: url("/cursor/ponto.svg") 0 0, pointer;
+  }
+  .theme-dark,
+  .theme-dark * {
+    cursor: url("/cursor/seta-branca.svg") 0 0, auto;
+  }
+  .theme-dark :is(a, button, [role="button"], label, summary),
+  .theme-dark :is(a, button, [role="button"], label, summary) * {
+    cursor: url("/cursor/ponto-branco.svg") 0 0, pointer;
   }
 }
 
@@ -208,45 +216,37 @@ dt {
    sumindo num degradê na borda direita. No mobile a faixa desce para
    baixo da roda e ocupa a largura toda. */
 .home {
-  --axis: 50%;
-  /* Editorial: fotos grandes (eram 110–180px). */
-  --shot-h: clamp(160px, 20vw, 380px);
+  /* Peso em cima (cabeçalho) e peso embaixo (roda + fotos), com o branco
+     no meio. As fotos encostam na margem de baixo; a roda fica logo acima
+     delas, a --wheel-gap da borda superior da faixa. */
+  --shots-bottom: var(--grid-margin);
+  --shot-h: clamp(200px, min(30vw, 100svh - 300px), 560px);
   --shot-gap: 16px;
-  --shot-fade: clamp(64px, 10vw, 160px);
-  --shots-col: 7;
-  --col: calc((min(100vw, 1920px) - 2 * var(--grid-margin) - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
-}
-@media (max-width: 1279px) {
-  .home {
-    --shots-col: 5;
-  }
+  --shot-fade: clamp(64px, 14vw, 280px);
+  --wheel-gap: 56px;
+  --axis: calc(100% - var(--shots-bottom) - var(--shot-h) - var(--wheel-gap));
 }
 .home-wheel {
   top: var(--axis);
 }
 .home-counter {
-  top: calc(var(--axis) - 10px);
+  display: none;
 }
 .home-shots {
-  left: calc((100vw - min(100vw, 1920px)) / 2 + var(--grid-margin) + var(--shots-col) * (var(--col) + var(--grid-gutter)));
-  top: calc(var(--axis) - var(--shot-h) / 2);
-  height: calc(var(--shot-h) + 40px);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--shot-fade)), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--shot-fade)), transparent);
+  left: 0;
+  right: 0;
+  bottom: var(--shots-bottom);
+  height: var(--shot-h);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--shot-fade), #000 calc(100% - var(--shot-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--shot-fade), #000 calc(100% - var(--shot-fade)), transparent);
 }
 @media (max-width: 767px) {
   .home {
-    --axis: 38%;
-    --shot-h: 56vw;
+    --shots-bottom: 48px;
+    --shot-h: min(64vw, 100svh - 320px);
     --shot-gap: 8px;
-    --shot-fade: 48px;
-  }
-  .home-counter {
-    display: none;
-  }
-  .home-shots {
-    left: var(--grid-margin);
-    top: calc(var(--axis) + 72px);
+    --shot-fade: 32px;
+    --wheel-gap: 40px;
   }
 }
 
