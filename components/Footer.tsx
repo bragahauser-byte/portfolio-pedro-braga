@@ -67,7 +67,7 @@ export function Footer({
         <p className={`text-muted ${FOOTER_COLUMNS[0]}`}>
           © 2026 Pedro Braga
           <br />
-          {t.role} — {t.city}
+          {t.role} — {t.region}
         </p>
         {contactLinks(lang).map((item, index) => {
           const external = item.href.startsWith("http");
