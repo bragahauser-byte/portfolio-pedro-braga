@@ -17,7 +17,7 @@ const META: Record<Lang, { label: string; value: string; href?: string }[]> = {
     { label: "Formação", value: "FMU – FIAM FAAM", href: "https://portal.fmu.br/" },
     {
       label: "Atuação",
-      value: "São Paulo, SP e Sul de Minas — Tocos do Moji, Borda da Mata, Pouso Alegre e Monte Sião",
+      value: "Arquitetura, urbanismo e interiores em São Paulo, SP e no Sul de Minas — Tocos do Moji, Borda da Mata, Pouso Alegre e Monte Sião",
     },
   ],
   en: [
@@ -25,7 +25,7 @@ const META: Record<Lang, { label: string; value: string; href?: string }[]> = {
     { label: "Education", value: "FMU – FIAM FAAM", href: "https://portal.fmu.br/" },
     {
       label: "Practice",
-      value: "São Paulo, SP and southern Minas Gerais — Tocos do Moji, Borda da Mata, Pouso Alegre and Monte Sião",
+      value: "Architecture, urban planning and interiors in São Paulo, SP and southern Minas Gerais — Tocos do Moji, Borda da Mata, Pouso Alegre and Monte Sião",
     },
   ],
 };
@@ -80,10 +80,14 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
     >
       <header data-about-content className="pt-4 md:pt-6">
         <Grid className="gap-y-6">
-          {META[lang].map((item, index) => (
-            <div key={item.label} className={`text-16 ${META_COLUMNS[index]}`}>
-              <p>{item.label}</p>
-              <p className="text-pretty text-muted">
+          {META[lang].map((item, index) => {
+            // o primeiro bloco (nome + profissão) é o título da página: mesmo
+            // visual, mas um <h1> — é o que o Google lê como "quem é"
+            const Head = index === 0 ? "h1" : "div";
+            return (
+            <Head key={item.label} className={`text-16 font-normal ${META_COLUMNS[index]}`}>
+              <span className="block">{item.label}</span>{" "}
+              <span className="block text-pretty text-muted">
                 {item.href ? (
                   <a href={item.href} target="_blank" rel="noopener noreferrer" className="link-underline focus-ring">
                     {item.value}
@@ -91,9 +95,10 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
                 ) : (
                   item.value
                 )}
-              </p>
-            </div>
-          ))}
+              </span>
+            </Head>
+            );
+          })}
           <div className={CLOSE_COLUMN}>
             <button type="button" onClick={close} aria-label={t.closeBack} className={`${CLOSE_BUTTON} -mt-3`}>
               <CloseIcon />
@@ -104,25 +109,25 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
 
       <main data-about-content className="pt-20 md:pt-30 xl:pt-40">
         <Grid className="items-start gap-y-16 md:gap-y-gutter">
-          {/* Retrato maior recortado no topo (quadrado, ancorado embaixo):
-              fica menor sem perder o rosto. */}
+          {/* Retrato principal: Pedro de frente, em casa. Recorte quadrado
+              com o rosto no terço de cima (o arquivo é 3:4). */}
           <RevealImage
-            src="/images/pages/sobre-mim/retrato-parque.jpg"
+            src="/images/pages/sobre-mim/retrato-pedro-braga.jpg"
             alt={
               lang === "en"
-                ? "Pedro Braga smiling in a sunny park, wearing sunglasses and a striped T-shirt"
-                : "Pedro Braga sorrindo num parque ensolarado, de óculos escuros e camiseta listrada"
+                ? "Portrait of Pedro Braga, architect and urban planner, facing the camera in a dark grey polo shirt"
+                : "Retrato de Pedro Braga, arquiteto e urbanista, de frente para a câmera, com camisa polo cinza-escura"
             }
             priority
             aspect="1/1"
-            focal="50% 100%"
+            focal="50% 38%"
             sizes="(min-width: 768px) 50vw, 100vw"
             className={PHOTO_LARGE}
           />
 
           <div className={`${TEXT_A} flex flex-col gap-6`}>
             <FadeIn immediate delay={0.5}>
-              <h1 className="trim-cap text-20 md:text-24">{t.about}</h1>
+              <h2 className="trim-cap text-20 font-normal md:text-24">{t.about}</h2>
             </FadeIn>
             {text.slice(0, half).map((paragraph, index) => (
               <FadeIn key={`${lang}-${index}`} as="p" immediate delay={0.6 + index * 0.08} className={PARAGRAPH}>
@@ -131,12 +136,15 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
             ))}
           </div>
 
+          {/* Retrato secundário (era o principal): proporção natural 3:4,
+              nada cortado. A foto da maquete saiu da composição; o arquivo
+              continua em public/images/pages/sobre-mim/. */}
           <RevealImage
-            src="/images/pages/sobre-mim/retrato-maquete.jpg"
+            src="/images/pages/sobre-mim/retrato-parque.jpg"
             alt={
               lang === "en"
-                ? "Pedro Braga sitting in front of a white physical model, with the towers and the surrounding blocks"
-                : "Pedro Braga sentado diante de uma maquete física branca, com as torres e as quadras do entorno"
+                ? "Pedro Braga smiling in a sunny park, wearing sunglasses and a striped T-shirt"
+                : "Pedro Braga sorrindo num parque ensolarado, de óculos escuros e camiseta listrada"
             }
             sizes="(min-width: 768px) 25vw, 50vw"
             className={`${PHOTO_SMALL} md:mt-30 xl:mt-45`}

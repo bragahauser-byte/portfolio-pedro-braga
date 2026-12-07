@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { AboutView } from "@/components/about/AboutView";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageJsonLd, PORTRAIT } from "@/lib/seo";
+
+const TITLE = "Sobre Pedro Braga — Arquiteto e Urbanista em São Paulo e no Sul de Minas";
+const DESCRIPTION =
+  "Pedro Braga, arquiteto e urbanista formado pela FMU – FIAM FAAM, nascido em São Paulo e com raízes em Minas Gerais. Arquitetura, urbanismo e interiores em São Paulo e no Sul de Minas.";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({
-    title: "Sobre mim — Pedro Braga | Arquiteto e Urbanista",
-    description:
-      "Conheça Pedro Braga, arquiteto e urbanista paulistano com raízes em Minas Gerais — sua trajetória, o interesse por design de interiores e o processo criativo no desenho à mão livre.",
+    title: TITLE,
+    description: DESCRIPTION,
     path: "/sobre-mim",
+    image: { src: PORTRAIT, alt: "Retrato de Pedro Braga, arquiteto e urbanista" },
   });
 }
 
@@ -31,5 +35,24 @@ const BIO = {
 };
 
 export default function SobreMimPage() {
-  return <AboutView paragraphs={BIO} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            pageJsonLd({
+              type: "ProfilePage",
+              path: "/sobre-mim",
+              name: TITLE,
+              description: DESCRIPTION,
+              crumbs: [{ name: "Sobre mim", path: "/sobre-mim" }],
+              image: PORTRAIT,
+            }),
+          ),
+        }}
+      />
+      <AboutView paragraphs={BIO} />
+    </>
+  );
 }

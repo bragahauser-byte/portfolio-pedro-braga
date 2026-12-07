@@ -435,7 +435,7 @@ export const projects: Project[] = [
     // de Nathalia Trotta Arquitetura). Texto novo proposto no PR, aguardando
     // aprovação antes de trocar.
     metaDescription:
-      "Área Gourmet G&J: reforma residencial de 106m² em Borda da Mata, MG, projetada por Pedro Braga, integrando cozinha, estar e lazer em um espaço acolhedor.",
+      "Área Gourmet G&J: reforma residencial de 106m² em Borda da Mata, MG, de Nathalia Trotta Arquitetura, com modelagem e desenho técnico de Pedro Braga — cozinha, estar e lazer num só espaço.",
     hero: {
       src: `${GJ}/capa-terraco-cozinha-aberta.png`,
       alt: "Terraço da Área Gourmet G&J no fim de tarde: lounge com sofá e plantas, a cozinha aberta atrás do pano de vidro e a borda da hidromassagem",

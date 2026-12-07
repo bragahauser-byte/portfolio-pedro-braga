@@ -13,7 +13,7 @@ import { getNextProject, getProjectBySlug, projects, sortedProjects, type Projec
 import { localizeProject } from "@/data/projects-en";
 import { Localized } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n-core";
-import { buildMetadata, projectJsonLd } from "@/lib/seo";
+import { buildMetadata, pageJsonLd, projectJsonLd } from "@/lib/seo";
 
 // Static export: toda rota dinâmica precisa ser gerada no build.
 export function generateStaticParams() {
@@ -26,7 +26,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     return buildMetadata({ path: `/projetos/${params.slug}` });
   }
   return buildMetadata({
-    title: `${project.title} — Pedro Braga | Arquiteto e Urbanista`,
+    title: `${project.title}, ${project.location} — Pedro Braga, Arquiteto e Urbanista`,
     description: project.metaDescription,
     path: `/projetos/${project.slug}`,
     image: { src: project.hero.src, alt: project.hero.alt },
@@ -74,7 +74,18 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     <div className="min-h-screen bg-paper text-ink">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            pageJsonLd({
+              path: `/projetos/${project.slug}`,
+              name: `${project.title}, ${project.location} — Pedro Braga`,
+              description: project.metaDescription,
+              crumbs: [{ name: project.title, path: `/projetos/${project.slug}` }],
+              image: project.hero.src,
+              extra: [projectJsonLd(project)],
+            }),
+          ),
+        }}
       />
       <Localized pt={<ProjectBody project={project} lang="pt" />} en={<ProjectBody project={project} lang="en" />} />
     </div>

@@ -3,7 +3,7 @@ import { HomeGallery, type GalleryProject } from "@/components/home/HomeGallery"
 import { sortedProjects } from "@/data/projects";
 import { localizeProject } from "@/data/projects-en";
 import type { Lang } from "@/lib/i18n-core";
-import { buildMetadata, personJsonLd } from "@/lib/seo";
+import { buildMetadata, DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageJsonLd } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({ path: "/" });
@@ -22,7 +22,9 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(pageJsonLd({ type: "CollectionPage", path: "/", name: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION })),
+        }}
       />
       <HomeGallery pt={galleryProjects("pt")} en={galleryProjects("en")} />
     </>

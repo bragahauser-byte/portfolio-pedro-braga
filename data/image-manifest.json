@@ -509,5 +509,14 @@
       640,
       960
     ]
+  },
+  "/images/pages/sobre-mim/retrato-pedro-braga.jpg": {
+    "width": 959,
+    "height": 1280,
+    "base": "/images/optimized/pages-sobre-mim/retrato-pedro-braga",
+    "widths": [
+      640,
+      959
+    ]
   }
 }
