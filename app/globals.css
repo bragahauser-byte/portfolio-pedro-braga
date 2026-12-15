@@ -357,3 +357,45 @@ html[data-pt="closing"] [data-pt-hide] {
 html[data-intro="skip"] #pb-intro {
   display: none;
 }
+
+/* Barra de rolagem mínima (ref. fguth.com): sem trilho, só um traço fino
+   de 2px que engrossa para 4px no hover. A borda transparente com
+   background-clip faz o recuo, então funciona sobre qualquer fundo. */
+:root {
+  --sb-thumb: #000000;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  background-clip: padding-box;
+  border: solid transparent;
+  border-width: 1px 4px;
+}
+*::-webkit-scrollbar-thumb:horizontal {
+  border-width: 4px 1px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  border-width: 1px 3px;
+}
+*::-webkit-scrollbar-thumb:horizontal:hover {
+  border-width: 3px 1px;
+}
+/* Firefox não tem ::-webkit-scrollbar: usa a versão fina nativa. O Chrome
+   ignora as regras acima se scrollbar-color existir, por isso o @supports. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
+}
+/* Sobre mim é uma página escura inteira: traço claro. */
+html:has(.theme-dark.min-h-screen) {
+  --sb-thumb: #ffffff;
+}
