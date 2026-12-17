@@ -463,7 +463,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
                         <Picture
                           src={card.shot.src}
                           alt={card.shot.alt}
-                          sizes="(min-width: 768px) 34vw, 80vw"
+                          sizes="(min-width: 768px) 45vw, 90vw"
                           className="block h-full w-full"
                         />
                       </div>

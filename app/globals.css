@@ -211,17 +211,19 @@ dt {
 }
 
 /* Home (galeria horizontal, motion do brandonyasin.com): cartões do mesmo
-   tamanho em 4:3, ~3,25 por tela, encostados embaixo; o branco fica entre o
+   tamanho em 4:3, ~2,25 por tela (eram 3,25: as fotos ficavam pequenas
+   demais para a arquitetura), encostados embaixo; o branco fica entre o
    cabeçalho e a fila. Nome do projeto acima da foto, só no hover (em telas
    de toque ele fica sempre visível). */
 .home {
-  --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 3.25), calc((100svh - 240px) * 4 / 3));
-  --card-gap: 8px;
+  --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 2.25), calc((100svh - 240px) * 4 / 3));
+  --card-gap: 12px;
   --gallery-bottom: 24px;
 }
 @media (max-width: 767px) {
   .home {
-    --card-w: min(78vw, calc((100svh - 260px) * 4 / 3));
+    --card-w: min(86vw, calc((100svh - 260px) * 4 / 3));
+    --card-gap: 8px;
     --gallery-bottom: 40px;
   }
 }
