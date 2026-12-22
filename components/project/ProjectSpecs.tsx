@@ -40,6 +40,7 @@ export function ProjectSpecs({ project, lang }: { project: Project; lang: Lang }
             {software.value}
             <span className="block text-muted">{software.label}</span>
           </Row>
+          <Row label={t.images}>{t.imagesNote}</Row>
           {credits.office ? (
             <Row label={t.credits}>
               {t.projectBy}{" "}

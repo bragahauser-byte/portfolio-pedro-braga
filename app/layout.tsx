@@ -50,7 +50,7 @@ export default function RootLayout({
             site apresenta, não cada página. */}
         {/* Sem JavaScript, nada fica preso no estado inicial das animações. */}
         <noscript>
-          <style>{"[data-motion]{clip-path:none!important;opacity:1!important;transform:none!important}#pb-intro{display:none!important}"}</style>
+          <style>{"[data-motion]{clip-path:none!important;opacity:1!important;transform:none!important}#pb-intro{display:none!important}.hgallery{height:auto}.hgallery-pin{position:static;height:auto;padding:64px 0}.hgallery-view{overflow-x:auto}"}</style>
         </noscript>
         <LangProvider>
           <Intro />

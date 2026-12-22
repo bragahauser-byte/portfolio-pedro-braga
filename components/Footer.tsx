@@ -1,6 +1,9 @@
+import { sortedProjects } from "@/data/projects";
 import { contactLinks } from "@/lib/contact";
 import { ui, type Lang } from "@/lib/i18n-core";
+import { BackToTop } from "./BackToTop";
 import { FOOTER_COLUMNS, Grid } from "./Grid";
+import { TransitionLink } from "./providers/PageTransition";
 import { RollText } from "./RollText";
 
 /**
@@ -9,15 +12,6 @@ import { RollText } from "./RollText";
  * na coluna da tipografia (5), de duas em duas colunas (FOOTER_COLUMNS).
  * `theme="dark"` continua o bloco preto das páginas de projeto e o Sobre mim.
  */
-// Rodapé das páginas de projeto (o de antes): só os contatos, o primeiro
-// na margem, o segundo na coluna da tipografia e o terceiro duas colunas
-// depois (1 / 5 / 7 no desktop, 1 / 3 / 5 no tablet).
-const LINK_COLUMNS = [
-  "col-span-2 md:col-span-2 xl:col-span-4",
-  "col-span-2 md:col-start-3 md:col-span-2 xl:col-start-5",
-  "col-span-2 md:col-start-5 md:col-span-2 xl:col-start-7",
-];
-
 export function Footer({
   theme = "light",
   lang = "pt",
@@ -25,34 +19,56 @@ export function Footer({
 }: {
   theme?: "light" | "dark";
   lang?: Lang;
-  /** "links": só os contatos (páginas de projeto). */
-  variant?: "full" | "links";
+  /** "project": fecho das páginas de projeto (identidade, páginas, contato). */
+  variant?: "full" | "project";
 }) {
   const dark = theme === "dark";
   const t = ui(lang);
 
-  if (variant === "links") {
+  if (variant === "project") {
+    const column = "col-span-2 flex flex-col items-start gap-y-2 md:gap-y-3";
     return (
       <footer
         id="contato"
-        className={`w-full py-6 md:py-10 ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
+        className={`w-full pb-6 md:pb-10 ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
       >
-        <Grid as="ul" className="items-center gap-y-2">
-          {contactLinks(lang).map((item, index) => {
-            const external = item.href.startsWith("http");
-            return (
-              <li key={item.label} className={LINK_COLUMNS[index]}>
+        <Grid className="gap-y-12 text-16">
+          <div className={`col-span-full border-t ${dark ? "border-paper/20" : "border-rule"}`} />
+          <p className="col-span-full md:col-span-2 xl:col-span-4">
+            Pedro Braga
+            <span className="block text-muted">{t.role}</span>
+            <span className="block text-muted">{t.region}</span>
+          </p>
+          <nav aria-label={t.projects} className={`${column} md:col-start-3 md:col-span-3 xl:col-start-5 xl:col-span-4`}>
+            {sortedProjects.map((project) => (
+              <TransitionLink key={project.slug} href={`/projetos/${project.slug}`} className="link-underline focus-ring">
+                {project.wheelName}
+              </TransitionLink>
+            ))}
+            <TransitionLink href="/sobre-mim" className="link-underline focus-ring">
+              {t.about}
+            </TransitionLink>
+          </nav>
+          <div className={`${column} md:col-start-6 md:col-span-3 xl:col-start-9 xl:col-span-4`}>
+            {contactLinks(lang).map((item) => {
+              const external = item.href.startsWith("http");
+              return (
                 <a
+                  key={item.label}
                   href={item.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="link-underline focus-ring tap-target text-16 text-muted"
+                  className="link-underline focus-ring"
                 >
                   {item.label}
                 </a>
-              </li>
-            );
-          })}
+              );
+            })}
+          </div>
+          <p className="col-span-2 mt-6 text-14 text-muted md:col-span-5 md:mt-16 xl:col-span-8">© 2026 Pedro Braga</p>
+          <div className="col-span-2 mt-6 text-14 md:col-start-6 md:col-span-3 md:mt-16 xl:col-start-9 xl:col-span-4">
+            <BackToTop label={t.backToTop} />
+          </div>
         </Grid>
       </footer>
     );

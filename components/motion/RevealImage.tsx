@@ -2,6 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { OpenImage } from "@/components/gallery/ProjectGallery";
 import { Picture, getImageSize } from "@/components/media/Picture";
 import { useEntranceReady } from "@/lib/stage";
 import { DURATION, EASE_SOFT } from "@/lib/motion";
@@ -16,6 +17,7 @@ import { DURATION, EASE_SOFT } from "@/lib/motion";
  * desenhar os pixels da variante na nitidez máxima.
  *
  * - Sem `aspect`, usa a proporção natural do arquivo: nada é cortado.
+ * - Dentro de um projeto, clicar abre o visualizador (components/gallery).
  * - `priority` (capa): carrega antes de tudo e entra assim que a abertura
  *   termina, sem esperar a rolagem.
  */
@@ -32,6 +34,7 @@ export function RevealImage({
   src: string;
   alt: string;
   sizes: string;
+  /** Só para retratos (Sobre mim): imagem de projeto nunca é recortada. */
   aspect?: string;
   focal?: string;
   priority?: boolean;
@@ -82,6 +85,7 @@ export function RevealImage({
           className="block h-full w-full"
         />
       </motion.div>
+      <OpenImage src={src} alt={alt} />
     </div>
   );
 }

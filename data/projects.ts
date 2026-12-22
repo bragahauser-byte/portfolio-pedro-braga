@@ -1,3 +1,5 @@
+import type { COMPOSITIONS } from "@/components/Grid";
+
 // Dados dos projetos — tudo que aparece em /projetos/[slug] e na Home sai
 // daqui, então um projeto novo entra só editando este arquivo:
 // 1. Coloque as imagens em /public/images/projects/<slug>/ com nomes
@@ -10,27 +12,20 @@
 // à vontade, reescrever nunca.
 
 /**
- * Como as imagens de uma seção se compõem no grid de 12 colunas (posições
- * em IMAGE_COLUMNS, components/Grid.tsx). Toda imagem divide pelo menos
- * uma borda com o texto, que ocupa as colunas 5–11:
- * - "full": colunas 1–12, de margem a margem.
- * - "pair": duas imagens lado a lado, colunas 1–6 e 7–12.
- * - "offset-text": colunas 5–12 — começa com o texto e vai até a margem
- *   direita (boa para verticais).
- * Proporção natural do arquivo; quando uma imagem precisa caber no grid
- * (ex.: vertical muito alta), `aspect` recorta com `focal`.
- * No mobile tudo vira uma coluna, de borda a borda.
+ * Composição das imagens de uma seção no grid (COMPOSITIONS, em
+ * components/Grid.tsx). Escolha pela imagem: panorama → "full"; vertical →
+ * "text-narrow" ou "stagger" (duas); quase quadrada → "right-half"; duas
+ * vistas do mesmo percurso → "diagonal"; detalhe + conjunto →
+ * "small-large". Sempre na proporção natural do arquivo, sem corte.
  */
-export type ImageLayout = "full" | "pair" | "offset-text";
+export type ImageLayout = keyof typeof COMPOSITIONS;
 
 export type ProjectImage = {
   src: string;
   /** Alt descritivo em pt-BR — o que a imagem realmente mostra. */
   alt: string;
-  /** object-position para recortes (ex.: "40% 50%"). Padrão: centro. */
+  /** object-position dos cartões da home (ex.: "40% 50%"). Padrão: centro. */
   focal?: string;
-  /** Recorte para caber no grid (ex.: "4/5"). Sem ele, proporção natural. */
-  aspect?: string;
 };
 
 export type SectionMedia = {
@@ -105,8 +100,8 @@ export type Project = {
   /** Capa: card da Home, primeira imagem da abertura e imagem OG. */
   hero: ProjectImage;
   /**
-   * Imagens do modelo 3D, mostradas logo depois da capa, no início da
-   * página: a primeira em largura total e as demais em pares.
+   * Imagens do modelo 3D, num capítulo horizontal logo depois da primeira
+   * seção (SECTIONS_BEFORE_MODEL, em lib/gallery.ts).
    */
   model3d?: ProjectImage[];
   /** Texto curto que apresenta o modelo 3D (como o das seções). */
@@ -212,7 +207,7 @@ export const projects: Project[] = [
             ],
           },
           {
-            layout: "full",
+            layout: "left",
             images: [
               {
                 src: `${EIXO}/vista-superior-conjunto.png`,
@@ -227,7 +222,7 @@ export const projects: Project[] = [
         body: "A galeria vence o desnível entre as duas avenidas por meio de uma escadaria e rampa na fachada oeste, com bancos e árvores que transformam a circulação em uma praça verticalizada — acessível a moradores, trabalhadores e usuários da Estação Oratório.",
         media: [
           {
-            layout: "pair",
+            layout: "diagonal",
             images: [
               {
                 src: `${EIXO}/praca-niveis-monotrilho.png`,
@@ -249,7 +244,7 @@ export const projects: Project[] = [
         body: "Catorze lojas de diferentes dimensões ocupam o térreo, entre barbearia, loja de roupas, minimercado e lanchonetes. Um bicicletário para 200 bicicletas dialoga com a ciclovia da Avenida Anhaia Mello, tornando a galeria também um ponto de parada para ciclistas.",
         media: [
           {
-            layout: "offset-text",
+            layout: "right-half",
             images: [
               {
                 src: `${EIXO}/torre-residencial-embasamento.png`,
@@ -264,7 +259,7 @@ export const projects: Project[] = [
         body: "Vãos amplos garantem ventilação cruzada, luz natural e visibilidade entre o interior e o espaço público. O setor recebe ainda eventos temporários, como feiras e atividades comunitárias, reforçando o caráter aberto do projeto.",
         media: [
           {
-            layout: "pair",
+            layout: "stagger",
             images: [
               {
                 src: `${EIXO}/torre-fachada-vertical-b.jpg`,
@@ -298,13 +293,11 @@ export const projects: Project[] = [
         body: "Inserido em um entorno predominantemente residencial e com baixa diversidade comercial, o projeto propõe maior ênfase em comércio e serviços, consolidando-se como um polo de atividades para a região.",
         media: [
           {
-            layout: "offset-text",
+            layout: "text-narrow",
             images: [
               {
                 src: `${EIXO}/varanda-vista-cidade.png`,
                 alt: "Varanda de um apartamento ao sol, com poltrona e plantas, olhando para os telhados do bairro e os prédios ao longe",
-                aspect: "4/5",
-                focal: "50% 60%",
               },
             ],
           },
@@ -471,7 +464,7 @@ export const projects: Project[] = [
         body: "O projeto surgiu da proposta de transformar um quintal pouco utilizado em uma área gourmet voltada ao convívio entre amigos e familiares. A intervenção buscou criar um ambiente confortável e acolhedor, integrando cozinha, estar e lazer em um mesmo espaço, pensado para receber sem perder a sensação de casa.",
         media: [
           {
-            layout: "pair",
+            layout: "small-large",
             images: [
               {
                 src: `${GJ}/cozinha-ilha-detalhe.jpg`,
@@ -499,7 +492,7 @@ export const projects: Project[] = [
         body: "A linguagem contemporânea incorpora referências industriais por meio das estruturas metálicas, esquadrias e elementos em preto, equilibradas pela presença da madeira, da vegetação e de uma iluminação predominantemente quente. O paisagismo participa dos ambientes e contribui para tornar o conjunto mais leve e convidativo — mais do que uma nova função para o quintal, um espaço de permanência.",
         media: [
           {
-            layout: "full",
+            layout: "right",
             images: [
               {
                 src: `${GJ}/varanda-lounge-cozinha.jpg`,

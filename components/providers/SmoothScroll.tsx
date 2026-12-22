@@ -23,13 +23,19 @@ export function scrollToElement(element: HTMLElement) {
   else element.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/** Trava/destrava a rolagem (lightbox aberto). */
+/**
+ * Trava/destrava a rolagem (visualizador aberto). O espaço da barra de
+ * rolagem é compensado: nada na página muda de largura nem de posição.
+ */
 export function setScrollLocked(locked: boolean) {
   if (lenis) {
     if (locked) lenis.stop();
     else lenis.start();
   }
-  document.documentElement.style.overflow = locked ? "hidden" : "";
+  const html = document.documentElement;
+  const bar = window.innerWidth - html.clientWidth;
+  html.style.paddingRight = locked && bar > 0 ? `${bar}px` : "";
+  html.style.overflow = locked ? "hidden" : "";
 }
 
 /**

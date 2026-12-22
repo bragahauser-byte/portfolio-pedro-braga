@@ -2,8 +2,8 @@ import type { Config } from "tailwindcss";
 
 // Design tokens medidos nas referências da Idea Zarvos (referencia de projeto/).
 //
-// Grid: 12 colunas ≥1280px (margem 80px, gutter 20px), 8 no tablet
-// (margem 40px), 4 no mobile (margem 20px, gutter 16px). Valores em CSS vars
+// Grid: 12 colunas ≥1280px (margem 40px, gutter 24px), 8 no tablet
+// (margem 32px, gutter 20px), 4 no mobile (margem 24px, gutter 16px). Valores em CSS vars
 // (app/globals.css, --grid-*), lidos pelo Grid.tsx e pelo overlay (tecla G).
 //
 // Regra da tipografia: todo texto começa SEMPRE na mesma coluna — a 5 no
@@ -63,7 +63,7 @@ const config: Config = {
         image: "0px", // a referência usa cantos retos
       },
       maxWidth: {
-        site: "1920px",
+        site: "var(--site-max)",
         // largura máxima medida das linhas de texto da referência (~680px)
         text: "680px",
         small: "480px",

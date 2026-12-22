@@ -67,18 +67,22 @@ Sempre `<Grid>` (ou `<GridMargin>`) de `@/components/Grid`, nunca margens hardco
 
 | Tela      | Colunas | Margem | Gutter |
 | --------- | ------- | ------ | ------ |
-| ≥ 1280px  | 12      | 80px   | 20px   |
-| 768–1279  | 8       | 40px   | 20px   |
-| < 768px   | 4       | 20px   | 16px   |
+| ≥ 1280px  | 12      | 40px   | 24px   |
+| 768–1279  | 8       | 32px   | 20px   |
+| < 768px   | 4       | 24px   | 16px   |
+
+O conteúdo vai até 1440px (`--site-max`, 1520px com as margens). A home usa a
+largura toda.
 
 **Regra da tipografia:** todo texto começa sempre na mesma coluna — a 5 no desktop,
 a 3 no tablet, a margem no mobile (`TEXT_COLUMN` / `TEXT_COLUMN_WIDE` em
 `components/Grid.tsx`). Só as imagens mudam de posição. Valores medidos nas
 referências da Idea Zarvos.
 
-**Imagens:** só nas posições de `IMAGE_COLUMNS` (full 1–12, offset-left 1–8,
-offset-text 5–12, offset-right 7–12, half 1–6 / 7–12), sempre na proporção
-natural do arquivo. Entram com um fade lento, surgindo do branco.
+**Imagens:** só nas composições de `COMPOSITIONS` (`full` 1–12, `left` 1–8,
+`right` 5–12, `right-half` 7–12, `text-narrow` 5–9, `diagonal` 1–8 / 5–12,
+`small-large` 1–5 / 6–12, `stagger` 1–5 / 8–12), sempre na proporção natural
+do arquivo. Entram com um fade lento, surgindo do branco.
 
 **Ritmo vertical:** `SECTION_SPACE` (120 / 180 / 240px) entre blocos,
 `HEADING_SPACE` do título ao conteúdo, `MEDIA_SPACE` do texto às imagens e
@@ -94,6 +98,16 @@ maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
 `public/images/pages/<página>/`.
 **Cores:** texto #000, secundário #999, fios #EEE.
 
+## Galerias e visualizador
+
+- `HorizontalGallery` (modelo 3D e desenhos): a seção fica presa e a rolagem
+  vertical leva a fila da margem esquerda até a última imagem encostar na
+  direita; depois a página segue. Com movimento reduzido vira rolagem lateral
+  comum. Não há corte: as pranchas entram inteiras.
+- `Lightbox`: abre por qualquer imagem do projeto (`OpenImage`). A ordem vem de
+  `galleryItems` em `lib/gallery.ts` e tem de ser a mesma da página.
+- Plantas, cortes, croquis e vistas do modelo nunca são editados: só exibidos.
+
 ## Adicionando um projeto
 
 1. Coloque as imagens em `/public/images/projects/<slug>/` com nomes descritivos.
@@ -101,7 +115,7 @@ maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
    eles nunca são cortados nem aparados.
 2. Rode `npm run images` para gerar as variantes AVIF/WebP e atualizar o manifesto.
 3. Adicione uma entrada em `data/projects.ts`: `hero`, `opening`, `sections[]` (com
-   `media[].layout`: `full`, `panorama`, `pair`, `offset-left` ou `offset-right`),
+   `media[].layout`: um nome de `COMPOSITIONS`),
    `numbers[]`, `specs[]`, `credits` e `drawings[]`. A página é gerada sozinha.
 
 Regra de conteúdo: textos, números e créditos vêm do Pedro. A diagramação muda;
@@ -115,4 +129,4 @@ Os `TODO` no código marcam informação que falta:
 - Ano do TFG (para os metadados da abertura).
 - Uso, Área do terreno, CA e TO da Área Gourmet G&J (essas linhas ficam fora da ficha até lá).
 - Meta description do G&J (texto novo aguardando aprovação).
-- Subtítulo do bloco "Outros projetos" e foto/croqui do Sobre mim.
+- Foto/croqui do Sobre mim.

@@ -1,60 +1,28 @@
-"use client";
-
-import { useState } from "react";
-import { Grid, HEADING_SPACE, SECTION_TITLE, IMAGE_COLUMNS, TEXT_COLUMN } from "@/components/Grid";
-import { Picture } from "@/components/media/Picture";
+import { HorizontalGallery } from "@/components/gallery/HorizontalGallery";
+import { Grid, SECTION_TITLE, TEXT_COLUMN } from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { Drawing } from "@/data/projects";
-import { useUi } from "@/lib/i18n";
-import { Lightbox } from "./Lightbox";
+import { ui, type Lang } from "@/lib/i18n-core";
 
 /**
- * "Plantas e cortes": título na coluna da tipografia; desenhos em grade
- * 2×N (colunas 1–6 / 7–12) sobre off-white, sempre inteiros
- * (object-contain), com legenda 14/20. Clique abre o lightbox.
+ * "Plantas e cortes": título na coluna da tipografia e as pranchas num
+ * capítulo horizontal sobre off-white, sempre inteiras (quadro 3:2, a
+ * proporção das pranchas), com número e legenda.
  */
-export function ProjectDrawings({ drawings }: { drawings: Drawing[] }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const t = useUi();
+export function ProjectDrawings({ drawings, lang }: { drawings: Drawing[]; lang: Lang }) {
   if (drawings.length === 0) return null;
+  const label = ui(lang).drawings;
 
   return (
-    <section aria-labelledby="desenhos" className="mt-30 bg-drawing py-30 md:mt-45 md:py-45 xl:mt-60 xl:py-60">
+    <section aria-labelledby="desenhos" className="mt-30 bg-drawing pt-16 md:mt-45 md:pt-24 xl:mt-60 xl:pt-30">
       <Grid>
         <FadeIn className={TEXT_COLUMN}>
           <h2 id="desenhos" className={SECTION_TITLE}>
-            {t.drawings}
+            {label}
           </h2>
         </FadeIn>
       </Grid>
-      <Grid as="ul" className={`${HEADING_SPACE} gap-y-10 md:gap-y-12`}>
-        {drawings.map((drawing, index) => (
-          <FadeIn as="li" key={drawing.src} delay={(index % 2) * 0.08} className={IMAGE_COLUMNS.half}>
-            <button
-              type="button"
-              onClick={() => setOpen(index)}
-              aria-label={`${t.enlargeDrawing}: ${drawing.caption}`}
-              className="focus-ring group block w-full text-left"
-            >
-              <span data-frame className="block aspect-[3/2] overflow-hidden bg-paper p-4 md:p-6">
-                <Picture
-                  src={drawing.src}
-                  alt={drawing.alt}
-                  fit="contain"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  imgClassName="transition-transform duration-[1200ms] ease-expo-out group-hover:scale-[1.02] motion-reduce:transition-none"
-                />
-              </span>
-              <span className="mt-3 flex gap-4 text-14">
-                <span className="tnum text-muted">{String(index + 1).padStart(2, "0")}</span>
-                <span>{drawing.caption}</span>
-              </span>
-            </button>
-          </FadeIn>
-        ))}
-      </Grid>
-
-      <Lightbox items={drawings} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
+      <HorizontalGallery kind="drawings" label={label} ratio={1.5} items={drawings} />
     </section>
   );
 }

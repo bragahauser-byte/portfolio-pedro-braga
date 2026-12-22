@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
+import { ProjectGallery } from "@/components/gallery/ProjectGallery";
 import { ProjectClosing } from "@/components/project/ProjectClosing";
 import { ProjectDrawings } from "@/components/project/ProjectDrawings";
 import { ProjectHero } from "@/components/project/ProjectHero";
+import { ProjectModel } from "@/components/project/ProjectModel";
 import { ProjectNumbers } from "@/components/project/ProjectNumbers";
 import { ProjectOpening } from "@/components/project/ProjectOpening";
 import { ProjectSection } from "@/components/project/ProjectSection";
 import { ProjectSpecs } from "@/components/project/ProjectSpecs";
 import { ProjectTopBar } from "@/components/project/ProjectTopBar";
-import { getNextProject, getProjectBySlug, projects, sortedProjects, type Project } from "@/data/projects";
+import { getNextProject, getProjectBySlug, projects, type Project } from "@/data/projects";
 import { localizeProject } from "@/data/projects-en";
+import { SECTIONS_BEFORE_MODEL, galleryItems } from "@/lib/gallery";
 import { Localized } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n-core";
 import { buildMetadata, pageJsonLd, projectJsonLd } from "@/lib/seo";
@@ -35,7 +38,6 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
-  const others = sortedProjects.filter((other) => other.slug !== project.slug).map((p) => localizeProject(p, lang));
   const next = localizeProject(getNextProject(project.slug), lang);
   const localized = localizeProject(project, lang);
 
@@ -44,24 +46,32 @@ function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
       <ProjectTopBar slug={project.slug} />
       <main>
         <ProjectHero project={localized} />
-        <ProjectOpening project={localized} lang={lang} />
-        {localized.sections.map((section) => (
-          <ProjectSection key={section.title} section={section} />
-        ))}
-        <ProjectDrawings drawings={localized.drawings} />
+        <ProjectGallery items={galleryItems(localized, lang)}>
+          <ProjectOpening project={localized} />
+          {localized.sections.slice(0, SECTIONS_BEFORE_MODEL).map((section) => (
+            <ProjectSection key={section.title} section={section} />
+          ))}
+          <ProjectModel project={localized} lang={lang} />
+          {localized.sections.slice(SECTIONS_BEFORE_MODEL).map((section) => (
+            <ProjectSection key={section.title} section={section} />
+          ))}
+          <ProjectDrawings drawings={localized.drawings} lang={lang} />
+        </ProjectGallery>
         <ProjectNumbers numbers={localized.numbers} lang={lang} />
         <ProjectSpecs project={localized} lang={lang} />
-        <ProjectClosing others={others} next={next} lang={lang} />
+        <ProjectClosing next={next} lang={lang} />
       </main>
-      <Footer theme="dark" lang={lang} variant="links" />
+      <Footer theme="dark" lang={lang} variant="project" />
     </>
   );
 }
 
 /**
  * Página de projeto, de cima para baixo: faixa fixa (Pedro Braga / ×) →
- * título e frase na coluna da tipografia → capa → modelo 3D → seções → plantas e cortes →
- * números → ficha técnica → fechamento escuro → contato. Renderizada nos
+ * título e frase na coluna da tipografia → capa → conceito → modelo 3D
+ * (capítulo horizontal) → demais seções → plantas e cortes (capítulo
+ * horizontal) → números → ficha técnica → próximo projeto → rodapé.
+ * Toda imagem abre o visualizador do projeto (ProjectGallery). Renderizada nos
  * dois idiomas; <Localized> mostra o escolhido. Tudo vem de data/.
  */
 export default function ProjectPage({ params }: { params: { slug: string } }) {

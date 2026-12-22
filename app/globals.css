@@ -4,10 +4,12 @@
 
 :root {
   /* Grid — única fonte de verdade para margem, gutter e nº de colunas.
-     Mobile: 4 colunas / margem 20px / gutter 16px. */
+     Mobile: 4 colunas / margem 24px / gutter 16px.
+     --site-max: 1440px de conteúdo + as duas margens do desktop. */
   --grid-cols: 4;
-  --grid-margin: 20px;
+  --grid-margin: 24px;
   --grid-gutter: 16px;
+  --site-max: 1520px;
 
   --color-focus: #000000;
   --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -16,7 +18,7 @@
 @media (min-width: 768px) {
   :root {
     --grid-cols: 8;
-    --grid-margin: 40px;
+    --grid-margin: 32px;
     --grid-gutter: 20px;
   }
 }
@@ -24,7 +26,8 @@
 @media (min-width: 1280px) {
   :root {
     --grid-cols: 12;
-    --grid-margin: 80px; /* medido na referência: 80px a 1440px */
+    --grid-margin: 40px;
+    --grid-gutter: 24px;
   }
 }
 
@@ -69,7 +72,7 @@ html.lenis body {
     margin-left: auto;
     margin-right: auto;
     width: 100%;
-    max-width: 1920px;
+    max-width: var(--site-max);
   }
 }
 
@@ -215,6 +218,10 @@ dt {
    demais para a arquitetura), encostados embaixo; o branco fica entre o
    cabeçalho e a fila. Nome do projeto acima da foto, só no hover (em telas
    de toque ele fica sempre visível). */
+/* A galeria da home vai de borda a borda: o cabeçalho acompanha. */
+.home .site-grid {
+  max-width: none;
+}
 .home {
   --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 2.25), calc((100svh - 240px) * 4 / 3));
   --card-gap: 12px;
@@ -400,4 +407,172 @@ html[data-intro="skip"] #pb-intro {
 /* Sobre mim é uma página escura inteira: traço claro. */
 html:has(.theme-dark.min-h-screen) {
   --sb-thumb: #ffffff;
+}
+
+/* Capítulo horizontal (components/gallery/HorizontalGallery.tsx). Tudo sai
+   das medidas do grid, em cqw (largura real, sem a barra de rolagem): a
+   altura da seção é a tela + o percurso da fila, já no primeiro paint. */
+.hgallery-box {
+  container-type: inline-size;
+}
+.hgallery {
+  --content: calc(min(100cqw, var(--site-max)) - 2 * var(--grid-margin));
+  --col: calc((var(--content) - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
+  /* Mobile: a imagem inteira na largura do conteúdo, em duas linhas. */
+  --rows: 2;
+  --cols: var(--count-2);
+  --item-w: min(var(--content), calc((100svh - 300px) / 2 * var(--ratio)));
+  --track: calc(var(--cols) * (var(--item-w) + var(--grid-gutter)) - var(--grid-gutter));
+  --bar: 72px; /* faixa fixa do topo */
+  position: relative;
+  height: calc(100svh + max(0px, var(--track) - var(--content)));
+}
+.hgallery-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: var(--bar);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+}
+.hgallery-frame {
+  width: 100%;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+.hgallery-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  grid-auto-columns: var(--item-w);
+  gap: 24px var(--grid-gutter);
+  width: max-content;
+  will-change: transform;
+}
+.hgallery-image {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio);
+  background: #ffffff;
+}
+@media (min-width: 768px) {
+  .hgallery {
+    --bar: 88px;
+    --item-w: min(calc(6 * var(--col) + 5 * var(--grid-gutter)), calc((100svh - 340px) / 2 * var(--ratio)));
+  }
+}
+/* Uma linha só: telas deitadas. 8 das 12 colunas; a próxima aparece ao lado. */
+@media (orientation: landscape), (max-height: 639px) {
+  .hgallery {
+    --rows: 1;
+    --cols: var(--count);
+    --item-w: min(var(--content), calc((100svh - 180px) * var(--ratio)));
+  }
+}
+@media (orientation: landscape) and (min-width: 768px) {
+  .hgallery {
+    --item-w: min(calc(6 * var(--col) + 5 * var(--grid-gutter)), calc((100svh - 190px) * var(--ratio)));
+  }
+}
+@media (orientation: landscape) and (min-width: 1280px) {
+  .hgallery {
+    --bar: 96px;
+    --item-w: min(calc(8 * var(--col) + 7 * var(--grid-gutter)), calc((100svh - 236px) * var(--ratio)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hgallery {
+    height: auto;
+  }
+  .hgallery-pin {
+    position: static;
+    height: auto;
+    padding: 64px 0;
+    touch-action: auto;
+  }
+  .hgallery-view {
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+}
+
+/* Visualizador (components/gallery/Lightbox.tsx). */
+.lightbox-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: 12px;
+}
+.lightbox-bottom {
+  padding-top: 8px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.lightbox-stage {
+  container-type: size;
+}
+@media (min-width: 768px) {
+  .lightbox-stage {
+    margin: 0 var(--grid-margin);
+  }
+}
+.lightbox-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+/* O ponto do site (13px) cresce no disco com a seta da direção. Preto com
+   fio claro: aparece sobre o fundo escuro e sobre as pranchas brancas. */
+.lightbox-cursor > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 999px;
+  background: #000000;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
+  opacity: 0;
+  transform: scale(0.27);
+  transition:
+    transform 450ms var(--ease-expo-out),
+    opacity 200ms linear;
+}
+.lightbox-cursor svg {
+  transition: transform 450ms var(--ease-expo-out);
+}
+.lightbox-cursor[data-side] > span {
+  opacity: 1;
+  transform: scale(1);
+}
+.lightbox-cursor[data-side="prev"] svg {
+  transform: rotate(-180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-cursor {
+    display: block;
+  }
+  .theme-dark .lightbox-stage,
+  .theme-dark .lightbox-stage * {
+    cursor: none;
+  }
+  .theme-dark .lightbox-stage.is-zoomed,
+  .theme-dark .lightbox-stage.is-zoomed * {
+    cursor: grab;
+  }
+  .theme-dark .lightbox-stage.is-dragging,
+  .theme-dark .lightbox-stage.is-dragging * {
+    cursor: grabbing;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-cursor > span,
+  .lightbox-cursor svg {
+    transition: none;
+  }
 }

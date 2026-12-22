@@ -1,15 +1,14 @@
 import { ElementType, HTMLAttributes, ReactNode } from "react";
 
 /**
- * Grid do site: 12 colunas ≥1280px (margem 80px, gutter 20px), 8 no
- * tablet ≥768px (margem 40px, gutter 20px) e 4 no mobile (margem 20px,
- * gutter 16px). Os valores vêm das CSS vars --grid-* em app/globals.css.
+ * Grid do site: 12 colunas ≥1280px (margem 40px, gutter 24px), 8 no
+ * tablet ≥768px (margem 32px, gutter 20px) e 4 no mobile (margem 24px,
+ * gutter 16px), com conteúdo de no máximo 1440px. Os valores vêm das CSS
+ * vars --grid-* em app/globals.css, a única fonte dessas medidas.
  *
  * Toda página e componente DEVE usar este grid em vez de margens
  * hardcoded. Os spans são escritos por breakpoint, ex.:
  * `col-span-4 md:col-span-6 xl:col-span-5 xl:col-start-5`.
- * Compatibilidade com a base antiga de 6 colunas: cada coluna antiga =
- * span 2 no desktop (col-span-3 de 6 → xl:col-span-6 de 12).
  *
  * Exceção deliberada: `.mobile-bleed` (globals.css) faz uma imagem correr
  * de borda a borda no mobile.
@@ -42,19 +41,64 @@ export const TEXT_COLUMN = "col-span-full md:col-start-3 md:col-span-6 xl:col-st
 export const TEXT_COLUMN_WIDE = "col-span-full md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-8";
 
 /**
- * Posições de imagem — as únicas peças que mudam de lugar no grid. Toda
- * imagem encosta nas margens do site e divide uma borda com o texto:
- * - full: colunas 1–12, de margem a margem (tablet 1–8)
- * - offset-text: 5–12, do início da coluna do texto até a margem direita
- *   (tablet 3–8) — para verticais
- * - half: metade do grid, 1–6 ou 7–12 (tablet 1–4 ou 5–8)
- * No mobile todas ocupam as 4 colunas.
+ * Composições de imagem — a assimetria do site. Cada nome é um arranjo
+ * fixo de colunas (12 no desktop / 8 no tablet / 4 no mobile), na ordem
+ * das imagens. O texto fica sempre na coluna 5; quem se move é a imagem,
+ * e toda borda cai numa linha do grid. O desnível entre duas imagens é
+ * sempre o mesmo passo (STAGGER), nunca uma margem avulsa.
  */
-export const IMAGE_COLUMNS = {
-  full: "col-span-full",
-  "offset-text": "col-span-full md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-8",
-  half: "col-span-full md:col-span-4 xl:col-span-6",
+const STAGGER = "md:mt-24 xl:mt-60";
+const BLEED = "mobile-bleed col-span-full";
+
+export const COMPOSITIONS = {
+  /** Panorama, de margem a margem. */
+  full: [BLEED],
+  /** 8 colunas à esquerda, vazio à direita. */
+  left: [`${BLEED} md:col-span-6 xl:col-span-8`],
+  /** 8 colunas a partir da coluna do texto. */
+  right: [`${BLEED} md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-8`],
+  /** 6 colunas na metade direita (imagens quase quadradas). */
+  "right-half": [`${BLEED} md:col-start-3 md:col-span-6 xl:col-start-7 xl:col-span-6`],
+  /** 5 colunas sob o texto, vazio dos dois lados (verticais). */
+  "text-narrow": [`${BLEED} md:col-start-3 md:col-span-4 xl:col-start-5 xl:col-span-5`],
+  /** Duas imagens em diagonal: 1–8 e, abaixo, 5–12. */
+  diagonal: [
+    `${BLEED} md:col-span-6 xl:col-span-8`,
+    `${BLEED} md:col-start-3 md:col-span-6 xl:col-start-5 xl:col-span-8`,
+  ],
+  /** Pequena e grande apoiadas na mesma base: 1–5 e 6–12. */
+  "small-large": [
+    `${BLEED} md:col-span-3 xl:col-span-5 md:self-end`,
+    `${BLEED} md:col-span-5 xl:col-span-7`,
+  ],
+  /** Duas verticais desencontradas: 1–5 e 8–12, a segunda mais baixa.
+      No mobile a segunda ocupa 3 das 4 colunas, encostada à direita. */
+  stagger: [
+    `${BLEED} md:col-span-4 xl:col-span-5`,
+    `col-start-2 col-span-3 md:col-start-5 md:col-span-4 xl:col-start-8 xl:col-span-5 ${STAGGER}`,
+  ],
 } as const;
+
+/** `sizes` de cada imagem da composição (desktop limitado a 1440px). */
+export const COMPOSITION_SIZES: Record<keyof typeof COMPOSITIONS, string[]> = {
+  full: ["(min-width: 1520px) 1440px, 100vw"],
+  left: ["(min-width: 1520px) 952px, (min-width: 768px) 75vw, 100vw"],
+  right: ["(min-width: 1520px) 952px, (min-width: 768px) 75vw, 100vw"],
+  "right-half": ["(min-width: 1520px) 708px, (min-width: 768px) 75vw, 100vw"],
+  "text-narrow": ["(min-width: 1520px) 586px, (min-width: 768px) 50vw, 100vw"],
+  diagonal: [
+    "(min-width: 1520px) 952px, (min-width: 768px) 75vw, 100vw",
+    "(min-width: 1520px) 952px, (min-width: 768px) 75vw, 100vw",
+  ],
+  "small-large": [
+    "(min-width: 1520px) 586px, (min-width: 768px) 42vw, 100vw",
+    "(min-width: 1520px) 830px, (min-width: 768px) 60vw, 100vw",
+  ],
+  stagger: [
+    "(min-width: 1520px) 586px, (min-width: 768px) 50vw, 100vw",
+    "(min-width: 1520px) 586px, (min-width: 768px) 50vw, 75vw",
+  ],
+};
 
 /**
  * Ritmo vertical — os mesmos intervalos em todas as páginas.

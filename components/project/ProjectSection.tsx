@@ -1,36 +1,27 @@
-import { Grid, IMAGE_COLUMNS, MEDIA_GAP, MEDIA_SPACE, SECTION_LEAD, SECTION_SPACE, SECTION_TITLE, TEXT_COLUMN } from "@/components/Grid";
+import {
+  COMPOSITIONS,
+  COMPOSITION_SIZES,
+  Grid,
+  MEDIA_GAP,
+  MEDIA_SPACE,
+  SECTION_LEAD,
+  SECTION_SPACE,
+  SECTION_TITLE,
+  TEXT_COLUMN,
+} from "@/components/Grid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { RevealImage } from "@/components/motion/RevealImage";
-import type { ImageLayout, ProjectSection as SectionData, SectionMedia } from "@/data/projects";
+import type { ProjectSection as SectionData, SectionMedia } from "@/data/projects";
 
-// `sizes` generoso: sempre a variante que cobre a tela retina inteira.
-const SIZES: Record<ImageLayout, string> = {
-  full: "100vw",
-  "offset-text": "(min-width: 768px) 75vw, 100vw",
-  pair: "(min-width: 768px) 50vw, 100vw",
-};
-
-/**
- * Composições de imagem nas posições fixas de IMAGE_COLUMNS (Grid.tsx) —
- * toda imagem divide uma borda com a coluna do texto. Proporção natural,
- * ou o recorte `aspect` quando a imagem precisa caber no grid.
- */
+/** Uma composição (COMPOSITIONS, em Grid.tsx): cada imagem nas suas colunas. */
 function MediaBlock({ media }: { media: SectionMedia }) {
-  const images = media.layout === "pair" ? media.images.slice(0, 2) : media.images.slice(0, 1);
-  const columns = media.layout === "pair" ? IMAGE_COLUMNS.half : IMAGE_COLUMNS[media.layout];
+  const columns = COMPOSITIONS[media.layout];
+  const sizes = COMPOSITION_SIZES[media.layout];
 
   return (
     <Grid className="items-start gap-y-gutter">
-      {images.map((image) => (
-        <RevealImage
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          focal={image.focal}
-          aspect={image.aspect}
-          sizes={SIZES[media.layout]}
-          className={`mobile-bleed ${columns}`}
-        />
+      {media.images.slice(0, columns.length).map((image, index) => (
+        <RevealImage key={image.src} src={image.src} alt={image.alt} sizes={sizes[index]} className={columns[index]} />
       ))}
     </Grid>
   );
