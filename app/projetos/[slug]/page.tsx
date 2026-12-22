@@ -46,7 +46,7 @@ function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
       <ProjectTopBar slug={project.slug} />
       <main>
         <ProjectHero project={localized} />
-        <ProjectGallery items={galleryItems(localized, lang)}>
+        <ProjectGallery items={galleryItems(localized)}>
           <ProjectOpening project={localized} />
           {localized.sections.slice(0, SECTIONS_BEFORE_MODEL).map((section) => (
             <ProjectSection key={section.title} section={section} />

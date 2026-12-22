@@ -34,7 +34,11 @@ export function RevealImage({
   src: string;
   alt: string;
   sizes: string;
-  /** Só para retratos (Sobre mim): imagem de projeto nunca é recortada. */
+  /**
+   * Recorte só na exibição (retratos e composições verticais); o arquivo
+   * não muda e o visualizador mostra a imagem inteira. Desenho técnico e
+   * modelo 3D nunca passam por aqui.
+   */
   aspect?: string;
   focal?: string;
   priority?: boolean;

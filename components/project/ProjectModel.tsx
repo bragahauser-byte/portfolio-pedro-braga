@@ -28,7 +28,7 @@ export function ProjectModel({ project, lang }: { project: Project; lang: Lang }
         kind="model"
         label={label}
         ratio={2}
-        items={images.map((image) => ({ src: image.src, alt: image.alt, caption: label }))}
+        items={images}
       />
     </section>
   );

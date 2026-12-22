@@ -30,7 +30,7 @@ export function Footer({
     return (
       <footer
         id="contato"
-        className={`w-full pb-6 md:pb-10 ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
+        className={`w-full pb-page-bottom ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
       >
         <Grid className="gap-y-12 text-16">
           <div className={`col-span-full border-t ${dark ? "border-paper/20" : "border-rule"}`} />
@@ -77,7 +77,7 @@ export function Footer({
   return (
     <footer
       id="contato"
-      className={`w-full py-6 md:py-10 ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
+      className={`w-full pb-page-bottom ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
     >
       <Grid className="items-start gap-y-4 text-14 md:text-16">
         <p className={`text-muted ${FOOTER_COLUMNS[0]}`}>

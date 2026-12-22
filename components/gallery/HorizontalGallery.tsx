@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, KeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from "react";
+import { CSSProperties, KeyboardEvent, PointerEvent, useCallback, useEffect, useRef } from "react";
 import { Picture } from "@/components/media/Picture";
 import { getLenis } from "@/components/providers/SmoothScroll";
 import type { GalleryItem } from "@/lib/gallery";
@@ -12,8 +12,6 @@ function scrollPage(top: number, smooth = false) {
   if (lenis) lenis.scrollTo(top, smooth ? { duration: 0.9 } : { immediate: true });
   else window.scrollTo({ top, behavior: "auto" });
 }
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Capítulo horizontal (plantas, cortes, modelo 3D): a página continua
@@ -28,6 +26,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  *   margem esquerda do grid e termina com a última imagem na direita.
  * - Gesto horizontal (dedo ou trackpad) vira a mesma rolagem.
  * - Movimento reduzido ou sem JS: fila com rolagem horizontal nativa.
+ *
+ * Sem contador nem linha de progresso: o movimento já diz o caminho.
  *
  * Os quadros têm a proporção `ratio` e a imagem entra inteira
  * (object-contain): desenho e modelo nunca são cortados.
@@ -48,8 +48,6 @@ export function HorizontalGallery({
   const pin = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
-  const bar = useRef<HTMLSpanElement>(null);
-  const [current, setCurrent] = useState(1);
 
   /** Medidas do trecho preso: início (px da página), extensão e percurso. */
   const measure = useCallback(() => {
@@ -70,27 +68,20 @@ export function HorizontalGallery({
       frame = 0;
       const list = track.current;
       if (!list || !view.current) return;
-      let p: number;
       if (media.matches) {
         list.style.transform = "";
-        const max = view.current.scrollWidth - view.current.clientWidth;
-        p = max > 0 ? view.current.scrollLeft / max : 1;
-      } else {
-        const { start, length, travel } = measure();
-        p = Math.min(1, Math.max(0, (window.scrollY - start) / length));
-        list.style.transform = `translate3d(${-p * travel}px,0,0)`;
+        return;
       }
-      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
-      setCurrent(Math.max(1, Math.round(p * (items.length - 1)) + 1));
+      const { start, length, travel } = measure();
+      const p = Math.min(1, Math.max(0, (window.scrollY - start) / length));
+      list.style.transform = `translate3d(${-p * travel}px,0,0)`;
     }
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    const native = view.current;
     update();
     window.addEventListener("scroll", request, { passive: true });
-    native?.addEventListener("scroll", request, { passive: true });
     media.addEventListener("change", request);
     const observer = new ResizeObserver(request);
     observer.observe(section.current!);
@@ -98,11 +89,10 @@ export function HorizontalGallery({
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", request);
-      native?.removeEventListener("scroll", request);
       media.removeEventListener("change", request);
       observer.disconnect();
     };
-  }, [items.length, measure]);
+  }, [measure]);
 
   // Trackpad na horizontal: vira a rolagem da página, sem o "voltar" do navegador.
   useEffect(() => {
@@ -193,35 +183,24 @@ export function HorizontalGallery({
           <div className="hgallery-frame">
             <div ref={view} className="hgallery-view">
               <ul ref={track} className="hgallery-track">
-                {items.map((item, index) => (
+                {items.map((item) => (
                   <li key={item.src} className="hgallery-item">
                     <span className="hgallery-image">
                       <Picture
                         src={item.src}
                         alt={item.alt}
                         fit="contain"
-                        sizes="(min-width: 1520px) 880px, (min-width: 768px) 64vw, 100vw"
+                        sizes="(min-width: 768px) 66vw, 100vw"
                         className="block h-full w-full"
                       />
                       <OpenImage src={item.src} alt={item.alt} />
                     </span>
                     {kind === "drawings" && (
-                      <span className="mt-3 flex gap-4 text-14">
-                        <span className="tnum text-muted">{pad(index + 1)}</span>
-                        <span className="truncate">{item.caption}</span>
-                      </span>
+                      <span className="mt-3 block truncate text-14">{item.caption}</span>
                     )}
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="mt-6 flex items-center gap-gutter md:mt-8" aria-hidden="true">
-              <span className="relative h-px flex-1 bg-ink/15">
-                <span ref={bar} className="absolute inset-0 origin-left bg-ink" style={{ transform: "scaleX(0)" }} />
-              </span>
-              <span className="tnum text-14 text-muted">
-                {pad(current)} / {pad(items.length)}
-              </span>
             </div>
           </div>
         </div>

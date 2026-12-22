@@ -6,22 +6,22 @@ import type { Project } from "@/data/projects";
 export function ProjectOpening({ project }: { project: Project }) {
   return (
     <section aria-label="Capa" className="pt-12 md:pt-16">
-      <Grid className="gap-y-gutter">
+      <Grid className="gap-y-section">
         <RevealImage
           src={project.hero.src}
           alt={project.hero.alt}
           priority
           cover
-          sizes={COMPOSITION_SIZES.full[0]}
-          className={COMPOSITIONS.full[0]}
+          sizes={COMPOSITION_SIZES.landscape}
+          className={COMPOSITIONS.landscape[0]}
         />
         {project.opening.map((image) => (
           <RevealImage
             key={image.src}
             src={image.src}
             alt={image.alt}
-            sizes={COMPOSITION_SIZES.full[0]}
-            className={COMPOSITIONS.full[0]}
+            sizes={COMPOSITION_SIZES.landscape}
+            className={COMPOSITIONS.landscape[0]}
           />
         ))}
       </Grid>

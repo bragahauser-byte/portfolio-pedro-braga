@@ -1,30 +1,28 @@
 import type { Project } from "@/data/projects";
-import { ui, type Lang } from "./i18n-core";
 
 export type GalleryItem = {
   src: string;
   alt: string;
-  /** Legenda curta do visualizador (nome do desenho ou tipo da imagem). */
-  caption: string;
+  /** Nome do desenho, sob a prancha na galeria horizontal. */
+  caption?: string;
 };
 
 /** Seção que vem antes do modelo 3D: conceito → modelo → resto da história. */
 export const SECTIONS_BEFORE_MODEL = 1;
 
 /** Todas as imagens do projeto na ordem em que aparecem na página, sem repetir. */
-export function galleryItems(project: Project, lang: Lang): GalleryItem[] {
-  const t = ui(lang);
+export function galleryItems(project: Project): GalleryItem[] {
   const fromSections = (sections: Project["sections"]) =>
     sections
       .flatMap((section) => section.media ?? [])
       .flatMap((media) => media.images)
-      .map((image) => ({ src: image.src, alt: image.alt, caption: t.visualization }));
+      .map((image) => ({ src: image.src, alt: image.alt }));
 
   const all: GalleryItem[] = [
-    { src: project.hero.src, alt: project.hero.alt, caption: t.visualization },
+    { src: project.hero.src, alt: project.hero.alt },
     ...fromSections(project.sections.slice(0, SECTIONS_BEFORE_MODEL)),
-    ...(project.model3d ?? []).map((image) => ({ src: image.src, alt: image.alt, caption: t.model3d })),
-    ...project.opening.map((image) => ({ src: image.src, alt: image.alt, caption: t.visualization })),
+    ...(project.model3d ?? []).map((image) => ({ src: image.src, alt: image.alt })),
+    ...project.opening.map((image) => ({ src: image.src, alt: image.alt })),
     ...fromSections(project.sections.slice(SECTIONS_BEFORE_MODEL)),
     ...project.drawings,
   ];

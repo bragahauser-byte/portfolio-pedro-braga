@@ -30,7 +30,6 @@ const config: Config = {
         night: "#000000", // seções escuras
         muted: "#999999", // texto secundário (medido: #999999)
         rule: "#EEEEEE", // fios da ficha técnica (medido: #EEEEEE)
-        drawing: "#F4F3F0", // fundo dos desenhos técnicos
       },
       fontFamily: {
         sans: ["var(--font-neue-montreal)", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
@@ -58,12 +57,15 @@ const config: Config = {
         45: "180px",
         "grid-margin": "var(--grid-margin)",
         gutter: "var(--grid-gutter)",
+        "page-top": "var(--page-top)",
+        "page-bottom": "var(--page-bottom)",
+        header: "var(--space-header)",
+        section: "var(--space-section)",
       },
       borderRadius: {
         image: "0px", // a referência usa cantos retos
       },
       maxWidth: {
-        site: "var(--site-max)",
         // largura máxima medida das linhas de texto da referência (~680px)
         text: "680px",
         small: "480px",

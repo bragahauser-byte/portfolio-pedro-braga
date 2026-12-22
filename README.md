@@ -63,7 +63,7 @@ Todo push na `main` dispara `.github/workflows/deploy.yml`, que builda e publica
 
 ## Grid
 
-Sempre `<Grid>` (ou `<GridMargin>`) de `@/components/Grid`, nunca margens hardcoded.
+Sempre `<Grid>` de `@/components/Grid`, nunca margens hardcoded.
 
 | Tela      | Colunas | Margem | Gutter |
 | --------- | ------- | ------ | ------ |
@@ -71,22 +71,31 @@ Sempre `<Grid>` (ou `<GridMargin>`) de `@/components/Grid`, nunca margens hardco
 | 768–1279  | 8       | 32px   | 20px   |
 | < 768px   | 4       | 24px   | 16px   |
 
-O conteúdo vai até 1440px (`--site-max`, 1520px com as margens). A home usa a
-largura toda.
+A Home é a referência: toda página usa a largura inteira, com as mesmas margens
+dos dois lados. A barra de rolagem cabe dentro da margem direita. As medidas
+ficam em `app/globals.css`: `--grid-margin`, `--grid-gutter`, `--grid-cols`,
+`--page-top` (24 / 40 / 48px), `--page-bottom` (40 / 24 / 24px), `--space-header`
+(60 / 80 / 80px) e `--space-section` (80 / 120 / 180px).
 
 **Regra da tipografia:** todo texto começa sempre na mesma coluna — a 5 no desktop,
 a 3 no tablet, a margem no mobile (`TEXT_COLUMN` / `TEXT_COLUMN_WIDE` em
 `components/Grid.tsx`). Só as imagens mudam de posição. Valores medidos nas
 referências da Idea Zarvos.
 
-**Imagens:** só nas composições de `COMPOSITIONS` (`full` 1–12, `left` 1–8,
-`right` 5–12, `right-half` 7–12, `text-narrow` 5–9, `diagonal` 1–8 / 5–12,
-`small-large` 1–5 / 6–12, `stagger` 1–5 / 8–12), sempre na proporção natural
-do arquivo. Entram com um fade lento, surgindo do branco.
+**Imagens:** só quatro composições (`COMPOSITIONS`), tiradas do projeto
+Idea!Zarvos da Paravela:
 
-**Ritmo vertical:** `SECTION_SPACE` (120 / 180 / 240px) entre blocos,
-`HEADING_SPACE` do título ao conteúdo, `MEDIA_SPACE` do texto às imagens e
-`MEDIA_GAP` entre composições — todos em `components/Grid.tsx`.
+- `landscape`: uma deitada, de margem a margem, na proporção do arquivo.
+- `left`: uma vertical à esquerda (1–6), com vazio à direita.
+- `right`: uma vertical à direita (7–12), com vazio à esquerda.
+- `pair`: duas verticais lado a lado, na mesma base.
+
+As verticais são exibidas em 3:4; `focal`, em `data/projects.ts`, escolhe o
+enquadramento. O arquivo não muda e o visualizador mostra a imagem inteira.
+Desenho técnico e modelo 3D nunca são recortados.
+
+**Ritmo vertical:** um intervalo só, `--space-section`, entre seções, do texto às
+imagens e entre composições. `HEADING_SPACE` do título ao conteúdo.
 
 **Tamanhos:** 12, 14, 16, 20, 24, 28, 32, 40, 56, 80 e 120px (classes `text-12`…`text-120`).
 Títulos grandes em Book, títulos de seção e rótulos em Medium, texto corrido em
@@ -103,9 +112,10 @@ maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
 - `HorizontalGallery` (modelo 3D e desenhos): a seção fica presa e a rolagem
   vertical leva a fila da margem esquerda até a última imagem encostar na
   direita; depois a página segue. Com movimento reduzido vira rolagem lateral
-  comum. Não há corte: as pranchas entram inteiras.
+  comum. Não há corte, contador nem linha de progresso.
 - `Lightbox`: abre por qualquer imagem do projeto (`OpenImage`). A ordem vem de
   `galleryItems` em `lib/gallery.ts` e tem de ser a mesma da página.
+  Véu translúcido com desfoque, sem texto na tela; cursor em disco preto.
 - Plantas, cortes, croquis e vistas do modelo nunca são editados: só exibidos.
 
 ## Adicionando um projeto

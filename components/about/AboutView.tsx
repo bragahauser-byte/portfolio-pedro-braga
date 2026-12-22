@@ -78,7 +78,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
       animate={reducedMotion ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
       transition={{ duration: reducedMotion ? DURATION.reduced : PAGE.cover, ease: EASE.power3InOut }}
     >
-      <header data-about-content className="pt-4 md:pt-6">
+      <header data-about-content className="pt-page-top">
         <Grid className="gap-y-6">
           {META[lang].map((item, index) => {
             // o primeiro bloco (nome + profissão) é o título da página: mesmo
@@ -107,7 +107,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
         </Grid>
       </header>
 
-      <main data-about-content className="pt-20 md:pt-30 xl:pt-40">
+      <main data-about-content className="pt-header">
         <Grid className="items-start gap-y-16 md:gap-y-gutter">
           {/* Retrato principal: Pedro de frente, em casa. Recorte quadrado
               com o rosto no terço de cima (o arquivo é 3:4). */}
@@ -165,7 +165,7 @@ export function AboutView({ paragraphs }: { paragraphs: Record<Lang, string[]> }
         </Grid>
       </main>
 
-      <div data-about-content className="pt-30 md:pt-45 xl:pt-60">
+      <div data-about-content className="pt-section">
         <Footer theme="dark" lang={lang} />
       </div>
     </motion.div>

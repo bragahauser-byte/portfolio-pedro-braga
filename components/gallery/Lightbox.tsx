@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { KeyboardEvent as ReactKeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CloseIcon } from "@/components/CloseIcon";
+import { CLOSE_BUTTON, CloseIcon } from "@/components/CloseIcon";
 import { Picture, getImageSize, imageSources } from "@/components/media/Picture";
 import { setScrollLocked } from "@/components/providers/SmoothScroll";
 import type { GalleryItem } from "@/lib/gallery";
@@ -20,12 +20,13 @@ const RESET: View = { scale: 1, x: 0, y: 0 };
 
 /**
  * Visualizador em tela cheia (modelo de interação da Porto Rocha, cursor
- * de direção do richard.gs, na linguagem daqui): fundo preto, a imagem
- * inteira no centro, × no canto, pontos embaixo.
+ * de direção do richard.gs, na linguagem daqui): véu translúcido com
+ * desfoque sobre a página, a imagem inteira no centro, × no canto, pontos
+ * embaixo. Nenhum texto na tela.
  *
  * - Metade esquerda = anterior, metade direita = próxima. O ponto do
  *   cursor do site cresce num disco com a seta da direção.
- * - Teclado: ← → navegam, Z amplia, Esc fecha; foco preso no diálogo e
+ * - Teclado: ← → navegam, Z amplia (ou Ctrl + roda / pinça), Esc fecha; foco preso no diálogo e
  *   devolvido à imagem de origem, sem rolar a página.
  * - Toque: deslizar navega, pinça ou toque duplo amplia, arrastar move.
  * - A imagem nunca passa da resolução do arquivo sem o zoom pedido.
@@ -123,7 +124,7 @@ export function Lightbox({
       const focusable = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([tabindex="-1"])') ?? []);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
         e.preventDefault();
         last?.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -134,6 +135,22 @@ export function Lightbox({
     } else return;
     if (e.key.startsWith("Arrow")) e.preventDefault();
   }
+
+  // Ctrl + roda (e a pinça do trackpad, que chega assim) amplia no ponteiro.
+  const onWheel = useRef<(e: WheelEvent) => void>(() => {});
+  onWheel.current = (e) => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const [px, py] = fromCenter(e.clientX, e.clientY);
+    zoomTo(Math.min(ZOOM_MAX, Math.max(1, view.scale * Math.exp(-e.deltaY / 200))), px, py);
+  };
+  useEffect(() => {
+    const element = dialog.current;
+    if (!open || !element) return;
+    const listener = (e: WheelEvent) => onWheel.current(e);
+    element.addEventListener("wheel", listener, { passive: false });
+    return () => element.removeEventListener("wheel", listener);
+  }, [open]);
 
   // --- Ponteiro: clique por lado, arrastar com zoom, deslizar e pinça -----
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -231,10 +248,11 @@ export function Lightbox({
         <motion.div
           ref={dialog}
           role="dialog"
+          tabIndex={-1} // o clique na imagem mantém o foco (e o teclado) aqui
           aria-modal="true"
           aria-label={t.gallery}
           onKeyDown={onKeyDown}
-          className="theme-dark fixed inset-0 z-[400] flex h-[100dvh] flex-col overflow-hidden overscroll-contain bg-night text-paper"
+          className="lightbox fixed inset-0 z-[400] flex h-[100dvh] flex-col overflow-hidden overscroll-contain text-ink outline-none"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -246,7 +264,7 @@ export function Lightbox({
               type="button"
               onClick={onClose}
               aria-label={t.close}
-              className="focus-ring group -mr-3 flex h-12 w-12 items-center justify-center rounded-full"
+              className={CLOSE_BUTTON}
             >
               <CloseIcon />
             </button>
@@ -301,25 +319,18 @@ export function Lightbox({
             </AnimatePresence>
           </div>
 
-          <div className="lightbox-bottom grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-4 px-grid-margin text-14">
-            <p className="min-w-0 truncate" aria-live="polite">
-              <span className="tnum text-muted">
-                {index + 1} / {items.length}
-              </span>
-              <span className="ml-4 hidden md:inline">{item.caption}</span>
+          <div className="lightbox-bottom flex shrink-0 items-center justify-center px-grid-margin text-14">
+            <p className="sr-only" aria-live="polite">
+              {item.alt}
             </p>
             <Dots count={items.length} index={index} onSelect={(i) => { setDirection(i > index ? 1 : -1); onChange(i); }} />
-            <div className="flex justify-end">
-              <button type="button" onClick={() => go(-1)} className="sr-only focus:not-sr-only focus:px-3">
-                {t.prevImage}
-              </button>
-              <button type="button" onClick={() => go(1)} className="sr-only focus:not-sr-only focus:px-3">
-                {t.nextImage}
-              </button>
-              <button type="button" onClick={() => toggleZoom()} className="focus-ring -mr-3 flex h-11 items-center px-3">
-                {zoomed ? t.reduce : t.enlarge}
-              </button>
-            </div>
+            {/* Só para teclado e leitor de tela: aparecem ao receber o foco. */}
+            <button type="button" onClick={() => go(-1)} className="sr-only focus:not-sr-only focus:px-3">
+              {t.prevImage}
+            </button>
+            <button type="button" onClick={() => go(1)} className="sr-only focus:not-sr-only focus:px-3">
+              {t.nextImage}
+            </button>
           </div>
 
           <div ref={cursor} aria-hidden="true" className="lightbox-cursor" data-side={zoomed ? undefined : side ?? undefined}>
@@ -336,7 +347,7 @@ export function Lightbox({
   );
 }
 
-/** Pontos em janela: o atual em branco no centro, os da ponta menores. */
+/** Pontos em janela: o atual em preto no centro, os da ponta menores. */
 function Dots({ count, index, onSelect }: { count: number; index: number; onSelect: (i: number) => void }) {
   const size = Math.min(count, DOTS_AROUND * 2 + 1);
   const start = Math.min(Math.max(0, index - DOTS_AROUND), count - size);
@@ -349,7 +360,7 @@ function Dots({ count, index, onSelect }: { count: number; index: number; onSele
           <button key={n} type="button" tabIndex={-1} onClick={() => onSelect(n)} className="flex h-11 w-[14px] items-center justify-center">
             <span
               className={`block h-[7px] w-[7px] rounded-full transition-[transform,background-color] duration-300 ${
-                n === index ? "bg-paper" : "bg-paper/30"
+                n === index ? "bg-ink" : "bg-ink/25"
               } ${edge ? "scale-50" : ""}`}
             />
           </button>

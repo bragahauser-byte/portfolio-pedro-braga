@@ -2,14 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Medidas do site: a Home é a referência. Toda página (Home, Sobre mim,
+   projetos), galeria e rodapé lê daqui; nenhuma rota tem margem própria.
+   --grid-margin: margem lateral (40px exatos no desktop, sem largura máxima).
+   --page-top / --page-bottom: topo da janela → cabeçalho e fim do conteúdo
+   → base da janela, como na Home.
+   --space-header: cabeçalho → conteúdo. --space-section: o intervalo
+   vertical único entre texto e imagem, imagem e imagem, e entre seções. */
 :root {
-  /* Grid — única fonte de verdade para margem, gutter e nº de colunas.
-     Mobile: 4 colunas / margem 24px / gutter 16px.
-     --site-max: 1440px de conteúdo + as duas margens do desktop. */
   --grid-cols: 4;
   --grid-margin: 24px;
   --grid-gutter: 16px;
-  --site-max: 1520px;
+  --page-top: 24px;
+  --page-bottom: 40px;
+  --space-header: 60px;
+  --space-section: 80px;
 
   --color-focus: #000000;
   --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -20,6 +27,10 @@
     --grid-cols: 8;
     --grid-margin: 32px;
     --grid-gutter: 20px;
+    --page-top: 40px;
+    --page-bottom: 24px;
+    --space-header: 80px;
+    --space-section: 120px;
   }
 }
 
@@ -28,6 +39,8 @@
     --grid-cols: 12;
     --grid-margin: 40px;
     --grid-gutter: 24px;
+    --page-top: 48px;
+    --space-section: 180px;
   }
 }
 
@@ -69,10 +82,7 @@ html.lenis body {
     column-gap: var(--grid-gutter);
     padding-left: var(--grid-margin);
     padding-right: var(--grid-margin);
-    margin-left: auto;
-    margin-right: auto;
     width: 100%;
-    max-width: var(--site-max);
   }
 }
 
@@ -218,24 +228,18 @@ dt {
    demais para a arquitetura), encostados embaixo; o branco fica entre o
    cabeçalho e a fila. Nome do projeto acima da foto, só no hover (em telas
    de toque ele fica sempre visível). */
-/* A galeria da home vai de borda a borda: o cabeçalho acompanha. */
-.home .site-grid {
-  max-width: none;
-}
 .home {
   --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 2.25), calc((100svh - 240px) * 4 / 3));
   --card-gap: 12px;
-  --gallery-bottom: 24px;
 }
 @media (max-width: 767px) {
   .home {
     --card-w: min(86vw, calc((100svh - 260px) * 4 / 3));
     --card-gap: 8px;
-    --gallery-bottom: 40px;
   }
 }
 .home-gallery {
-  bottom: var(--gallery-bottom);
+  bottom: var(--page-bottom);
   height: calc(var(--card-w) * 3 / 4 + 32px);
 }
 .home-card {
@@ -404,9 +408,12 @@ html[data-intro="skip"] #pb-intro {
     scrollbar-color: var(--sb-thumb) transparent;
   }
 }
-/* Sobre mim é uma página escura inteira: traço claro. */
+/* Sobre mim é uma página escura inteira: a mesma barra, com o traço branco.
+   O fundo do html pinta a faixa da barra (o do body continua branco, para a
+   cortina de entrada): sem ele o traço branco sumia numa faixa branca. */
 html:has(.theme-dark.min-h-screen) {
   --sb-thumb: #ffffff;
+  background: #000000;
 }
 
 /* Capítulo horizontal (components/gallery/HorizontalGallery.tsx). Tudo sai
@@ -416,12 +423,13 @@ html:has(.theme-dark.min-h-screen) {
   container-type: inline-size;
 }
 .hgallery {
-  --content: calc(min(100cqw, var(--site-max)) - 2 * var(--grid-margin));
+  --margin-end: var(--grid-margin);
+  --content: calc(100cqw - var(--grid-margin) - var(--margin-end));
   --col: calc((var(--content) - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
   /* Mobile: a imagem inteira na largura do conteúdo, em duas linhas. */
   --rows: 2;
   --cols: var(--count-2);
-  --item-w: min(var(--content), calc((100svh - 300px) / 2 * var(--ratio)));
+  --item-w: min(var(--content), calc((100svh - 250px) / 2 * var(--ratio)));
   --track: calc(var(--cols) * (var(--item-w) + var(--grid-gutter)) - var(--grid-gutter));
   --bar: 72px; /* faixa fixa do topo */
   position: relative;
@@ -440,9 +448,7 @@ html:has(.theme-dark.min-h-screen) {
 }
 .hgallery-frame {
   width: 100%;
-  max-width: var(--site-max);
-  margin: 0 auto;
-  padding: 0 var(--grid-margin);
+  padding: 0 var(--margin-end) 0 var(--grid-margin);
 }
 .hgallery-track {
   display: grid;
@@ -462,7 +468,7 @@ html:has(.theme-dark.min-h-screen) {
 @media (min-width: 768px) {
   .hgallery {
     --bar: 88px;
-    --item-w: min(calc(6 * var(--col) + 5 * var(--grid-gutter)), calc((100svh - 340px) / 2 * var(--ratio)));
+    --item-w: min(calc(6 * var(--col) + 5 * var(--grid-gutter)), calc((100svh - 290px) / 2 * var(--ratio)));
   }
 }
 /* Uma linha só: telas deitadas. 8 das 12 colunas; a próxima aparece ao lado. */
@@ -470,18 +476,18 @@ html:has(.theme-dark.min-h-screen) {
   .hgallery {
     --rows: 1;
     --cols: var(--count);
-    --item-w: min(var(--content), calc((100svh - 180px) * var(--ratio)));
+    --item-w: min(var(--content), calc((100svh - 132px) * var(--ratio)));
   }
 }
 @media (orientation: landscape) and (min-width: 768px) {
   .hgallery {
-    --item-w: min(calc(6 * var(--col) + 5 * var(--grid-gutter)), calc((100svh - 190px) * var(--ratio)));
+    --item-w: min(calc(6 * var(--col) + 5 * var(--grid-gutter)), calc((100svh - 148px) * var(--ratio)));
   }
 }
 @media (orientation: landscape) and (min-width: 1280px) {
   .hgallery {
     --bar: 96px;
-    --item-w: min(calc(8 * var(--col) + 7 * var(--grid-gutter)), calc((100svh - 236px) * var(--ratio)));
+    --item-w: min(calc(8 * var(--col) + 7 * var(--grid-gutter)), calc((100svh - 192px) * var(--ratio)));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -500,7 +506,25 @@ html:has(.theme-dark.min-h-screen) {
   }
 }
 
-/* Visualizador (components/gallery/Lightbox.tsx). */
+/* Com mouse, a barra de rolagem ocupa 10px da janela (100vw − 100%). Ela
+   cabe dentro da margem direita: o conteúdo termina a 40px da borda com
+   barra (projetos, Sobre mim) ou sem (Home). No toque a barra flutua. */
+@media (hover: hover) and (pointer: fine) {
+  .site-grid {
+    padding-right: calc(var(--grid-margin) - (100vw - 100%));
+  }
+  .hgallery {
+    --margin-end: calc(var(--grid-margin) - (100vw - 100cqw));
+  }
+}
+
+/* Visualizador (components/gallery/Lightbox.tsx): um véu translúcido com
+   desfoque; a página continua reconhecível atrás da imagem. */
+.lightbox {
+  background: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
 .lightbox-top {
   padding-top: max(12px, env(safe-area-inset-top));
   padding-bottom: 12px;
@@ -525,8 +549,8 @@ html:has(.theme-dark.min-h-screen) {
   pointer-events: none;
   display: none;
 }
-/* O ponto do site (13px) cresce no disco com a seta da direção. Preto com
-   fio claro: aparece sobre o fundo escuro e sobre as pranchas brancas. */
+/* O ponto do site (13px) cresce no disco com a seta da direção: disco
+   preto sólido, seta branca, sem borda nem sombra. */
 .lightbox-cursor > span {
   display: flex;
   align-items: center;
@@ -536,7 +560,6 @@ html:has(.theme-dark.min-h-screen) {
   margin: -24px 0 0 -24px;
   border-radius: 999px;
   background: #000000;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
   opacity: 0;
   transform: scale(0.27);
   transition:
@@ -557,16 +580,16 @@ html:has(.theme-dark.min-h-screen) {
   .lightbox-cursor {
     display: block;
   }
-  .theme-dark .lightbox-stage,
-  .theme-dark .lightbox-stage * {
+  .lightbox .lightbox-stage,
+  .lightbox .lightbox-stage * {
     cursor: none;
   }
-  .theme-dark .lightbox-stage.is-zoomed,
-  .theme-dark .lightbox-stage.is-zoomed * {
+  .lightbox .lightbox-stage.is-zoomed,
+  .lightbox .lightbox-stage.is-zoomed * {
     cursor: grab;
   }
-  .theme-dark .lightbox-stage.is-dragging,
-  .theme-dark .lightbox-stage.is-dragging * {
+  .lightbox .lightbox-stage.is-dragging,
+  .lightbox .lightbox-stage.is-dragging * {
     cursor: grabbing;
   }
 }

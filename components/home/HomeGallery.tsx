@@ -355,7 +355,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
 
   return (
     <div ref={root} className="home fixed inset-0 overflow-hidden bg-paper text-ink" style={{ touchAction: "none" }}>
-      <header className="site-grid relative items-start gap-y-4 pt-6 md:pt-10 xl:pt-12">
+      <header className="site-grid relative items-start gap-y-4 pt-page-top">
         <p className="col-span-2 text-16 font-medium md:col-span-2 xl:col-span-4">
           <span className="inline-block overflow-hidden align-top" style={initial.returning ? hidden : undefined}>
             <span

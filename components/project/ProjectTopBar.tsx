@@ -28,11 +28,11 @@ export function ProjectTopBar({ slug }: { slug: string }) {
 
   return (
     <header
-      className="sticky top-0 z-40 w-full bg-paper pb-3 pt-6 md:pb-4 md:pt-10 xl:pt-12"
+      className="sticky top-0 z-40 w-full bg-paper pb-3 pt-page-top md:pb-4"
       style={{ opacity: ready ? 1 : 0, transition: "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)" }}
     >
-      <Grid as="nav" aria-label="Principal" className="items-center">
-        <div data-pt-hide className="col-span-2 xl:col-span-4">
+      <Grid as="nav" aria-label="Principal" className="items-start">
+        <div data-pt-hide className="col-span-2 flex h-6 items-center xl:col-span-4">
           <a href="/" onClick={close} className="roll-host focus-ring tap-target text-16 font-medium">
             <RollText>Pedro Braga</RollText>
           </a>

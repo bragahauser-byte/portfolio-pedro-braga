@@ -12,11 +12,11 @@ import type { COMPOSITIONS } from "@/components/Grid";
 // à vontade, reescrever nunca.
 
 /**
- * Composição das imagens de uma seção no grid (COMPOSITIONS, em
- * components/Grid.tsx). Escolha pela imagem: panorama → "full"; vertical →
- * "text-narrow" ou "stagger" (duas); quase quadrada → "right-half"; duas
- * vistas do mesmo percurso → "diagonal"; detalhe + conjunto →
- * "small-large". Sempre na proporção natural do arquivo, sem corte.
+ * Composição das imagens de uma seção (COMPOSITIONS, em components/Grid.tsx).
+ * Só quatro: "landscape" (uma deitada, inteira), "left" e "right" (uma
+ * vertical, alternando os lados) e "pair" (duas verticais lado a lado). As
+ * verticais são exibidas em 3:4; `focal` escolhe o enquadramento e o
+ * visualizador mostra sempre a imagem inteira.
  */
 export type ImageLayout = keyof typeof COMPOSITIONS;
 
@@ -24,7 +24,7 @@ export type ProjectImage = {
   src: string;
   /** Alt descritivo em pt-BR — o que a imagem realmente mostra. */
   alt: string;
-  /** object-position dos cartões da home (ex.: "40% 50%"). Padrão: centro. */
+  /** Enquadramento do recorte vertical 3:4 (object-position, ex.: "40% 50%"). */
   focal?: string;
 };
 
@@ -198,20 +198,11 @@ export const projects: Project[] = [
         body: "O Eixo Oratório nasce de uma praça central que articula o fluxo de pedestres entre as avenidas Oratório e Anhaia Mello. O projeto amplia os espaços coletivos do bairro, integrando comércio, serviços e moradia em um só percurso urbano.",
         media: [
           {
-            layout: "full",
+            layout: "landscape",
             images: [
               {
                 src: `${EIXO}/vista-torres-jardins-avenida.png`,
                 alt: "Vista frontal das duas torres a partir da avenida, sobre o embasamento comercial com jardins e o acesso marcado em verde",
-              },
-            ],
-          },
-          {
-            layout: "left",
-            images: [
-              {
-                src: `${EIXO}/vista-superior-conjunto.png`,
-                alt: "Vista superior do conjunto: as coberturas, os pátios ajardinados e a praça central entre a via elevada do monotrilho e as ruas do bairro",
               },
             ],
           },
@@ -222,15 +213,21 @@ export const projects: Project[] = [
         body: "A galeria vence o desnível entre as duas avenidas por meio de uma escadaria e rampa na fachada oeste, com bancos e árvores que transformam a circulação em uma praça verticalizada — acessível a moradores, trabalhadores e usuários da Estação Oratório.",
         media: [
           {
-            layout: "diagonal",
+            layout: "landscape",
             images: [
               {
                 src: `${EIXO}/praca-niveis-monotrilho.png`,
                 alt: "Praça em níveis ao entardecer, com escadarias, rampas e canteiros entre a avenida sob o monotrilho e a base do edifício",
               },
+            ],
+          },
+          {
+            layout: "left",
+            images: [
               {
                 src: `${EIXO}/galeria-terreo-passeio.png`,
                 alt: "Galeria coberta do térreo com pessoas circulando entre árvores e bancos, e a escada verde de acesso ao fundo",
+                focal: "11% 50%",
               },
             ],
           },
@@ -244,11 +241,12 @@ export const projects: Project[] = [
         body: "Catorze lojas de diferentes dimensões ocupam o térreo, entre barbearia, loja de roupas, minimercado e lanchonetes. Um bicicletário para 200 bicicletas dialoga com a ciclovia da Avenida Anhaia Mello, tornando a galeria também um ponto de parada para ciclistas.",
         media: [
           {
-            layout: "right-half",
+            layout: "right",
             images: [
               {
                 src: `${EIXO}/torre-residencial-embasamento.png`,
                 alt: "Vista da rua ao fim de tarde, com as torres residenciais e as lojas envidraçadas do térreo comercial abertas para a calçada",
+                focal: "40% 50%",
               },
             ],
           },
@@ -259,7 +257,7 @@ export const projects: Project[] = [
         body: "Vãos amplos garantem ventilação cruzada, luz natural e visibilidade entre o interior e o espaço público. O setor recebe ainda eventos temporários, como feiras e atividades comunitárias, reforçando o caráter aberto do projeto.",
         media: [
           {
-            layout: "stagger",
+            layout: "pair",
             images: [
               {
                 src: `${EIXO}/torre-fachada-vertical-b.jpg`,
@@ -278,7 +276,7 @@ export const projects: Project[] = [
         body: "Além do térreo comercial, o multifuncional reúne escritórios, coworking, auditório, espaços expositivos e ambientes multiuso. No primeiro pavimento, uma academia e uma livraria ancoram áreas flexíveis para exposições e apresentações artísticas.",
         media: [
           {
-            layout: "full",
+            layout: "landscape",
             images: [
               {
                 src: `${EIXO}/galeria-expositiva.png`,
@@ -293,7 +291,16 @@ export const projects: Project[] = [
         body: "Inserido em um entorno predominantemente residencial e com baixa diversidade comercial, o projeto propõe maior ênfase em comércio e serviços, consolidando-se como um polo de atividades para a região.",
         media: [
           {
-            layout: "text-narrow",
+            layout: "landscape",
+            images: [
+              {
+                src: `${EIXO}/vista-superior-conjunto.png`,
+                alt: "Vista superior do conjunto: as coberturas, os pátios ajardinados e a praça central entre a via elevada do monotrilho e as ruas do bairro",
+              },
+            ],
+          },
+          {
+            layout: "left",
             images: [
               {
                 src: `${EIXO}/varanda-vista-cidade.png`,
@@ -464,20 +471,22 @@ export const projects: Project[] = [
         body: "O projeto surgiu da proposta de transformar um quintal pouco utilizado em uma área gourmet voltada ao convívio entre amigos e familiares. A intervenção buscou criar um ambiente confortável e acolhedor, integrando cozinha, estar e lazer em um mesmo espaço, pensado para receber sem perder a sensação de casa.",
         media: [
           {
-            layout: "small-large",
+            layout: "pair",
             images: [
               {
                 src: `${GJ}/cozinha-ilha-detalhe.jpg`,
                 alt: "Cozinha com ilha em madeira, banquetas pretas e prateleiras iluminadas, com a mesa de bilhar em primeiro plano",
+                focal: "62% 50%",
               },
               {
                 src: `${GJ}/cozinha-sala-de-jogos.jpg`,
                 alt: "Área externa com sofá, fogueira e cadeira suspensa diante dos caixilhos pretos que se abrem para a cozinha e a sala de jogos",
+                focal: "100% 50%",
               },
             ],
           },
           {
-            layout: "full",
+            layout: "landscape",
             images: [
               {
                 src: `${GJ}/spa-pergolado-noturno.jpg`,
@@ -497,6 +506,7 @@ export const projects: Project[] = [
               {
                 src: `${GJ}/varanda-lounge-cozinha.jpg`,
                 alt: "Lounge externo à noite, com sofá, plantas iluminadas e fogueira diante da cozinha aberta, e a borda da hidromassagem em primeiro plano",
+                focal: "28% 50%",
               },
             ],
           },
