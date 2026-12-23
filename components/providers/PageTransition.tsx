@@ -14,7 +14,7 @@ import {
   useRef,
 } from "react";
 import { imageSources } from "@/components/media/Picture";
-import { EASE, PAGE, PROJECT } from "@/lib/motion";
+import { EASE, GALLERY, PAGE, PROJECT } from "@/lib/motion";
 import { normalizePathname, withBasePath } from "@/lib/paths";
 import { setStage } from "@/lib/stage";
 import { scrollToTop } from "./SmoothScroll";
@@ -91,6 +91,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
   /** Cópia da imagem numa camada fixa, posicionada no retângulo `rect`. */
   function makeClone(src: string, alt: string, rect: DOMRect, lowSrc?: string) {
+    // `inner` leva o zoom de repouso da foto na home (GALLERY.rest), que se
+    // desfaz durante o voo: a foto não salta ao sair nem ao pousar.
+    const inner = document.createElement("div");
+    inner.style.cssText = "position:absolute;inset:0;will-change:transform";
     const clone = document.createElement("div");
     Object.assign(clone.style, {
       position: "absolute",
@@ -108,7 +112,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       low.src = lowSrc;
       low.alt = "";
       low.style.cssText = imgStyle;
-      clone.appendChild(low);
+      inner.appendChild(low);
     }
     const sources = imageSources(src);
     const picture = document.createElement("picture");
@@ -133,7 +137,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
     }
     img.src = withBasePath(src);
     picture.appendChild(img);
-    clone.appendChild(picture);
+    inner.appendChild(picture);
+    clone.appendChild(inner);
     layer.current?.appendChild(clone);
     return clone;
   }
@@ -190,6 +195,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       const fromRect = from.getBoundingClientRect();
       const low = from.querySelector("img")?.currentSrc;
       const clone = makeClone(src, alt, fromRect, low);
+      (clone.firstElementChild as HTMLElement).style.transform = `scale(${GALLERY.rest})`;
       from.style.visibility = "hidden";
       setStage({ blocked: true });
       html.dataset.pt = "opening";
@@ -208,6 +214,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       const toRect = cover.getBoundingClientRect();
       const coverImg = cover.querySelector("img");
       const decoded = coverImg?.decode ? coverImg.decode().catch(() => {}) : Promise.resolve();
+      animate(clone.firstElementChild!, { scale: [GALLERY.rest, 1] }, { duration: PROJECT.expand, ease: EASE.power2InOut });
       await fly(clone, fromRect, toRect, PROJECT.expand);
       // A foto assentou: a capa real (já decodificada) aparece por baixo da
       // cópia, a cópia sai no quadro seguinte e só então o texto entra.
@@ -268,6 +275,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       await frame();
       const toRect = shot.getBoundingClientRect();
       const againTimer = window.setTimeout(() => setStage({ returnPhase: "again" }), PROJECT.againAt * 1000);
+      animate(clone.firstElementChild!, { scale: [1, GALLERY.rest] }, { duration: PROJECT.close, ease: EASE.power2InOut });
       await fly(clone, fromRect, toRect, PROJECT.close);
       clearTimeout(againTimer);
       setStage({ returnPhase: "done" });

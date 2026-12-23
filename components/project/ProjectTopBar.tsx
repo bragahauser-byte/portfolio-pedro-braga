@@ -28,8 +28,8 @@ export function ProjectTopBar({ slug }: { slug: string }) {
 
   return (
     <header
-      className="sticky top-0 z-40 w-full bg-paper pb-3 pt-page-top md:pb-4"
-      style={{ opacity: ready ? 1 : 0, transition: "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)" }}
+      className="project-topbar sticky top-0 z-40 w-full pb-3 pt-page-top md:pb-4"
+      style={{ opacity: ready ? 1 : 0 }}
     >
       <Grid as="nav" aria-label="Principal" className="items-start">
         <div data-pt-hide className="col-span-2 flex h-6 items-center xl:col-span-4">

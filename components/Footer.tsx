@@ -30,6 +30,7 @@ export function Footer({
     return (
       <footer
         id="contato"
+        data-surface-dark={dark ? "" : undefined}
         className={`w-full pb-page-bottom ${dark ? "theme-dark bg-night text-paper" : "bg-paper text-ink"}`}
       >
         <Grid className="gap-y-12 text-16">

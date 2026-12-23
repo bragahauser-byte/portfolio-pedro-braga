@@ -77,8 +77,6 @@ export const PROJECT = {
   // Tudo em volta (e o nome) termina de sumir antes da troca de página aos
   // 0,65s — nada desaparece "de uma vez" quando a home desmonta.
   fadeOut: 0.6,
-  nameAt: 0.12,
-  nameOut: 0.45,
   expandAt: 0.65,
   expand: 1.9,
   titleAt: 0.85,
@@ -87,6 +85,13 @@ export const PROJECT = {
   backOut: 0.55,
   close: 1.6,
   againAt: 0.95,
+} as const;
+
+/** Visualizador: a imagem sai da página, cresce e volta ao mesmo lugar. */
+export const VIEWER = {
+  open: 0.7,
+  close: 0.55,
+  ease: "cubic-bezier(0.32, 0.72, 0, 1)",
 } as const;
 
 /** Troca de página comum (Sobre mim, próximo projeto…). */

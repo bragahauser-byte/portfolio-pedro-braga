@@ -115,8 +115,21 @@ maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
   comum. Não há corte, contador nem linha de progresso.
 - `Lightbox`: abre por qualquer imagem do projeto (`OpenImage`). A ordem vem de
   `galleryItems` em `lib/gallery.ts` e tem de ser a mesma da página.
-  Véu translúcido com desfoque, sem texto na tela; cursor em disco preto.
+  Véu translúcido com desfoque, sem texto na tela; cursor em disco preto. A
+  imagem sai do lugar dela na página e volta para o mesmo lugar (`VIEWER`, em
+  `lib/motion.ts`).
 - Plantas, cortes, croquis e vistas do modelo nunca são editados: só exibidos.
+
+## Movimento e tema
+
+- **Abertura:** loading e cartões que se espalham tocam uma vez por aba, e só
+  quando a visita começa pela home (`lib/intro.ts`). Toda outra chegada à home é
+  um fade.
+- **Hover da home:** a foto não se move; o nome surge na base e o cursor vira um
+  disco que inverte as cores por baixo (`mix-blend-mode: difference`).
+- **Fundo preto:** quando um bloco com `data-surface-dark` chega no cabeçalho,
+  `Surface` liga `data-surface="dark"` no `<html>` e cabeçalho e barra de rolagem
+  viram juntos.
 
 ## Adicionando um projeto
 

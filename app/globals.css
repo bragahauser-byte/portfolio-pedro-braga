@@ -20,6 +20,7 @@
 
   --color-focus: #000000;
   --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface: cubic-bezier(0.37, 0, 0.63, 1);
 }
 
 @media (min-width: 768px) {
@@ -226,8 +227,8 @@ dt {
 /* Home (galeria horizontal, motion do brandonyasin.com): cartões do mesmo
    tamanho em 4:3, ~2,25 por tela (eram 3,25: as fotos ficavam pequenas
    demais para a arquitetura), encostados embaixo; o branco fica entre o
-   cabeçalho e a fila. Nome do projeto acima da foto, só no hover (em telas
-   de toque ele fica sempre visível). */
+   cabeçalho e a fila. A foto não se move no hover: o nome do projeto surge
+   na base dela (em telas de toque ele fica sempre visível). */
 .home {
   --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 2.25), calc((100svh - 240px) * 4 / 3));
   --card-gap: 12px;
@@ -240,33 +241,53 @@ dt {
 }
 .home-gallery {
   bottom: var(--page-bottom);
-  height: calc(var(--card-w) * 3 / 4 + 32px);
+  height: calc(var(--card-w) * 3 / 4);
 }
 .home-card {
   width: var(--card-w);
   will-change: transform;
 }
-.home-card-wrap,
-.home-card-roll,
-.home-card-move {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
 .home-card-stage {
   transform-origin: 50% 50%;
 }
+/* Uma sombra curta só atrás do nome garante a leitura sobre fotos claras. */
 .home-card-name {
-  display: block;
-  height: 20px;
-  margin-bottom: 12px;
-  overflow: hidden;
-  font-size: 14px;
-  line-height: 20px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 72px 24px 20px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.24) 50%, rgb(0 0 0 / 0));
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
-.home-card-roll,
-.home-card-roll > span {
+.home-card-name > span {
   display: block;
+  transform: translateY(14px);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-name {
+  opacity: 1;
+}
+.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-name > span {
+  transform: none;
+}
+@media (max-width: 767px) {
+  .home-card-name {
+    padding: 56px 16px 14px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+@media (hover: none) {
+  .home-gallery.is-live .home-card-name {
+    opacity: 1;
+  }
+  .home-card-name > span {
+    transform: none;
+  }
 }
 .home-card-shot {
   position: relative;
@@ -278,22 +299,45 @@ dt {
   inset: 0;
   transform: scale(1.15);
 }
-.home-card-move {
-  position: absolute;
-  inset: 0;
+/* Cursor da fila: o ponto do site cresce num disco que inverte as cores da
+   foto por baixo (branco em modo difference). Segue o mouse sem atraso; só
+   o tamanho é animado. */
+.home-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  display: none;
+  pointer-events: none;
+  mix-blend-mode: difference;
 }
-.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-wrap {
-  transform: scale(0.94);
+.home-cursor > span {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-expo-out);
 }
-.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-roll {
-  transform: translateY(-50%);
+.home-gallery.has-cursor ~ .home-cursor > span {
+  transform: none;
 }
-.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-move {
-  transform: translateY(4px);
+@media (hover: hover) and (pointer: fine) {
+  .home-cursor {
+    display: block;
+  }
+  .home-gallery.has-cursor,
+  .home-gallery.has-cursor * {
+    cursor: none;
+  }
 }
-@media (hover: none) {
-  .home-card-roll {
-    transform: translateY(-50%);
+@media (prefers-reduced-motion: reduce) {
+  .home-cursor > span,
+  .home-card-name,
+  .home-card-name > span {
+    transition: none;
   }
 }
 
@@ -411,9 +455,51 @@ html[data-intro="skip"] #pb-intro {
 /* Sobre mim é uma página escura inteira: a mesma barra, com o traço branco.
    O fundo do html pinta a faixa da barra (o do body continua branco, para a
    cortina de entrada): sem ele o traço branco sumia numa faixa branca. */
-html:has(.theme-dark.min-h-screen) {
+html:has(.theme-dark.min-h-screen),
+html[data-surface="dark"] {
   --sb-thumb: #ffffff;
-  background: #000000;
+  background-color: #000000;
+}
+/* Superfície sob o cabeçalho (components/providers/Surface.tsx): quando o
+   bloco preto do fim chega nele, cabeçalho e barra viram juntos. O @property
+   deixa a cor do traço ser animada. */
+@property --sb-thumb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
+}
+html {
+  background-color: #ffffff;
+  transition:
+    background-color 0.5s var(--ease-surface),
+    --sb-thumb 0.5s var(--ease-surface);
+}
+.project-topbar {
+  background-color: #ffffff;
+  color: #000000;
+  transition:
+    opacity 0.9s var(--ease-expo-out),
+    background-color 0.5s var(--ease-surface),
+    color 0.5s var(--ease-surface);
+}
+html[data-surface="dark"] .project-topbar {
+  --color-focus: #ffffff;
+  background-color: #000000;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-surface="dark"] .project-topbar {
+    cursor: url("/cursor/seta-branca.svg") 0 0, auto;
+  }
+  html[data-surface="dark"] .project-topbar :is(a, a *) {
+    cursor: url("/cursor/ponto-branco.svg") 0 0, pointer;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .project-topbar {
+    transition: none;
+  }
 }
 
 /* Capítulo horizontal (components/gallery/HorizontalGallery.tsx). Tudo sai
@@ -520,7 +606,9 @@ html:has(.theme-dark.min-h-screen) {
 
 /* Visualizador (components/gallery/Lightbox.tsx): um véu translúcido com
    desfoque; a página continua reconhecível atrás da imagem. */
-.lightbox {
+.lightbox-veil {
+  position: absolute;
+  inset: 0;
   background: rgb(255 255 255 / 0.6);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -540,6 +628,13 @@ html:has(.theme-dark.min-h-screen) {
   .lightbox-stage {
     margin: 0 var(--grid-margin);
   }
+}
+/* Enquanto a imagem voa da página para cá (e de volta), nada a corta. */
+.lightbox.is-flying .lightbox-stage {
+  overflow: visible;
+}
+.lightbox.is-flying .lightbox-cursor {
+  visibility: hidden;
 }
 .lightbox-cursor {
   position: fixed;

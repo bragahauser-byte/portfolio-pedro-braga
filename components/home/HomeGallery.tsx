@@ -41,11 +41,14 @@ function interleave(projects: GalleryProject[]): Card[] {
  * Home no motion do brandonyasin.com: uma fila horizontal infinita de
  * cartões do mesmo tamanho (aqui em 4:3, mais deitados que os dele),
  * encostada embaixo da tela, que corre com a rolagem/toque/setas com
- * inércia. Entrada: os cartões nascem empilhados no centro em 40%,
- * crescem até 70% e se espalham até o lugar (foto de 1,5× para 1,15×).
- * Hover: o cartão encolhe para 94%, o nome do projeto sobe rolando
- * acima da foto e a foto desce 4px por dentro. Clicar abre o projeto
- * (a foto expande até a capa, PageTransition); fechar volta ao cartão.
+ * inércia. Abertura (só logo depois do loading, uma vez por aba): os
+ * cartões nascem empilhados no centro em 40%, crescem até 70% e se
+ * espalham até o lugar (foto de 1,5× para 1,15×). Em qualquer outra
+ * chegada à home a fila só aparece num fade, onde estava.
+ * Hover: a foto fica parada; o nome do projeto surge na base dela, subindo
+ * de leve, e o cursor vira um disco que inverte as cores por baixo. Clicar
+ * abre o projeto (a foto expande até a capa, PageTransition); fechar volta
+ * ao cartão.
  */
 export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProject[] }) {
   const { lang } = useLang();
@@ -66,7 +69,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
     if (returnSlug && phase === "waiting") {
       index = lastIndex !== null && all[lastIndex]?.slug === returnSlug ? lastIndex : all.findIndex((c) => c.slug === returnSlug);
     }
-    return { returning: index >= 0, index, offset: index >= 0 ? (lastOffset ?? 0) : 0 };
+    return { returning: index >= 0, index, offset: lastOffset ?? 0 };
   });
 
   const root = useRef<HTMLDivElement>(null);
@@ -77,6 +80,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
   const shotEls = useRef<(HTMLDivElement | null)[]>([]);
   const frameEls = useRef<(HTMLElement | null)[]>([]);
   const nameInner = useRef<HTMLSpanElement>(null);
+  const cursor = useRef<HTMLDivElement>(null);
 
   // Estado da fila fora do React (60 fps sem re-render).
   const C = useRef(initial.offset);
@@ -225,7 +229,10 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
     gallery.current?.classList.add("is-live");
   }, []);
 
-  // Entrada (depois do loading ou vindo de outra página).
+  /** Liga/desliga o disco do cursor (só mouse, só com a fila livre). */
+  const showCursor = useCallback((on: boolean) => gallery.current?.classList.toggle("has-cursor", on && !locked.current), []);
+
+  // Entrada. Só o loading entrega a abertura; as outras chegadas são um fade.
   useEffect(() => {
     if (!ready || entered.current) return;
     entered.current = true;
@@ -246,6 +253,12 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
     frame.forEach((el, i) =>
       run(el, { opacity: [0, 1] }, { duration: ENTRANCE.frameFade, ease: EASE.power1Out, delay: ENTRANCE.bioDelay + i * ENTRANCE.frameStagger })
     );
+
+    if (!handedByLoader) {
+      if (gallery.current) run(gallery.current, { opacity: [0, 1] }, { duration: GALLERY.backFade, ease: EASE.power1Out });
+      goLive();
+      return;
+    }
 
     // Empilhados no centro da tela → crescem → cada um vai para o lugar.
     measure();
@@ -321,7 +334,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
       const from = shotEls.current[i];
       if (!card || !from) return;
       locked.current = true;
-      gallery.current?.classList.remove("is-live");
+      gallery.current?.classList.remove("is-live", "has-cursor");
       T.current = C.current;
       lastOffset = C.current;
       lastIndex = i;
@@ -334,8 +347,6 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
         Boolean
       ) as HTMLElement[];
       fade.forEach((el) => run(el, { opacity: 0 }, { duration: PROJECT.fadeOut, ease: EASE.sineInOut }));
-      const roll = cardEls.current[i]?.querySelector<HTMLElement>(".home-card-roll");
-      if (roll) run(roll, { y: "0%" }, { duration: PROJECT.nameOut, ease: EASE.power2In, delay: PROJECT.nameAt });
       window.setTimeout(() => openProject(args), PROJECT.expandAt * 1000);
     },
     [cards, reducedMotion, openProject, run]
@@ -416,6 +427,12 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
         aria-label={t.projects}
         role="list"
         style={{ opacity: initial.returning ? 1 : 0 }}
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse" || !cursor.current) return;
+          cursor.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+          showCursor(true);
+        }}
+        onPointerLeave={() => showCursor(false)}
       >
         {cards.map((card, i) => {
           const returnCard = initial.returning && i === initial.index;
@@ -432,19 +449,13 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
               className="home-card focus-ring absolute left-0 top-0 block"
               style={initial.returning && !returnCard ? hidden : undefined}
             >
-              <div className="home-card-wrap">
+              <div>
                 <div
                   ref={(el) => {
                     stageEls.current[i] = el;
                   }}
                   className="home-card-stage"
                 >
-                  <span className="home-card-name" aria-hidden="true">
-                    <span className="home-card-roll">
-                      <span>&nbsp;</span>
-                      <span>{card.name}</span>
-                    </span>
-                  </span>
                   <div
                     ref={(el) => {
                       shotEls.current[i] = el;
@@ -459,21 +470,25 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
                       }}
                       className="home-card-zoom"
                     >
-                      <div className="home-card-move">
-                        <Picture
-                          src={card.shot.src}
-                          alt={card.shot.alt}
-                          sizes="(min-width: 768px) 45vw, 90vw"
-                          className="block h-full w-full"
-                        />
-                      </div>
+                      <Picture
+                        src={card.shot.src}
+                        alt={card.shot.alt}
+                        sizes="(min-width: 768px) 45vw, 90vw"
+                        className="block h-full w-full"
+                      />
                     </div>
+                    <span className="home-card-name" aria-hidden="true">
+                      <span>{card.name}</span>
+                    </span>
                   </div>
                 </div>
               </div>
             </a>
           );
         })}
+      </div>
+      <div ref={cursor} aria-hidden="true" className="home-cursor">
+        <span />
       </div>
     </div>
   );

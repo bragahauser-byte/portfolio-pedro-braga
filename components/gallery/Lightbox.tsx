@@ -1,14 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { KeyboardEvent as ReactKeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from "react";
+import { KeyboardEvent as ReactKeyboardEvent, PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CLOSE_BUTTON, CloseIcon } from "@/components/CloseIcon";
 import { Picture, getImageSize, imageSources } from "@/components/media/Picture";
 import { setScrollLocked } from "@/components/providers/SmoothScroll";
 import type { GalleryItem } from "@/lib/gallery";
 import { useUi } from "@/lib/i18n";
-import { DURATION, EASE_EXPO_OUT } from "@/lib/motion";
+import { DURATION, EASE_EXPO_OUT, VIEWER } from "@/lib/motion";
 
 const ZOOM = 2.5;
 const ZOOM_MAX = 5;
@@ -18,11 +18,53 @@ const DOTS_AROUND = 3;
 type View = { scale: number; x: number; y: number };
 const RESET: View = { scale: 1, x: 0, y: 0 };
 
+/** A imagem na página (o quadro visível), se ainda estiver na tela. */
+function findSource(src: string) {
+  for (const button of Array.from(document.querySelectorAll<HTMLElement>("[data-open-image]"))) {
+    const frame = button.dataset.openImage === src ? button.parentElement : null;
+    const r = frame?.getBoundingClientRect();
+    const img = frame?.querySelector("img");
+    if (r && img && r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth) return { r, img };
+  }
+  return null;
+}
+
+/**
+ * Leva a imagem do visualizador (`el`) para cima da imagem da página: a
+ * mesma escala nos dois eixos (nada deforma) e um recorte que reproduz o
+ * enquadramento da página. É o quadro de partida e o de chegada do voo.
+ */
+function poseOver(el: HTMLElement, src: string): Keyframe | null {
+  const source = findSource(src);
+  if (!source) return null;
+  const { r, img } = source;
+  const to = el.getBoundingClientRect();
+  const { width, height } = getImageSize(src);
+  const style = getComputedStyle(img);
+  const [fx, fy] = style.objectPosition.split(" ").map((v) => parseFloat(v) / 100);
+  const fit = style.objectFit === "contain" ? Math.min : Math.max;
+  const k = fit(r.width / width, r.height / height);
+  const left = r.left + (r.width - width * k) * fx;
+  const top = r.top + (r.height - height * k) * fy;
+  const scale = (width * k) / to.width;
+  const cut = (v: number) => `${Math.max(0, v / scale).toFixed(2)}px`;
+  return {
+    transform: `translate(${left - to.left}px, ${top - to.top}px) scale(${scale})`,
+    clipPath: `inset(${cut(r.top - top)} ${cut(left + width * k - r.right)} ${cut(top + height * k - r.bottom)} ${cut(r.left - left)})`,
+  };
+}
+const FLAT: Keyframe = { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px)" };
+
 /**
  * Visualizador em tela cheia (modelo de interação da Porto Rocha, cursor
  * de direção do richard.gs, na linguagem daqui): véu translúcido com
  * desfoque sobre a página, a imagem inteira no centro, × no canto, pontos
  * embaixo. Nenhum texto na tela.
+ *
+ * Abrir e fechar: a imagem clicada sai do lugar dela na página e cresce até
+ * o centro; ao fechar, volta para o mesmo lugar. Se a imagem atual não está
+ * visível na página (a pessoa navegou), não há para onde voltar: ela só
+ * some num fade com uma escala leve.
  *
  * - Metade esquerda = anterior, metade direita = próxima. O ponto do
  *   cursor do site cresce num disco com a seta da direção.
@@ -48,6 +90,12 @@ export function Lightbox({
   const closeButton = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
+  const veil = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLDivElement>(null);
+  const flight = useRef<HTMLDivElement | null>(null);
+  const animations = useRef<Animation[]>([]);
+  const closing = useRef(false);
   const [mounted, setMounted] = useState(false);
   const [direction, setDirection] = useState(0);
   const [side, setSide] = useState<"prev" | "next" | null>(null);
@@ -73,6 +121,59 @@ export function Lightbox({
     };
   }, [open]);
 
+  // Voo de abertura: antes do primeiro quadro, a imagem já está sobre a da página.
+  useLayoutEffect(() => {
+    const el = flight.current;
+    if (!open || !el || !item) return;
+    closing.current = false;
+    const root = dialog.current;
+    const duration = reducedMotion ? DURATION.reduced * 1000 : VIEWER.open * 1000;
+    const pose = reducedMotion ? null : poseOver(el, item.src);
+    const options = { duration, easing: VIEWER.ease, fill: "both" as const };
+    const fade = [veil, top, bottom].map((ref) => ref.current!.animate([{ opacity: 0 }, { opacity: 1 }], { ...options, duration: duration * 0.7, easing: "ease-out" }));
+    const from: Keyframe = pose ?? (reducedMotion ? { opacity: 0 } : { opacity: 0, transform: "scale(0.96)" });
+    const fly = el.animate([from, pose ? FLAT : { opacity: 1, transform: "none" }], options);
+    root?.classList.add("is-flying");
+    fly.onfinish = () => {
+      if (closing.current) return;
+      root?.classList.remove("is-flying");
+      animations.current.forEach((a) => a.cancel());
+    };
+    animations.current = [...fade, fly];
+    return () => animations.current.forEach((a) => a.cancel());
+    // Só ao abrir: trocar de imagem não refaz o voo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  /** Voo de volta, a partir de onde a imagem estiver (mesmo no meio da abertura). */
+  function requestClose() {
+    const el = flight.current;
+    if (closing.current) return;
+    if (!el?.isConnected || !item) return onClose();
+    closing.current = true;
+    const now = getComputedStyle(el);
+    const start: Keyframe = {
+      opacity: now.opacity,
+      transform: now.transform === "none" ? FLAT.transform : now.transform,
+      clipPath: now.clipPath === "none" ? (zoomed ? "inset(-200% -200% -200% -200%)" : FLAT.clipPath) : now.clipPath,
+    };
+    const shown = [veil, top, bottom].map((ref) => getComputedStyle(ref.current!).opacity);
+    animations.current.forEach((a) => a.cancel());
+    setView(RESET);
+    setSide(null);
+    dialog.current?.classList.add("is-flying");
+    const duration = reducedMotion ? DURATION.reduced * 1000 : VIEWER.close * 1000;
+    const options = { duration, easing: VIEWER.ease, fill: "both" as const };
+    const pose = reducedMotion ? null : poseOver(el, item.src);
+    const fade = [veil, top, bottom].map((ref, i) =>
+      ref.current!.animate([{ opacity: shown[i] }, { opacity: 0 }], { ...options, duration: i ? duration * 0.4 : duration, easing: "ease-in-out" })
+    );
+    const end: Keyframe = pose ? { opacity: 1, ...pose } : reducedMotion ? { ...start, opacity: 0 } : { ...start, opacity: 0, transform: "scale(0.96)" };
+    const fly = el.animate([start, end], options);
+    animations.current = [...fade, fly];
+    fly.onfinish = onClose;
+  }
+
   useEffect(() => setView(RESET), [index]);
 
   // Só as vizinhas são carregadas antes da hora.
@@ -89,7 +190,7 @@ export function Lightbox({
 
   const go = useCallback(
     (delta: number) => {
-      if (index === null) return;
+      if (index === null || closing.current) return;
       setDirection(delta);
       onChange((index + delta + items.length) % items.length);
     },
@@ -116,7 +217,7 @@ export function Lightbox({
   const toggleZoom = (px = 0, py = 0) => (zoomed ? setView(RESET) : zoomTo(ZOOM, px, py));
 
   function onKeyDown(e: ReactKeyboardEvent<HTMLDivElement>) {
-    if (e.key === "Escape") onClose();
+    if (e.key === "Escape") requestClose();
     else if (e.key === "ArrowRight") go(1);
     else if (e.key === "ArrowLeft") go(-1);
     else if (e.key.toLowerCase() === "z") toggleZoom();
@@ -241,11 +342,12 @@ export function Lightbox({
 
   const size = item ? getImageSize(item.src) : { width: 3, height: 2 };
   const shift = reducedMotion ? 0 : 48;
+  const preview = item ? findSource(item.src)?.img.currentSrc : undefined;
 
   return createPortal(
-    <AnimatePresence>
+    <>
       {item && index !== null && (
-        <motion.div
+        <div
           ref={dialog}
           role="dialog"
           tabIndex={-1} // o clique na imagem mantém o foco (e o teclado) aqui
@@ -253,16 +355,13 @@ export function Lightbox({
           aria-label={t.gallery}
           onKeyDown={onKeyDown}
           className="lightbox fixed inset-0 z-[400] flex h-[100dvh] flex-col overflow-hidden overscroll-contain text-ink outline-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reducedMotion ? DURATION.reduced : 0.45, ease: EASE_EXPO_OUT }}
         >
-          <div className="lightbox-top flex shrink-0 justify-end px-grid-margin">
+          <div ref={veil} className="lightbox-veil" aria-hidden="true" />
+          <div ref={top} className="lightbox-top relative z-[1] flex shrink-0 justify-end px-grid-margin">
             <button
               ref={closeButton}
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               aria-label={t.close}
               className={CLOSE_BUTTON}
             >
@@ -298,9 +397,19 @@ export function Lightbox({
                 exit="exit"
                 transition={{ duration: reducedMotion ? DURATION.reduced : 0.5, ease: EASE_EXPO_OUT }}
               >
+                {/* A imagem que sai desmonta depois da nova: ela não pode zerar a referência. */}
+                <div
+                  ref={(el) => {
+                    if (el) flight.current = el;
+                  }}
+                  className="origin-top-left"
+                >
                 <div
                   className="lightbox-picture bg-paper"
                   style={{
+                    // A versão já carregada na página segura o lugar da maior.
+                    backgroundImage: preview ? `url("${preview}")` : undefined,
+                    backgroundSize: "100% 100%",
                     aspectRatio: `${size.width}/${size.height}`,
                     width: `min(100cqw, calc(100cqh * ${size.width / size.height}), ${size.width}px)`,
                     transform: `translate3d(${view.x}px,${view.y}px,0) scale(${view.scale})`,
@@ -315,11 +424,12 @@ export function Lightbox({
                     className="pointer-events-none block h-full w-full"
                   />
                 </div>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          <div className="lightbox-bottom flex shrink-0 items-center justify-center px-grid-margin text-14">
+          <div ref={bottom} className="lightbox-bottom relative flex shrink-0 items-center justify-center px-grid-margin text-14">
             <p className="sr-only" aria-live="polite">
               {item.alt}
             </p>
@@ -340,9 +450,9 @@ export function Lightbox({
               </svg>
             </span>
           </div>
-        </motion.div>
+        </div>
       )}
-    </AnimatePresence>,
+    </>,
     document.body
   );
 }

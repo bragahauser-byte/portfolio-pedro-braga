@@ -11,6 +11,7 @@ import { ProjectOpening } from "@/components/project/ProjectOpening";
 import { ProjectSection } from "@/components/project/ProjectSection";
 import { ProjectSpecs } from "@/components/project/ProjectSpecs";
 import { ProjectTopBar } from "@/components/project/ProjectTopBar";
+import { Surface } from "@/components/providers/Surface";
 import { getNextProject, getProjectBySlug, projects, type Project } from "@/data/projects";
 import { localizeProject } from "@/data/projects-en";
 import { SECTIONS_BEFORE_MODEL, galleryItems } from "@/lib/gallery";
@@ -62,6 +63,7 @@ function ProjectBody({ project, lang }: { project: Project; lang: Lang }) {
         <ProjectClosing next={next} lang={lang} />
       </main>
       <Footer theme="dark" lang={lang} variant="project" />
+      <Surface />
     </>
   );
 }
