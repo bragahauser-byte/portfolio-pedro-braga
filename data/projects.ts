@@ -127,6 +127,10 @@ export type Project = {
 
 const EIXO = "/images/projects/eixo-oratorio";
 const GJ = "/images/projects/area-gourmet-gj";
+// Visualizações editoriais: enquadramentos novos feitos sobre o modelo 3D e
+// conferidos contra ele (procedência em docs/editorial/manifest.json).
+const EIXO_ED = "/assets/editorial/eixo-oratorio";
+const GJ_ED = "/assets/editorial/area-gourmet-gj";
 
 export const projects: Project[] = [
   {
@@ -134,10 +138,10 @@ export const projects: Project[] = [
     title: "Multifuncional Eixo Oratório",
     wheelName: "Eixo Oratório",
     shots: [
-      { src: `${EIXO}/vista-torres-jardins-avenida.png`, alt: "As duas torres vistas da avenida" },
-      { src: `${EIXO}/praca-niveis-monotrilho.png`, alt: "Praça em níveis junto ao monotrilho" },
-      { src: `${EIXO}/torre-fachada-vertical-b.jpg`, alt: "Fachada de uma das torres vista de baixo" },
-      { src: `${EIXO}/galeria-terreo-passeio.png`, alt: "Galeria coberta do térreo" },
+      { src: `${EIXO_ED}/conjunto-frente-avenida.jpg`, alt: "As duas torres vistas da avenida" },
+      { src: `${EIXO_ED}/praca-niveis-manha.jpg`, alt: "Praça em níveis vista do alto" },
+      { src: `${EIXO_ED}/fachada-paineis.jpg`, alt: "Painéis da fachada de uma das torres" },
+      { src: `${EIXO_ED}/galeria-escada-verde.jpg`, alt: "Galeria coberta do térreo e a escada verde" },
       { src: `${EIXO}/vista-superior-conjunto.png`, alt: "Vista superior do conjunto" },
     ],
     subtitle:
@@ -148,8 +152,8 @@ export const projects: Project[] = [
       "Multifuncional Eixo Oratório: Trabalho Final de Graduação de Pedro Braga na zona leste de São Paulo, unindo metrô, comércio e moradia numa praça central.",
     // TODO: ano do TFG não consta nos dados — confirmar com o Pedro.
     hero: {
-      src: `${EIXO}/capa-conjunto-monotrilho-entardecer.png`,
-      alt: "Multifuncional Eixo Oratório ao entardecer: as torres residenciais sobre o embasamento comercial, com o monotrilho passando em primeiro plano",
+      src: `${EIXO_ED}/capa-conjunto-crepusculo.jpg`,
+      alt: "Multifuncional Eixo Oratório depois do pôr do sol: as duas torres sobre o embasamento branco, o monotrilho em primeiro plano e o bairro de casas baixas até o horizonte",
     },
     model3d: [
       {
@@ -201,8 +205,8 @@ export const projects: Project[] = [
             layout: "landscape",
             images: [
               {
-                src: `${EIXO}/vista-torres-jardins-avenida.png`,
-                alt: "Vista frontal das duas torres a partir da avenida, sobre o embasamento comercial com jardins e o acesso marcado em verde",
+                src: `${EIXO_ED}/conjunto-frente-avenida.jpg`,
+                alt: "As duas torres vistas da avenida, emolduradas pela copa de uma árvore, sobre o embasamento branco com o acesso marcado em verde",
               },
             ],
           },
@@ -216,8 +220,8 @@ export const projects: Project[] = [
             layout: "landscape",
             images: [
               {
-                src: `${EIXO}/praca-niveis-monotrilho.png`,
-                alt: "Praça em níveis ao entardecer, com escadarias, rampas e canteiros entre a avenida sob o monotrilho e a base do edifício",
+                src: `${EIXO_ED}/praca-niveis-manha.jpg`,
+                alt: "Praça em níveis vista do alto, pela manhã, com escadarias, rampa e canteiros que levam à entrada sob o edifício",
               },
             ],
           },
@@ -225,9 +229,8 @@ export const projects: Project[] = [
             layout: "left",
             images: [
               {
-                src: `${EIXO}/galeria-terreo-passeio.png`,
-                alt: "Galeria coberta do térreo com pessoas circulando entre árvores e bancos, e a escada verde de acesso ao fundo",
-                focal: "11% 50%",
+                src: `${EIXO_ED}/galeria-escada-verde.jpg`,
+                alt: "Galeria coberta do térreo na sombra, com a escada verde ao fundo, os pilares brancos e o pátio arborizado ao sol",
               },
             ],
           },
@@ -244,9 +247,8 @@ export const projects: Project[] = [
             layout: "right",
             images: [
               {
-                src: `${EIXO}/torre-residencial-embasamento.png`,
-                alt: "Vista da rua ao fim de tarde, com as torres residenciais e as lojas envidraçadas do térreo comercial abertas para a calçada",
-                focal: "40% 50%",
+                src: `${EIXO_ED}/embasamento-rua.jpg`,
+                alt: "Embasamento branco visto da calçada, com a passagem coberta e as vitrines do térreo sob a torre residencial",
               },
             ],
           },
@@ -260,12 +262,12 @@ export const projects: Project[] = [
             layout: "pair",
             images: [
               {
-                src: `${EIXO}/torre-fachada-vertical-b.jpg`,
-                alt: "Quina de uma das torres vista de baixo contra o céu, com o ritmo das varandas e dos painéis coloridos da fachada",
+                src: `${EIXO_ED}/fachada-paineis.jpg`,
+                alt: "Trecho da fachada da torre mais alta, com os painéis verticais em grafite, verde e terracota entre as lajes brancas",
               },
               {
-                src: `${EIXO}/torre-fachada-vertical-a.jpg`,
-                alt: "Fachada de uma das torres vista de baixo, com as varandas, os painéis em tom terracota e a vegetação nos balcões",
+                src: `${EIXO_ED}/torre-quina-manha.jpg`,
+                alt: "Quina da torre mais baixa pela manhã, com os painéis em terracota, as jardineiras e os brises escuros na lateral",
               },
             ],
           },
@@ -279,8 +281,8 @@ export const projects: Project[] = [
             layout: "landscape",
             images: [
               {
-                src: `${EIXO}/galeria-expositiva.png`,
-                alt: "Espaço expositivo amplo, com obras nas paredes, bancos e visitantes, aberto para a vegetação",
+                src: `${EIXO_ED}/galeria-expositiva-tarde.jpg`,
+                alt: "Espaço expositivo vazio no fim da tarde, com o sol entrando por cima do peitoril, os pilares brancos e três desenhos na parede",
               },
             ],
           },
@@ -422,10 +424,10 @@ export const projects: Project[] = [
     title: "Área Gourmet G&J",
     wheelName: "Área Gourmet G&J",
     shots: [
-      { src: `${GJ}/spa-pergolado-noturno.jpg`, alt: "Deck com hidromassagem e pergolado à noite" },
-      { src: `${GJ}/cozinha-ilha-detalhe.jpg`, alt: "Cozinha com ilha em madeira" },
-      { src: `${GJ}/cozinha-sala-de-jogos.jpg`, alt: "Lounge diante da cozinha e da sala de jogos" },
-      { src: `${GJ}/varanda-lounge-cozinha.jpg`, alt: "Lounge externo com fogueira" },
+      { src: `${GJ_ED}/patio-hora-azul.jpg`, alt: "Pátio, cozinha e hidromassagem ao anoitecer" },
+      { src: `${GJ_ED}/cozinha-patio.jpg`, alt: "Cozinha aberta para o pátio" },
+      { src: `${GJ_ED}/deck-pergolado-sombras.jpg`, alt: "Poltrona suspensa sob a sombra do pergolado" },
+      { src: `${GJ_ED}/cozinha-materiais.jpg`, alt: "Madeira, metal e revestimento da cozinha" },
       { src: `${GJ}/modelo-3d-01.jpg`, alt: "Modelo 3D da área gourmet" },
     ],
     subtitle: "De quintal ocioso a espaço de convívio, descanso e encontro.",
@@ -437,8 +439,8 @@ export const projects: Project[] = [
     metaDescription:
       "Área Gourmet G&J: reforma residencial de 106m² em Borda da Mata, MG, de Nathalia Trotta Arquitetura, com modelagem e desenho técnico de Pedro Braga — cozinha, estar e lazer num só espaço.",
     hero: {
-      src: `${GJ}/capa-terraco-cozinha-aberta.png`,
-      alt: "Terraço da Área Gourmet G&J no fim de tarde: lounge com sofá e plantas, a cozinha aberta atrás do pano de vidro e a borda da hidromassagem",
+      src: `${GJ_ED}/capa-patio-manha.jpg`,
+      alt: "Pátio da Área Gourmet G&J pela manhã: o banco com plantas, a lareira em mármore e a cozinha aberta atrás do caixilho preto",
     },
     model3d: [
       {
@@ -474,14 +476,12 @@ export const projects: Project[] = [
             layout: "pair",
             images: [
               {
-                src: `${GJ}/cozinha-ilha-detalhe.jpg`,
-                alt: "Cozinha com ilha em madeira, banquetas pretas e prateleiras iluminadas, com a mesa de bilhar em primeiro plano",
-                focal: "62% 50%",
+                src: `${GJ_ED}/cozinha-patio.jpg`,
+                alt: "Cozinha vista de dentro, com a ilha em madeira, as banquetas e o pendente com plantas, aberta para o banco e o jardim do pátio",
               },
               {
-                src: `${GJ}/cozinha-sala-de-jogos.jpg`,
-                alt: "Área externa com sofá, fogueira e cadeira suspensa diante dos caixilhos pretos que se abrem para a cozinha e a sala de jogos",
-                focal: "100% 50%",
+                src: `${GJ_ED}/deck-pergolado-sombras.jpg`,
+                alt: "Poltrona suspensa e hidromassagem no deck de madeira, com a sombra do pergolado riscando a parede branca",
               },
             ],
           },
@@ -489,8 +489,8 @@ export const projects: Project[] = [
             layout: "landscape",
             images: [
               {
-                src: `${GJ}/spa-pergolado-noturno.jpg`,
-                alt: "Deck com hidromassagem, poltrona suspensa e pergolado metálico iluminados à noite, com a cozinha e a sala de jogos atrás do vidro",
+                src: `${GJ_ED}/patio-hora-azul.jpg`,
+                alt: "Pátio ao anoitecer visto de frente: a cozinha e a sala de jogos acesas atrás do caixilho, e a hidromassagem sob o pergolado",
               },
             ],
           },
@@ -504,9 +504,8 @@ export const projects: Project[] = [
             layout: "right",
             images: [
               {
-                src: `${GJ}/varanda-lounge-cozinha.jpg`,
-                alt: "Lounge externo à noite, com sofá, plantas iluminadas e fogueira diante da cozinha aberta, e a borda da hidromassagem em primeiro plano",
-                focal: "28% 50%",
+                src: `${GJ_ED}/cozinha-materiais.jpg`,
+                alt: "Cozinha de frente, com a bancada e a ilha em madeira, a coifa em inox, o revestimento estampado e as luminárias entre as folhagens",
               },
             ],
           },

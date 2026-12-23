@@ -45,7 +45,7 @@ export const FADE_Y = 8;
 /**
  * Galeria da home (motion medido no brandonyasin.com): fila infinita com
  * inércia; entrada com os cartões empilhados no centro (40% → 70%) que
- * depois se espalham até o lugar; foto de 1,5× a 1,15× (repouso).
+ * depois se espalham até o lugar; foto de 1,5× a 1× (repouso).
  */
 export const GALLERY = {
   /** Fração do caminho percorrida por quadro (60 fps). */
@@ -56,8 +56,9 @@ export const GALLERY = {
   introDelay: 0.2,
   introFade: 0.4,
   introScale: [0.4, 0.7],
-  introZoom: [1.5, 1.2],
-  rest: 1.15,
+  introZoom: [1.5, 1.15],
+  /** Em repouso a foto está em 1:1 com o cartão: nada a desfazer no voo. */
+  rest: 1,
   introGrow: 1.3,
   introPause: 0.15,
   introSpread: 1.1,

@@ -43,7 +43,7 @@ function interleave(projects: GalleryProject[]): Card[] {
  * encostada embaixo da tela, que corre com a rolagem/toque/setas com
  * inércia. Abertura (só logo depois do loading, uma vez por aba): os
  * cartões nascem empilhados no centro em 40%, crescem até 70% e se
- * espalham até o lugar (foto de 1,5× para 1,15×). Em qualquer outra
+ * espalham até o lugar (foto de 1,5× para 1×). Em qualquer outra
  * chegada à home a fila só aparece num fade, onde estava.
  * Hover: a foto fica parada; o nome do projeto surge na base dela, subindo
  * de leve, e o cursor vira um disco que inverte as cores por baixo. Clicar
@@ -67,9 +67,10 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
     const all = interleave(pt);
     let index = -1;
     if (returnSlug && phase === "waiting") {
-      index = lastIndex !== null && all[lastIndex]?.slug === returnSlug ? lastIndex : all.findIndex((c) => c.slug === returnSlug);
+      // Sempre o cartão da própria capa: a foto volta para ela mesma.
+      index = all.findIndex((c) => c.slug === returnSlug && c.shot.src === c.hero.src);
     }
-    return { returning: index >= 0, index, offset: lastOffset ?? 0 };
+    return { returning: index >= 0, index, offset: lastOffset ?? 0, moved: index >= 0 && index !== lastIndex };
   });
 
   const root = useRef<HTMLDivElement>(null);
@@ -127,9 +128,42 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
     [n, positionOf]
   );
 
+  /**
+   * Um só estado de hover na fila inteira, calculado pela posição do mouse e
+   * dos cartões (e não por enter/leave de cada elemento): o nome e o disco por
+   * cima da foto nunca o ligam e desligam, e nenhum cartão fica preso.
+   */
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const active = useRef(-1);
+  const hover = useCallback((i: number) => {
+    const next = locked.current ? -1 : i;
+    if (next !== active.current) {
+      cardEls.current[active.current]?.classList.remove("is-active");
+      cardEls.current[next]?.classList.add("is-active");
+      active.current = next;
+    }
+    gallery.current?.classList.toggle("has-cursor", !locked.current && pointer.current !== null);
+  }, []);
+  const cardAt = useCallback(
+    ({ x }: { x: number }) => {
+      for (let i = 0; i < n; i++) {
+        const left = positionOf(i, C.current);
+        if (x >= left && x < left + geo.current.width) return i;
+      }
+      return -1;
+    },
+    [n, positionOf]
+  );
+  const leave = useCallback(() => {
+    pointer.current = null;
+    hover(-1);
+  }, [hover]);
+
   // Laço: a posição persegue o alvo com inércia.
   useEffect(() => {
     measure();
+    // Projeto aberto por outra foto (ou por link): a fila anda até a capa.
+    if (initial.moved) C.current = T.current = lastOffset = initial.index * geo.current.step;
     render(C.current);
     let raf = 0;
     let last = performance.now();
@@ -143,6 +177,8 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
       if (C.current !== prev) {
         render(C.current);
         prev = C.current;
+        // A fila andou sob o mouse parado: o cartão ativo é o que está ali.
+        if (pointer.current) hover(cardAt(pointer.current));
       }
       raf = requestAnimationFrame(tick);
     };
@@ -157,7 +193,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
     };
-  }, [measure, render, reducedMotion]);
+  }, [measure, render, reducedMotion, initial, hover, cardAt]);
 
   // Tela única: sem rolagem da página enquanto a home está aberta.
   useEffect(() => {
@@ -228,9 +264,6 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
     locked.current = false;
     gallery.current?.classList.add("is-live");
   }, []);
-
-  /** Liga/desliga o disco do cursor (só mouse, só com a fila livre). */
-  const showCursor = useCallback((on: boolean) => gallery.current?.classList.toggle("has-cursor", on && !locked.current), []);
 
   // Entrada. Só o loading entrega a abertura; as outras chegadas são um fade.
   useEffect(() => {
@@ -334,11 +367,18 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
       const from = shotEls.current[i];
       if (!card || !from) return;
       locked.current = true;
-      gallery.current?.classList.remove("is-live", "has-cursor");
+      hover(-1);
+      gallery.current?.classList.remove("is-live");
       T.current = C.current;
       lastOffset = C.current;
       lastIndex = i;
-      const args = { href: `/projetos/${card.slug}`, slug: card.slug, from, src: card.hero.src, alt: card.hero.alt };
+      const args = { href: `/projetos/${card.slug}`, slug: card.slug, from, src: card.hero.src };
+      // Só a foto que É a capa voa até ela. As outras não viram outra imagem
+      // no caminho: a home sai num fade e o projeto entra com a própria capa.
+      if (card.shot.src !== card.hero.src) {
+        navigate(args.href);
+        return;
+      }
       if (reducedMotion) {
         openProject(args);
         return;
@@ -349,7 +389,7 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
       fade.forEach((el) => run(el, { opacity: 0 }, { duration: PROJECT.fadeOut, ease: EASE.sineInOut }));
       window.setTimeout(() => openProject(args), PROJECT.expandAt * 1000);
     },
-    [cards, reducedMotion, openProject, run]
+    [cards, reducedMotion, openProject, navigate, run, hover]
   );
 
   function onCardClick(e: MouseEvent<HTMLAnchorElement>, i: number) {
@@ -430,9 +470,11 @@ export function HomeGallery({ pt, en }: { pt: GalleryProject[]; en: GalleryProje
         onPointerMove={(e) => {
           if (e.pointerType !== "mouse" || !cursor.current) return;
           cursor.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-          showCursor(true);
+          pointer.current = { x: e.clientX, y: e.clientY };
+          hover(cardAt(pointer.current));
         }}
-        onPointerLeave={() => showCursor(false)}
+        onPointerLeave={leave}
+        onPointerCancel={leave}
       >
         {cards.map((card, i) => {
           const returnCard = initial.returning && i === initial.index;

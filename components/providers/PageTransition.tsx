@@ -14,12 +14,12 @@ import {
   useRef,
 } from "react";
 import { imageSources } from "@/components/media/Picture";
-import { EASE, GALLERY, PAGE, PROJECT } from "@/lib/motion";
+import { EASE, PAGE, PROJECT } from "@/lib/motion";
 import { normalizePathname, withBasePath } from "@/lib/paths";
 import { setStage } from "@/lib/stage";
 import { scrollToTop } from "./SmoothScroll";
 
-type OpenArgs = { href: string; slug: string; from: HTMLElement; src: string; alt: string };
+type OpenArgs = { href: string; slug: string; from: HTMLElement; src: string };
 
 const TransitionContext = createContext<{
   navigate: (href: string) => void;
@@ -46,6 +46,48 @@ async function waitFor<T extends Element>(find: () => T | null, timeout = 2000):
     if (performance.now() - start > timeout) return null;
     await frame();
   }
+}
+
+type Box = { left: number; top: number; width: number; height: number };
+/** Moldura na tela + a foto inteira (o object-fit: cover) atrás dela. */
+type Pose = { box: Box; photo: Box };
+type Clone = { box: HTMLDivElement; photo: HTMLDivElement };
+
+function poseOf(frameEl: HTMLElement, img: HTMLImageElement): Pose {
+  const r = frameEl.getBoundingClientRect();
+  const box = { left: r.left, top: r.top, width: r.width, height: r.height };
+  const nw = Number(img.getAttribute("width")) || img.naturalWidth || r.width;
+  const nh = Number(img.getAttribute("height")) || img.naturalHeight || r.height;
+  const k = Math.max(r.width / nw, r.height / nh);
+  const width = nw * k;
+  const height = nh * k;
+  const [fx, fy] = getComputedStyle(img).objectPosition.split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : 0.5));
+  return { box, photo: { left: r.left + (r.width - width) * fx, top: r.top + (r.height - height) * (fy ?? 0.5), width, height } };
+}
+
+/**
+ * Voo único: a moldura e a foto inteira vão, juntas e pela mesma curva, do
+ * retângulo medido na saída ao medido na chegada. A foto só cresce (ou só
+ * encolhe) do começo ao fim, sem segundo zoom nem ajuste depois de pousar.
+ */
+function place({ box, photo }: Clone, a: Pose, b: Pose, t: number) {
+  const mix = (x: number, y: number) => x + (y - x) * t;
+  const max = a.photo.width >= b.photo.width ? a.photo : b.photo;
+  photo.style.width = `${max.width}px`;
+  photo.style.height = `${max.height}px`;
+  const left = mix(a.box.left, b.box.left);
+  const top = mix(a.box.top, b.box.top);
+  box.style.width = `${mix(a.box.width, b.box.width)}px`;
+  box.style.height = `${mix(a.box.height, b.box.height)}px`;
+  box.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+  const x = mix(a.photo.left, b.photo.left) - left;
+  const y = mix(a.photo.top, b.photo.top) - top;
+  photo.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${mix(a.photo.width, b.photo.width) / max.width})`;
+}
+
+function fly(clone: Clone, a: Pose, b: Pose, duration: number) {
+  place(clone, a, b, 0);
+  return animate(0, 1, { duration, ease: EASE.power2InOut, onUpdate: (t) => place(clone, a, b, t) });
 }
 
 /**
@@ -89,34 +131,25 @@ export function PageTransition({ children }: { children: ReactNode }) {
     }
   }, [pathname]);
 
-  /** Cópia da imagem numa camada fixa, posicionada no retângulo `rect`. */
-  function makeClone(src: string, alt: string, rect: DOMRect, lowSrc?: string) {
-    // `inner` leva o zoom de repouso da foto na home (GALLERY.rest), que se
-    // desfaz durante o voo: a foto não salta ao sair nem ao pousar.
-    const inner = document.createElement("div");
-    inner.style.cssText = "position:absolute;inset:0;will-change:transform";
-    const clone = document.createElement("div");
-    Object.assign(clone.style, {
-      position: "absolute",
-      left: `${rect.left}px`,
-      top: `${rect.top}px`,
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-      overflow: "hidden",
-      transformOrigin: "0 0",
-      willChange: "transform",
-    });
-    const imgStyle = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block";
-    if (lowSrc) {
-      const low = document.createElement("img");
-      low.src = lowSrc;
-      low.alt = "";
-      low.style.cssText = imgStyle;
-      inner.appendChild(low);
-    }
-    const sources = imageSources(src);
-    const picture = document.createElement("picture");
-    if (sources) {
+  /**
+   * Cópia da foto numa camada fixa: uma moldura (recorta) com a foto INTEIRA
+   * dentro. Usa o arquivo que já está decodificado na tela; a versão em alta,
+   * se pedida, entra num fade curto por cima, sem mudar de tamanho.
+   */
+  function makeClone(img: HTMLImageElement, highSrc?: string): Clone {
+    const box = document.createElement("div");
+    box.style.cssText = "position:absolute;left:0;top:0;overflow:hidden;will-change:transform,width,height";
+    const photo = document.createElement("div");
+    photo.style.cssText = "position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform";
+    const imgStyle = "position:absolute;inset:0;width:100%;height:100%;display:block";
+    const low = document.createElement("img");
+    low.src = img.currentSrc || img.src;
+    low.alt = "";
+    low.style.cssText = imgStyle;
+    photo.appendChild(low);
+    const sources = highSrc ? imageSources(highSrc) : null;
+    if (highSrc && sources) {
+      const picture = document.createElement("picture");
       for (const [type, srcset] of [["image/avif", sources.avif], ["image/webp", sources.webp]] as const) {
         const source = document.createElement("source");
         source.type = type;
@@ -124,44 +157,18 @@ export function PageTransition({ children }: { children: ReactNode }) {
         source.sizes = "100vw";
         picture.appendChild(source);
       }
+      const high = document.createElement("img");
+      high.alt = "";
+      high.decoding = "async";
+      high.style.cssText = `${imgStyle};opacity:0;transition:opacity 0.35s ease-out`;
+      high.addEventListener("load", () => (high.style.opacity = "1"), { once: true });
+      high.src = withBasePath(highSrc);
+      picture.appendChild(high);
+      photo.appendChild(picture);
     }
-    const img = document.createElement("img");
-    img.alt = alt;
-    img.decoding = "async";
-    img.style.cssText = imgStyle;
-    // A versão em alta entra num fade curto por cima da leve — sem "pulo".
-    if (lowSrc) {
-      img.style.opacity = "0";
-      img.style.transition = "opacity 0.35s ease-out";
-      img.addEventListener("load", () => (img.style.opacity = "1"), { once: true });
-    }
-    img.src = withBasePath(src);
-    picture.appendChild(img);
-    inner.appendChild(picture);
-    clone.appendChild(inner);
-    layer.current?.appendChild(clone);
-    return clone;
-  }
-
-  /** Move a cópia de `from` para `to` (só transform: nítido e leve). */
-  function fly(clone: HTMLDivElement, from: DOMRect, to: DOMRect, duration: number) {
-    // A cópia fica no tamanho do maior retângulo e encolhe por scale —
-    // assim a imagem nunca é ampliada (sempre nítida).
-    const big = to.width >= from.width ? to : from;
-    Object.assign(clone.style, {
-      left: `${big.left}px`,
-      top: `${big.top}px`,
-      width: `${big.width}px`,
-      height: `${big.height}px`,
-    });
-    const state = (r: DOMRect) => ({ x: r.left - big.left, y: r.top - big.top, scale: r.width / big.width });
-    const a = state(from);
-    const b = state(to);
-    return animate(
-      clone,
-      { x: [a.x, b.x], y: [a.y, b.y], scale: [a.scale, b.scale] },
-      { duration, ease: EASE.power2InOut }
-    );
+    box.appendChild(photo);
+    layer.current?.appendChild(box);
+    return { box, photo };
   }
 
   const navigate = useCallback(
@@ -184,26 +191,27 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const back = useCallback((fallbackHref: string) => navigate(fallbackHref), [navigate]);
 
   const openProject = useCallback(
-    async ({ href, from, src, alt }: OpenArgs) => {
-      if (busy.current) return;
+    async ({ href, from, src }: OpenArgs) => {
+      const img = from.querySelector("img");
+      if (busy.current || !img) return;
       if (reducedMotion) {
         router.push(href);
         return;
       }
       busy.current = true;
       const html = document.documentElement;
-      const fromRect = from.getBoundingClientRect();
-      const low = from.querySelector("img")?.currentSrc;
-      const clone = makeClone(src, alt, fromRect, low);
-      (clone.firstElementChild as HTMLElement).style.transform = `scale(${GALLERY.rest})`;
+      const start = poseOf(from, img);
+      const clone = makeClone(img, src);
+      place(clone, start, start, 0);
       from.style.visibility = "hidden";
       setStage({ blocked: true });
       html.dataset.pt = "opening";
       router.push(href);
 
       const cover = await waitFor(() => document.querySelector<HTMLElement>("[data-cover]"));
-      if (!cover) {
-        clone.remove();
+      const coverImg = cover?.querySelector("img");
+      if (!cover || !coverImg) {
+        clone.box.remove();
         delete html.dataset.pt;
         setStage({ blocked: false });
         busy.current = false;
@@ -211,18 +219,15 @@ export function PageTransition({ children }: { children: ReactNode }) {
       }
       scrollToTop();
       await frame();
-      const toRect = cover.getBoundingClientRect();
-      const coverImg = cover.querySelector("img");
-      const decoded = coverImg?.decode ? coverImg.decode().catch(() => {}) : Promise.resolve();
-      animate(clone.firstElementChild!, { scale: [GALLERY.rest, 1] }, { duration: PROJECT.expand, ease: EASE.power2InOut });
-      await fly(clone, fromRect, toRect, PROJECT.expand);
+      const decoded = coverImg.decode ? coverImg.decode().catch(() => {}) : Promise.resolve();
+      await fly(clone, start, poseOf(cover, coverImg), PROJECT.expand);
       // A foto assentou: a capa real (já decodificada) aparece por baixo da
       // cópia, a cópia sai no quadro seguinte e só então o texto entra.
       await Promise.race([decoded, wait(600)]);
       delete html.dataset.pt;
       await frame();
       await frame();
-      clone.remove();
+      clone.box.remove();
       await frame();
       setStage({ blocked: false });
       busy.current = false;
@@ -235,7 +240,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
       if (busy.current) return;
       const html = document.documentElement;
       const cover = document.querySelector<HTMLElement>("[data-cover]");
-      if (reducedMotion || !cover) {
+      const coverImg = cover?.querySelector("img");
+      if (reducedMotion || !cover || !coverImg) {
         router.push("/");
         return;
       }
@@ -249,23 +255,19 @@ export function PageTransition({ children }: { children: ReactNode }) {
       busy.current = true;
 
       html.dataset.pt = "closing";
-      const coverImg = cover.querySelector("img");
-      const clone = makeClone(
-        coverImg?.getAttribute("src") ?? "",
-        coverImg?.alt ?? "",
-        fromRect,
-        coverImg?.currentSrc
-      );
-      // A cópia usa a imagem já carregada da capa — sem trocar de arquivo.
-      clone.querySelector("picture")?.remove();
+      // A cópia usa a imagem já carregada da capa, sem trocar de arquivo.
+      const start = poseOf(cover, coverImg);
+      const clone = makeClone(coverImg);
+      place(clone, start, start, 0);
       await wait(PROJECT.backOut * 1000 * 0.6);
       cover.style.visibility = "hidden";
       setStage({ returnSlug: slug, returnPhase: "waiting", blocked: false });
       router.push("/");
 
       const shot = await waitFor(() => document.querySelector<HTMLElement>(`[data-first-shot="${slug}"]`));
-      if (!shot) {
-        clone.remove();
+      const shotImg = shot?.querySelector("img");
+      if (!shot || !shotImg) {
+        clone.box.remove();
         delete html.dataset.pt;
         setStage({ returnSlug: null, returnPhase: "none" });
         busy.current = false;
@@ -273,15 +275,17 @@ export function PageTransition({ children }: { children: ReactNode }) {
       }
       await frame();
       await frame();
-      const toRect = shot.getBoundingClientRect();
+      const decoded = shotImg.decode ? shotImg.decode().catch(() => {}) : Promise.resolve();
       const againTimer = window.setTimeout(() => setStage({ returnPhase: "again" }), PROJECT.againAt * 1000);
-      animate(clone.firstElementChild!, { scale: [1, GALLERY.rest] }, { duration: PROJECT.close, ease: EASE.power2InOut });
-      await fly(clone, fromRect, toRect, PROJECT.close);
+      await fly(clone, start, poseOf(shot, shotImg), PROJECT.close);
       clearTimeout(againTimer);
+      // O cartão só assume com a foto pronta; a cópia sai no quadro seguinte.
+      await Promise.race([decoded, wait(600)]);
       setStage({ returnPhase: "done" });
       delete html.dataset.pt;
       await frame();
-      clone.remove();
+      await frame();
+      clone.box.remove();
       setStage({ returnSlug: null, returnPhase: "none" });
       busy.current = false;
     },

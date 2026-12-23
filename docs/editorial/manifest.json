@@ -1,0 +1,294 @@
+{
+  "procedencia": "Visualizações geradas por IA (Gemini, dezembro de 2026) a partir do modelo 3D e das visualizações do projeto. Não são fotografias nem registro de obra construída.",
+  "resolucao": "Dimensões nativas do gerador. Nenhuma imagem foi ampliada.",
+  "referencias": "As referências fotográficas serviram só para luz e enquadramento e não estão neste repositório.",
+  "imagens": [
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/capa-patio-manha.jpg",
+      "largura": 1152,
+      "altura": 864,
+      "sha256": "2aa4c904d42b2407520e302a1a9fd9e59902c2727ad25a158f64f6bcadb9ccb7",
+      "uso": "Capa do projeto, card da Home e imagem de compartilhamento",
+      "referenciasDeArquitetura": [
+        "capa-terraco-cozinha-aberta.png",
+        "modelo-3d-01.jpg",
+        "varanda-lounge-cozinha.jpg"
+      ],
+      "referenciaFotografica": "Casa-dAgua_024-AP.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Generate a new image: an architectural magazine photograph, horizontal 4:3. Images 1, 2 and 3 show the ARCHITECTURE of one real project (image 2 is its exact 3D model). Image 4 is only a PHOTOGRAPHIC reference for camera, daylight and layered composition: do not copy its building. New photograph of the same courtyard in DAYLIGHT, on a clear late morning, sun from the upper left casting crisp diagonal shadows on the white walls and the floor, lamps off. Camera at 1.4 m height, 35mm lens, standing on the wooden deck, one step to the right of image 1, looking across the courtyard to the wide sliding glass opening. The kitchen opening sits on the right third; the white masonry bench with green cushions, the two traveller palms and the low planting run along the left as a leading line; the white marble cube and the low wood and black steel table are in the middle ground. Keep everything strictly identical to images 1 to 3: dark smooth concrete floor, white plaster walls, black metal railing on top of the left wall, two small black wall lights, black aluminium sliding frame with the same number of panels, and inside it the patterned grey and white tile wall, metal range hood, wooden cabinets, wood shelves, wooden island and black stools. Do not add, remove or redesign walls, openings, furniture or plants. Do not show a swimming pool. Straight verticals, natural exposure, soft contrast, no HDR, no people, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, one correction: the upper storey with the reddish brown shutters at the top right came from the reference photo and does not exist in this project. Remove it completely. As in images 1, 2 and 3 there is only a plain white wall with a flat white eave projecting above the sliding opening, and above that eave only the clear sky. Keep everything else in the picture exactly the same."
+        }
+      ],
+      "verificacao": "Conferidos: banco, jardineira, gradil, marquise, caixilho, ilha, lareira e deck. Correção pedida: retirado um pavimento superior que veio da referência."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/deck-pergolado-sombras.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "797d256aa5187e9a843db33e40f624657aef599b0d68c032de9fa2edcbf88b6a",
+      "uso": "Home; O conceito (par, direita)",
+      "referenciasDeArquitetura": [
+        "spa-pergolado-noturno.jpg",
+        "modelo-3d-03.jpg",
+        "cozinha-sala-de-jogos.jpg"
+      ],
+      "referenciaFotografica": "Casa-dAgua_159-AP.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Generate a new image: an architectural magazine photograph, VERTICAL portrait 3:4. Images 1, 2 and 3 show the ARCHITECTURE of one real project (image 2 is its exact 3D model). Image 4 is only a PHOTOGRAPHIC reference for the low upward camera and the play of hard diagonal shadows on a white wall: do not copy anything from its building, no ropes, no upper floors. New photograph in DAYLIGHT, mid afternoon sun, lamps off: a close vertical view of the corner of the wooden deck. Camera low, about 70 cm high, 40mm lens, looking slightly up. The hanging woven egg chair with grey cushions occupies the left third; the hot tub with vertical dark wood cladding and white rim sits behind it on the right, on the dark wooden deck; the black metal pergola with parallel slats crosses the top of the frame and casts a rhythm of parallel striped shadows down the plain white plaster wall, which fills the centre as calm negative space. Two small black wall lights on the back wall and the small high black framed window on the left wall, as in images 1 and 2. Keep everything strictly identical to images 1 to 3 in shape, material, colour and position. Do not add or remove walls, openings, furniture or plants. Natural exposure, soft film-like tonality, no HDR, no people, no text, no watermark."
+        }
+      ],
+      "verificacao": "Conferidos com o modelo-3d-03: painéis do pergolado, janela basculante, arandelas, poltrona suspensa e hidromassagem."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/cozinha-patio.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "ef561ce26504e4274281c5010e69d1520633ebb1833729ed8f82a677156cf8ea",
+      "uso": "Home; O conceito (par, esquerda)",
+      "referenciasDeArquitetura": [
+        "cozinha-ilha-detalhe.jpg",
+        "modelo-3d-04.jpg",
+        "capa-terraco-cozinha-aberta.png"
+      ],
+      "referenciaFotografica": "Edificio-Gabriel-1825_0126-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Generate a new image: an architectural magazine photograph, VERTICAL portrait 3:4. Images 1, 2 and 3 show the ARCHITECTURE of one real project (image 2 is its exact 3D model, image 3 is the courtyard seen from outside). Image 4 is only a PHOTOGRAPHIC reference for the idea of a darker interior framing a bright green exterior: do not copy its building, no wooden ceiling. New photograph in DAYLIGHT, late morning, artificial lights off: camera inside the kitchen at 1.3 m height, 35mm lens, vertical frame, standing near the end of the wooden island and looking toward the wide sliding glass opening on the left side of image 1. Foreground: the corner of the island with its light stone top and wooden body and two of the black metal stools with wooden seats, in soft shade, on the right third. Middle: the black aluminium frame of the opening. Background, bright in the sun: the white masonry bench with dark seat cushion and green pillows, the two traveller palms and planting against the white wall, two small black wall lights and the black railing on top, and part of the low wood and black steel table. At the top edge a part of the black metal frame with hanging green vines and bulbs above the island. Plain white ceiling, smooth grey floor. Keep everything strictly identical to images 1 to 3 in shape, material and position. Do not add or remove walls, openings, furniture or plants. Straight verticals, natural exposure with readable shadows, no HDR, no people, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, one correction: behind the sliding glass at the far left you invented a lawn and shrubs. In the project that side is only the continuation of the paved courtyard with the plain white wall of the existing house. Replace the grass and shrubs seen through the left glass with the same grey paving and a plain white plaster wall. Keep everything else exactly the same."
+        }
+      ],
+      "verificacao": "Primeira versão recusada (gramado que não existe no pátio); piso corrigido."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/patio-hora-azul.jpg",
+      "largura": 1304,
+      "altura": 734,
+      "sha256": "d7fe448fba879b367b6b913442f2723b0651b5c5bd3f1181331b44b262cff655",
+      "uso": "Home; O conceito (deitada)",
+      "referenciasDeArquitetura": [
+        "spa-pergolado-noturno.jpg",
+        "modelo-3d-03.jpg",
+        "cozinha-sala-de-jogos.jpg"
+      ],
+      "referenciaFotografica": "Casa-Curitiba_069D-LF.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Generate a new image: an architectural magazine photograph, HORIZONTAL 16:9. Images 1, 2 and 3 show the ARCHITECTURE of one real project (image 2 is its exact 3D model). Image 4 is only a PHOTOGRAPHIC reference for the calm frontal composition, the overcast blue hour sky and the balance between dusk and interior light: do not copy its building, no bricks, no swimming pool. New photograph at BLUE HOUR just after sunset, soft even grey blue daylight still readable on the white walls, interior lamps gently on. Camera farther back than image 1, at 1.5 m height, 28mm shift lens, strictly level and almost frontal to the white facade, so all verticals are parallel and the facade runs horizontally. Composition by thirds: the wide sliding opening with the pool table, framed pictures and island with stools glowing inside on the left two thirds; on the right third the raised wooden deck with the hanging egg chair and the wood clad hot tub under the black metal pergola; a large calm band of dark concrete floor in the foreground reflecting the light, and a broad band of plain sky above the flat white eave. The marble cube with the small wood and steel table stays low at the left foreground. Keep everything strictly identical to images 1 to 3 in shape, number, material, colour and position, including the small high black window, the two wall lights and the thin light strip under the deck edge. Do not add or remove walls, openings, furniture or plants. Restrained colour, no orange glow, no HDR, no smoke, no people, no text, no watermark."
+        }
+      ],
+      "verificacao": "Conferidos caixilho, basculante, pergolado, deck e arandelas. Aparados 40 px à esquerda e 22 px embaixo para retirar um vaso que não existe no projeto."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/cozinha-materiais.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "d5e64a62a895adacb41fbba7996d272b330c78570c2e60fbe74795cf781dc001",
+      "uso": "Home; Os materiais",
+      "referenciasDeArquitetura": [
+        "cozinha-ilha-detalhe.jpg",
+        "modelo-3d-04.jpg"
+      ],
+      "referenciaFotografica": "Ed.-360°_173-FG-scaled.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Generate a new image: an architectural magazine photograph, VERTICAL portrait 3:4. Images 1 and 2 show the ARCHITECTURE of one real project (image 2 is its exact 3D model). Image 3 is only a PHOTOGRAPHIC reference for the low side light, deep but readable shadow and layered foreground: do not copy its room, chairs or lamp. New photograph about MATERIALS, late afternoon: camera inside the kitchen at 1.2 m height, 60mm lens, level, looking straight at the back wall so its lines are parallel to the frame. Soft warm daylight enters from the left, from the glass opening outside the frame, and grazes the surfaces; pendant bulbs barely lit. Foreground, slightly out of the centre to the right: the end of the wooden island with its thick grey stone top and one single black metal stool with wooden seat and spindle back. Middle and background: the black counter with gas hob and stainless pull out grill, wooden drawers below, the stainless range hood on the left third, the patterned tile wall with grey blue eight pointed stars on white, two wooden shelves with glass jars and small plants, the hanging green vines from the black metal frame entering at the top. Keep everything strictly identical to images 1 and 2 in shape, material, colour, tile pattern and position. Do not add or remove walls, openings, furniture or appliances. Natural exposure, restrained colour, fine material texture, no HDR, no people, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, one correction: in the project the island has a row of four identical stools evenly spaced along this side, as in images 1 and 2. Keep the first stool exactly where it is and add the second identical stool of the row to its right, at the same distance from the island and the same spacing as in images 1 and 2, partly cropped by the right edge if needed. Keep everything else exactly the same."
+        }
+      ],
+      "verificacao": "Primeira versão recusada (faltava uma banqueta); corrigida."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/capa-conjunto-crepusculo.jpg",
+      "largura": 1152,
+      "altura": 864,
+      "sha256": "972681d15213d92ab3ecf31026deb85560982ff77031522b0bc6e423f8847b38",
+      "uso": "Capa do projeto, card da Home e imagem de compartilhamento",
+      "referenciasDeArquitetura": [
+        "modelo-3d-02.jpg (cópia reenquadrada, base da geometria)",
+        "conjunto-frente-avenida.jpg (só materiais)"
+      ],
+      "referenciaFotografica": "Ed.-360°_192-FG-scaled.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, HORIZONTAL 4:3, tracing it line by line. Do not move, resize, redraw or simplify the buildings: same framing, same large empty sky above and on the left, same perspective, every floor line, window, panel and balcony at exactly the same pixel position. The taller tower keeps its 17 thin, tightly spaced rows; its left side wall keeps the small windows and the projecting framed double windows on alternating floors exactly as drawn. The shorter tower on the right keeps its 10 rows and the continuous dark horizontal louvres on its left face. Image 2 shows the same two towers only for MATERIALS and colours: white concrete slabs and walls, charcoal, muted olive and terracotta shutters, terracotta screens with planters, white podium, lime green staircase, black pergola, grass slope. Image 3 is only a PHOTOGRAPHIC reference for composition and light: a tower off centre on the right, low city along the bottom and a very large, clean, gradient evening sky; do not copy its building. LIGHT: a few minutes after sunset, soft directional glow from the left, a calm sky going from pale peach at the horizon to clear blue at the top with no dramatic clouds, a few interior lights just coming on. Turn the grey flat blocks of the surroundings into the low dense residential neighbourhood of Sao Paulo east side, small houses with clay tiled roofs, trees and streets, fading into a hazy distant skyline; extend it naturally over the empty white margins. The band in the lower right is the elevated concrete monorail guideway. No drawing lines, no HDR, no oversaturation, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "The architecture is perfect, keep every line, window and floor exactly as it is, and the same framing and light. Correct only the pale translucent sketch like trees next to the podium and in the garden between the towers: make them real, dense, leafy trees with natural dark green foliage and trunks, same position and same size. Keep everything else exactly the same."
+        }
+      ],
+      "verificacao": "17 e 10 pavimentos-tipo contados sobre o modelo-3d-02; empena com janelas emolduradas alternadas, brises, embasamento, escada verde e pergolado no lugar. Versão anterior (16 pavimentos) recusada. Correção pedida: árvores."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/conjunto-frente-avenida.jpg",
+      "largura": 1344,
+      "altura": 756,
+      "sha256": "a4bf7c0e58b21619a73205e448367d9fe27aede3bf11179084ddaca8718db754",
+      "uso": "Home; O conceito",
+      "referenciasDeArquitetura": [
+        "modelo-3d-03.jpg (cópia reenquadrada, base da geometria)"
+      ],
+      "referenciaFotografica": "Ed.-360°_226-FG-scaled.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, HORIZONTAL 16:9, tracing it line by line. Do not move, resize, redraw or simplify the buildings: same framing, same empty sky margin above, same perspective, every floor line, window, panel and balcony at exactly the same pixel position. The left tower keeps its 17 thin, tightly spaced rows; the right tower keeps its 10 rows above the double height glazed floor. MATERIALS: thin off white concrete slabs and side walls; on the left tower the black vertical elements are dark grey metal shutters, the striped ones are olive green and terracotta shutters, white walls, clear glass windows and glass balcony rails; on the right tower the brick patterned elements are terracotta perforated screens, with small planters, and its left face has continuous dark horizontal metal louvres; white concrete podium with strip windows; bright lime green staircase; black pergola between the towers; grass slope; asphalt avenue; the plain white blocks on the right are ordinary beige apartment buildings. Image 2 is only a PHOTOGRAPHIC reference for light and framing: a tower in crisp sun under a deep clear sky, seen from the dark shade of trees; do not copy its building. Add only this in the empty areas: deep clear blue morning sky, a hazy distant city, and in the near foreground, out of the light, the dark silhouette of a tree trunk and branches along the left edge and top left corner, not covering the towers. Clear sunlight from the right, natural shadows. No drawing lines, no HDR, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "The geometry is perfect, keep every line and all 17 and 10 rows exactly as they are. Correct only the colours of the left tower: the walls between the shutters are clean white, not beige; about two thirds of the vertical shutters are very dark charcoal grey, and only a scattered few are muted olive green or terracotta, as in the original 3D view where most of them are black. Keep everything else exactly the same."
+        }
+      ],
+      "verificacao": "17 e 10 pavimentos-tipo contados sobre o modelo-3d-03. Duas versões anteriores (15 e 9 pavimentos) recusadas. Correção pedida: cor dos painéis e das paredes."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/praca-niveis-manha.jpg",
+      "largura": 1344,
+      "altura": 756,
+      "sha256": "6a89b6bbd7124d36a9587003ee2154b5a5939fe448b537314b44090435ac7396",
+      "uso": "Home; A praça e o percurso (deitada)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-05.jpg (cópia reenquadrada, base da geometria)",
+        "praca-niveis-monotrilho.png"
+      ],
+      "referenciaFotografica": "Edificio-Gabriel-1825_0062-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view of a stepped public square into a photorealistic architectural magazine photograph, HORIZONTAL 16:9, tracing it line by line. Do not move, resize, redraw or simplify anything built: same elevated camera, same framing, every stair flight, ramp, retaining wall, planter edge, terrace and path at exactly the same pixel position and with the same number of steps. Image 2 shows the same square only for MATERIALS and planting: pale concrete retaining walls and steps, beige stone paving on the terraces, light concrete ramp, low dense planting and lawn. Image 3 is only a PHOTOGRAPHIC reference for the graphic high viewpoint and the dappled tree shadows on paving: do not copy its building or its curves. The white wall at the top is the plain white concrete base of the tower with its dark louvres outside the frame; the dark strip on the upper left is the avenue asphalt; keep the trees where they are but make them real, leafy trees with soft shade beneath. LIGHT: clear mid morning, low sun from the right, long crisp shadows describing each level, part of the lawn in shade. Three or four small people only: one walking up the ramp, two sitting on the steps. Natural exposure, quiet colour, no HDR, no drawing lines, no text, no watermark."
+        }
+      ],
+      "verificacao": "Muros, patamares, escadarias, rampa e canteiros sobre o modelo-3d-05."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/embasamento-rua.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "f229b10bef3bdd582242ec059ae7fefd022028d7b82fc70e38ed92bda72984e7",
+      "uso": "O térreo comercial",
+      "referenciasDeArquitetura": [
+        "modelo-3d-04.jpg (cópia reenquadrada, base da geometria)",
+        "conjunto-frente-avenida.jpg (só materiais)"
+      ],
+      "referenciaFotografica": "Edificio-Gabriel-1825_0172-FG-1995x2048.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, VERTICAL portrait 3:4, tracing it line by line. Do not move, resize, redraw or simplify the buildings: same street level camera, same framing, every floor line, small window, projecting framed double window, podium edge, opening and column at exactly the same pixel position. The tower simply continues upward and is cropped by the top edge of the photo with the same regular rows. Image 2 shows the opposite side of the same project only for MATERIALS: smooth white concrete, dark aluminium windows, charcoal louvres on the building at the far left. Image 3 is only a PHOTOGRAPHIC reference for the strong diagonal vanishing line of a white horizontal slab, with sunlit pavement and a deep shadow below: do not copy its building, no wood. MATERIALS: tower and podium in smooth white concrete with fine joints; long cantilevered white podium volume with the wide strip window on the corner in dark glass; under it a deep shaded open passage with slender white columns and glazed shop fronts, a few warm shop lights, no signs; light concrete pavement and dark asphalt street in the foreground. LIGHT: clear morning, sun from the right, strong but readable shadow under the cantilever, clean blue sky with one thin cloud. Two small pedestrians walking under the podium. No cars. Straight verticals, natural exposure, quiet colour, no HDR, no drawing lines, no text, no watermark."
+        }
+      ],
+      "verificacao": "Janelas, molduras em balanço, vão envidraçado e pilares sobre o modelo-3d-04. O topo da torre, fora da captura, segue as mesmas fileiras e é cortado pelo quadro."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/fachada-paineis.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "571c12963e186cab22e678f6156973bc55f750c22e49fc37dfd1435d63118643",
+      "uso": "Home; A fachada norte (par, esquerda)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-03.jpg (cópia reenquadrada, base da geometria)",
+        "conjunto-frente-avenida.jpg (só materiais)"
+      ],
+      "referenciaFotografica": "Ed.-360°_197-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model close view of a tower facade into a photorealistic architectural magazine photograph, VERTICAL portrait 3:4, tracing it line by line. Do not move, resize, redraw or simplify: same framing with the facade cropped by the left edge and empty sky on the right, every slab line, every row, window, balcony and vertical shutter at exactly the same position and width as drawn, same number of rows. Image 2, the left tower, is only for MATERIALS and colours: thin white concrete slabs, white walls, glass windows, vertical slatted metal shutters in charcoal, muted olive green and terracotta. In image 1 the solid black vertical bars are charcoal shutters, the greenish striped bars are olive shutters, the reddish striped bars are terracotta shutters, the grey rectangles are glass windows. Image 3 is only a PHOTOGRAPHIC reference: long lens fragment of a facade as a rhythm of light and depth in low sun; do not copy its building. LIGHT: telephoto 135mm, late afternoon, low warm sun from the right raking across the facade so that slabs and shutters cast small precise shadows and show real depth; calm pale blue sky fading to warm haze on the right. Real slat texture, a few curtains, two or three small balcony plants. Natural exposure, quiet colour, no HDR, no drawing lines, no people, no text, no watermark."
+        }
+      ],
+      "verificacao": "Lajes, vãos e painéis comparados fileira a fileira com o modelo-3d-03."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/torre-quina-manha.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "e419469d6835b3023dabb9a5f25e91421b4b7c050440ffd9859b5b24109d761f",
+      "uso": "A fachada norte (par, direita)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-03.jpg (cópia reenquadrada, base da geometria)",
+        "conjunto-frente-avenida.jpg (só materiais)"
+      ],
+      "referenciaFotografica": "Ed.-360°_181-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, VERTICAL portrait 3:4, tracing it line by line. Do not move, resize, redraw or simplify the tower: same framing with the tower on the left and open sky above, same perspective, exactly 10 rows of windows above one double height glazed floor and the two podium levels, every slab, window, terracotta screen and louvre at exactly the same position as drawn. Image 2, the right tower, is only for MATERIALS: white concrete slabs, terracotta perforated ceramic screens, clear glass, small green planters under some windows, dark horizontal metal louvres on the left face, black pergola and white podium. Image 3 is only a PHOTOGRAPHIC reference: a tower corner on the left third in soft hazy side light, with the pale city dissolving in the distance on the right; do not copy its building. The two plain white volumes on the right are existing neighbouring buildings: make them ordinary quiet beige residential buildings, softened by morning haze, so the tower stays the subject. Grass slope and avenue pavement at the bottom. LIGHT: early morning, low sun from the right, soft haze, long lens feeling, luminous pale sky, gentle shadows inside the window reveals. Natural exposure, quiet colour, no HDR, no drawing lines, no people, no text, no watermark."
+        }
+      ],
+      "verificacao": "10 pavimentos-tipo, pavimento de pé-direito duplo e embasamento sobre o modelo-3d-03. Os prédios vizinhos são genéricos."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/galeria-escada-verde.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "4801fef8cb98275abc5180e17c4591e953989fdbdde29ba5ca2d9170f95ef4c3",
+      "uso": "Home; A praça e o percurso (esquerda)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-07.jpg (cópia reenquadrada, base da geometria)",
+        "galeria-terreo-passeio.png"
+      ],
+      "referenciaFotografica": "Edificio-Gabriel-1825_0164-FG-2048x1366.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view of a covered ground floor passage into a photorealistic architectural magazine photograph, VERTICAL portrait 3:4, tracing it line by line. Do not move, resize, redraw or simplify: same eye level camera and framing, the lime green staircase with its landing, green wall and pair of doors, every white column, the low steps and terraces in the distance and the white wall on the right at exactly the same position as drawn. The large dark area at the top is one plain flat ceiling slab, the large dark area at the bottom is one continuous floor. Image 2 shows the same space only for MATERIALS: smooth exposed concrete ceiling, polished pale concrete floor, slender white columns, lime green painted steel staircase, leafy trees in the open court on the left; do not copy its crowd and do not add its linear lights. Image 3 is only a PHOTOGRAPHIC reference for exposure: a deep, quiet, dark ceiling slab framing a bright garden beyond, strong contrast between shade and sun; do not copy its building. LIGHT: mid morning, the covered passage in calm shade, the open court beyond in clear sunlight, daylight reflecting softly on the polished floor in a long gradient towards the camera. One single person only, walking far away near the staircase. Straight verticals, natural exposure, quiet colour, no HDR, no signs, no drawing lines, no text, no watermark."
+        }
+      ],
+      "verificacao": "Escada, patamar, portas e pilares sobre o modelo-3d-07."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/galeria-expositiva-tarde.jpg",
+      "largura": 1344,
+      "altura": 756,
+      "sha256": "06026314cf99953b0d11257f929a5639b0f0b1192189956ff6815a15fb26d671",
+      "uso": "Os usos do edifício",
+      "referenciasDeArquitetura": [
+        "modelo-3d-08.jpg",
+        "galeria-expositiva.png"
+      ],
+      "referenciaFotografica": "Edificio-Gabriel-1825_0126-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view of an open exhibition gallery into a photorealistic architectural magazine photograph, HORIZONTAL 16:9, tracing it line by line. Do not move, resize, redraw or simplify: same camera and framing, every white square column, the long white parapet on the left, the open side without glass, the lime green element in the distance and the large plain white wall on the right at exactly the same position as drawn. The dark area at the top is one flat ceiling slab and the dark area at the bottom is one continuous floor. Image 2 shows the same space only for MATERIALS: exposed concrete ceiling, polished pale concrete floor, white columns and walls, a simple black lighting track along the ceiling, green trees outside, a few framed artworks on the white wall; do not copy its crowd and do not hang pictures on the columns. Image 3 is only a PHOTOGRAPHIC reference for composition and exposure: a quiet interior in shade opening onto deep green trees, layered planes, low sun entering from the side and drawing long stripes on the floor; do not copy its building, no wood. LIGHT: late afternoon, low sun entering over the parapet from the left, long soft shadows of the columns across the floor, wall gently lit, interior exposure slightly dark and calm. Only three abstract framed drawings on the right wall, one person standing still looking at them. Straight verticals, natural exposure, quiet colour, no HDR, no drawing lines, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "The architecture is perfect, keep every column, wall, parapet, ceiling line, picture, the framing and the light exactly as they are. Correct only two things: remove the half hidden person behind the white wall, leaving the space empty; and make the small bright green sketch like tree in the middle a real tree with natural darker foliage like the trees beside it. Keep everything else exactly the same."
+        }
+      ],
+      "verificacao": "Pilares, peitoril e parede sobre o modelo-3d-08. Quadros e trilho de luz são ambientação, como na visualização anterior. Correção pedida: figura humana cortada e árvore."
+    }
+  ]
+}

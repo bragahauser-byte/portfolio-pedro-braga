@@ -104,7 +104,15 @@ Book. Entrelinhas e espaçamentos sempre em múltiplos de 4.
 **Qualidade das imagens:** `npm run images` mantém a resolução original (a
 maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
 4:4:4, WebP q100). Fotos novas entram em `public/images/projects/<slug>/` ou
-`public/images/pages/<página>/`.
+`public/images/pages/<página>/`; `npm run images -- novas` gera só as que faltam,
+sem tocar nas que já existem.
+
+**Visualizações editoriais:** `public/assets/editorial/<slug>/`, geradas por IA
+sobre o modelo 3D e conferidas contra ele (pavimentos, vãos e materiais). Não são
+fotografias. Referências, prompts, dimensões e verificação de cada uma em
+`docs/editorial/manifest.json`. As visualizações anteriores continuam em
+`public/images/projects/`.
+
 **Cores:** texto #000, secundário #999, fios #EEE.
 
 ## Galerias e visualizador
@@ -136,7 +144,7 @@ maior variante é a largura do arquivo) e comprime quase sem perda (AVIF q92
 1. Coloque as imagens em `/public/images/projects/<slug>/` com nomes descritivos.
    Desenhos técnicos começam com `planta-`, `corte-`, `elevacao-`, `legenda-` ou `estudo-`:
    eles nunca são cortados nem aparados.
-2. Rode `npm run images` para gerar as variantes AVIF/WebP e atualizar o manifesto.
+2. Rode `npm run images -- novas` para gerar as variantes AVIF/WebP e atualizar o manifesto.
 3. Adicione uma entrada em `data/projects.ts`: `hero`, `opening`, `sections[]` (com
    `media[].layout`: um nome de `COMPOSITIONS`),
    `numbers[]`, `specs[]`, `credits` e `drawings[]`. A página é gerada sozinha.

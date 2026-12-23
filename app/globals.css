@@ -230,12 +230,12 @@ dt {
    cabeçalho e a fila. A foto não se move no hover: o nome do projeto surge
    na base dela (em telas de toque ele fica sempre visível). */
 .home {
-  --card-w: min(calc((100vw - 2 * var(--grid-margin)) / 2.25), calc((100svh - 240px) * 4 / 3));
+  --card-w: calc(0.95 * min(calc((100vw - 2 * var(--grid-margin)) / 2.25), calc((100svh - 240px) * 4 / 3)));
   --card-gap: 12px;
 }
 @media (max-width: 767px) {
   .home {
-    --card-w: min(86vw, calc((100svh - 260px) * 4 / 3));
+    --card-w: calc(0.95 * min(86vw, calc((100svh - 260px) * 4 / 3)));
     --card-gap: 8px;
   }
 }
@@ -250,17 +250,21 @@ dt {
 .home-card-stage {
   transform-origin: 50% 50%;
 }
-/* Uma sombra curta só atrás do nome garante a leitura sobre fotos claras. */
+/* Hover: um véu escuro sobre a foto inteira, mais denso na base (a foto em si
+   não muda), e o nome. Nada disso recebe o mouse. */
 .home-card-name {
   position: absolute;
-  inset: auto 0 0;
-  padding: 72px 24px 20px;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.24) 50%, rgb(0 0 0 / 0));
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 24px 20px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.3) 30%, rgb(0 0 0 / 0.14) 60%, rgb(0 0 0 / 0.1));
   color: #ffffff;
   font-size: 20px;
   line-height: 28px;
   font-weight: 500;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 .home-card-name > span {
@@ -268,20 +272,26 @@ dt {
   transform: translateY(14px);
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-name {
+.home-gallery.is-live .home-card:is(.is-active, :focus-visible) .home-card-name {
   opacity: 1;
 }
-.home-gallery.is-live .home-card:is(:hover, :focus-visible) .home-card-name > span {
+.home-gallery.is-live .home-card:is(.is-active, :focus-visible) .home-card-name > span {
   transform: none;
 }
 @media (max-width: 767px) {
   .home-card-name {
-    padding: 56px 16px 14px;
+    padding: 16px 16px 14px;
     font-size: 16px;
     line-height: 24px;
   }
 }
+/* Toque: sem hover, o nome fica sempre visível, só com a sombra da base. */
 @media (hover: none) {
+  .home-card-name {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0));
+    inset: auto 0 0;
+    padding-top: 56px;
+  }
   .home-gallery.is-live .home-card-name {
     opacity: 1;
   }
@@ -297,11 +307,10 @@ dt {
 .home-card-zoom {
   position: absolute;
   inset: 0;
-  transform: scale(1.15);
 }
-/* Cursor da fila: o ponto do site cresce num disco que inverte as cores da
-   foto por baixo (branco em modo difference). Segue o mouse sem atraso; só
-   o tamanho é animado. */
+/* Cursor da fila: um disco pequeno que inverte as cores da foto por baixo
+   (branco em modo difference). O tamanho é sempre o mesmo; ele só aparece e
+   some. Segue o mouse sem atraso. */
 .home-cursor {
   position: fixed;
   left: 0;
@@ -313,16 +322,16 @@ dt {
 }
 .home-cursor > span {
   display: block;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
   border-radius: 999px;
   background: #ffffff;
-  transform: scale(0);
-  transition: transform 0.45s var(--ease-expo-out);
+  opacity: 0;
+  transition: opacity 0.2s linear;
 }
 .home-gallery.has-cursor ~ .home-cursor > span {
-  transform: none;
+  opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .home-cursor {
