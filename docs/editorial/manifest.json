@@ -372,6 +372,32 @@
         }
       ],
       "verificacao": "Conferidos com o modelo-3d-01. Correções: parede inventada atrás do gradil, tampo ripado e encostos que não existem."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/varandas-fachada-manha.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "f08ef8421e8b2623750653e567b022b47527171ff7ff2ac62d8336f59f3f32ee",
+      "uso": "O contexto urbano (esquerda)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-04.jpg (cópia reenquadrada, base da geometria)",
+        "elevacao-leste.jpg",
+        "planta-pavimento-tipo-residencial.jpg (varandas recuadas do Resd 3)",
+        "fachada-paineis.jpg (só materiais)"
+      ],
+      "referenciaFotografica": "Hotel-B_050-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Create one image: a realistic architectural photograph, vertical 3:4, that is a photographic version of image 1. Image 1 is the architect's 3D model and is the strict geometry: same camera, same framing, same perspective, every opening in exactly the same place, size and count. Left facade: rows of small square windows, narrow bathroom windows, and at the far left four recessed terraces cut into the wall, each one with a solid masonry parapet continuous with the facade, no railing. Right facade: plain wall with small two-pane windows recessed in the wall, and three projecting rectangular frames (a fourth cut at the bottom, one cut at the top right), each frame divided in two bays by one vertical post, with a recessed two-pane window under a plain wall strip inside each bay. The frames are the same white as the wall. There is no glass balustrade, no railing, no plants, no furniture, no air conditioners, no people. Materials: off-white painted render with fine texture and very subtle joints, thin dark window frames, glass reflecting a calm sky; same building and same white as image 2 (use image 2 only for the white wall and the glass, not its colored panels). Light: like image 3, only for light: low warm morning sun raking across the right facade so that each projecting frame casts a long crisp diagonal shadow on the wall, left facade in soft cool shade. The frame is filled by the building, no sky, no street. Shot on a view camera, 135mm, natural color, high detail, no text."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, only one correction to match image 1: inside the projecting frames, each window has only one vertical division and no horizontal bar. Remove the thin horizontal rail near the bottom of those windows, so each one is two tall clean glass panes down to its sill. Change nothing else: same framing, openings, frames, shadows, light and color."
+        }
+      ],
+      "verificacao": "Substitui varanda-vista-cidade.png, com forro de madeira, guarda-corpo metálico e paisagem que não existem no projeto. Conferidas uma a uma com o modelo-3d-04 as janelas, as molduras e as varandas recuadas. Correção: travessa horizontal inventada nas janelas emolduradas."
     }
   ]
 }

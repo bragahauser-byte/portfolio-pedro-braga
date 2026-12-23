@@ -669,5 +669,14 @@
       640,
       864
     ]
+  },
+  "/assets/editorial/eixo-oratorio/varandas-fachada-manha.jpg": {
+    "width": 864,
+    "height": 1152,
+    "base": "/images/optimized/editorial-eixo-oratorio/varandas-fachada-manha",
+    "widths": [
+      640,
+      864
+    ]
   }
 }

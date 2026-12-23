@@ -298,8 +298,8 @@ export const projects: Project[] = [
             layout: "left",
             images: [
               {
-                src: `${EIXO}/varanda-vista-cidade.png`,
-                alt: "Varanda de um apartamento ao sol, com poltrona e plantas, olhando para os telhados do bairro e os prédios ao longe",
+                src: `${EIXO_ED}/varandas-fachada-manha.jpg`,
+                alt: "Detalhe da torre residencial pela manhã: as varandas recuadas com peitoril de alvenaria e as janelas em molduras salientes, com a sombra marcada na parede branca",
               },
             ],
           },
