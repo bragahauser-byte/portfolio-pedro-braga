@@ -576,16 +576,6 @@
       1152
     ]
   },
-  "/assets/editorial/eixo-oratorio/conjunto-frente-avenida.jpg": {
-    "width": 1344,
-    "height": 756,
-    "base": "/images/optimized/editorial-eixo-oratorio/conjunto-frente-avenida",
-    "widths": [
-      640,
-      1080,
-      1344
-    ]
-  },
   "/assets/editorial/eixo-oratorio/embasamento-rua.jpg": {
     "width": 864,
     "height": 1152,
@@ -623,20 +613,58 @@
       1344
     ]
   },
-  "/assets/editorial/eixo-oratorio/praca-niveis-manha.jpg": {
+  "/assets/editorial/eixo-oratorio/torre-quina-manha.jpg": {
+    "width": 864,
+    "height": 1152,
+    "base": "/images/optimized/editorial-eixo-oratorio/torre-quina-manha",
+    "widths": [
+      640,
+      864
+    ]
+  },
+  "/assets/editorial/area-gourmet-gj/deck-sala-jogos-manha.jpg": {
     "width": 1344,
     "height": 756,
-    "base": "/images/optimized/editorial-eixo-oratorio/praca-niveis-manha",
+    "base": "/images/optimized/editorial-area-gourmet-gj/deck-sala-jogos-manha",
     "widths": [
       640,
       1080,
       1344
     ]
   },
-  "/assets/editorial/eixo-oratorio/torre-quina-manha.jpg": {
+  "/assets/editorial/area-gourmet-gj/lareira-materiais-manha.jpg": {
     "width": 864,
     "height": 1152,
-    "base": "/images/optimized/editorial-eixo-oratorio/torre-quina-manha",
+    "base": "/images/optimized/editorial-area-gourmet-gj/lareira-materiais-manha",
+    "widths": [
+      640,
+      864
+    ]
+  },
+  "/assets/editorial/area-gourmet-gj/patio-cozinha-tarde.jpg": {
+    "width": 1152,
+    "height": 864,
+    "base": "/images/optimized/editorial-area-gourmet-gj/patio-cozinha-tarde",
+    "widths": [
+      640,
+      1080,
+      1152
+    ]
+  },
+  "/assets/editorial/eixo-oratorio/avenida-monotrilho-tarde.jpg": {
+    "width": 1344,
+    "height": 756,
+    "base": "/images/optimized/editorial-eixo-oratorio/avenida-monotrilho-tarde",
+    "widths": [
+      640,
+      1080,
+      1344
+    ]
+  },
+  "/assets/editorial/eixo-oratorio/praca-percurso-manha.jpg": {
+    "width": 864,
+    "height": 1152,
+    "base": "/images/optimized/editorial-eixo-oratorio/praca-percurso-manha",
     "widths": [
       640,
       864

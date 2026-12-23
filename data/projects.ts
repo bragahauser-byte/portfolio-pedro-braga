@@ -138,11 +138,9 @@ export const projects: Project[] = [
     title: "Multifuncional Eixo Oratório",
     wheelName: "Eixo Oratório",
     shots: [
-      { src: `${EIXO_ED}/conjunto-frente-avenida.jpg`, alt: "As duas torres vistas da avenida" },
-      { src: `${EIXO_ED}/praca-niveis-manha.jpg`, alt: "Praça em níveis vista do alto" },
+      { src: `${EIXO_ED}/praca-percurso-manha.jpg`, alt: "Praça em níveis vista do alto" },
       { src: `${EIXO_ED}/fachada-paineis.jpg`, alt: "Painéis da fachada de uma das torres" },
       { src: `${EIXO_ED}/galeria-escada-verde.jpg`, alt: "Galeria coberta do térreo e a escada verde" },
-      { src: `${EIXO}/vista-superior-conjunto.png`, alt: "Vista superior do conjunto" },
     ],
     subtitle:
       "Um eixo de convivência que conecta metrô, comércio e moradia a partir de uma praça central.",
@@ -205,8 +203,8 @@ export const projects: Project[] = [
             layout: "landscape",
             images: [
               {
-                src: `${EIXO_ED}/conjunto-frente-avenida.jpg`,
-                alt: "As duas torres vistas da avenida, emolduradas pela copa de uma árvore, sobre o embasamento branco com o acesso marcado em verde",
+                src: `${EIXO_ED}/avenida-monotrilho-tarde.jpg`,
+                alt: "O conjunto visto da altura da Estação Oratório: a avenida em três faixas, a ciclovia e os pilares do monotrilho no canteiro central, e a praça em níveis diante da torre",
               },
             ],
           },
@@ -217,17 +215,12 @@ export const projects: Project[] = [
         body: "A galeria vence o desnível entre as duas avenidas por meio de uma escadaria e rampa na fachada oeste, com bancos e árvores que transformam a circulação em uma praça verticalizada — acessível a moradores, trabalhadores e usuários da Estação Oratório.",
         media: [
           {
-            layout: "landscape",
+            layout: "pair",
             images: [
               {
-                src: `${EIXO_ED}/praca-niveis-manha.jpg`,
+                src: `${EIXO_ED}/praca-percurso-manha.jpg`,
                 alt: "Praça em níveis vista do alto, pela manhã, com escadarias, rampa e canteiros que levam à entrada sob o edifício",
               },
-            ],
-          },
-          {
-            layout: "left",
-            images: [
               {
                 src: `${EIXO_ED}/galeria-escada-verde.jpg`,
                 alt: "Galeria coberta do térreo na sombra, com a escada verde ao fundo, os pilares brancos e o pátio arborizado ao sol",
@@ -428,7 +421,6 @@ export const projects: Project[] = [
       { src: `${GJ_ED}/cozinha-patio.jpg`, alt: "Cozinha aberta para o pátio" },
       { src: `${GJ_ED}/deck-pergolado-sombras.jpg`, alt: "Poltrona suspensa sob a sombra do pergolado" },
       { src: `${GJ_ED}/cozinha-materiais.jpg`, alt: "Madeira, metal e revestimento da cozinha" },
-      { src: `${GJ}/modelo-3d-01.jpg`, alt: "Modelo 3D da área gourmet" },
     ],
     subtitle: "De quintal ocioso a espaço de convívio, descanso e encontro.",
     shortText: "Reforma residencial em Borda da Mata, MG, com cozinha, estar e lazer integrados.",
@@ -473,6 +465,15 @@ export const projects: Project[] = [
         body: "O projeto surgiu da proposta de transformar um quintal pouco utilizado em uma área gourmet voltada ao convívio entre amigos e familiares. A intervenção buscou criar um ambiente confortável e acolhedor, integrando cozinha, estar e lazer em um mesmo espaço, pensado para receber sem perder a sensação de casa.",
         media: [
           {
+            layout: "landscape",
+            images: [
+              {
+                src: `${GJ_ED}/deck-sala-jogos-manha.jpg`,
+                alt: "Pátio pela manhã, da sala de jogos ao deck: a mesa de sinuca atrás do caixilho aberto, a poltrona suspensa e a hidromassagem sob o pergolado",
+              },
+            ],
+          },
+          {
             layout: "pair",
             images: [
               {
@@ -506,6 +507,24 @@ export const projects: Project[] = [
               {
                 src: `${GJ_ED}/cozinha-materiais.jpg`,
                 alt: "Cozinha de frente, com a bancada e a ilha em madeira, a coifa em inox, o revestimento estampado e as luminárias entre as folhagens",
+              },
+            ],
+          },
+          {
+            layout: "landscape",
+            images: [
+              {
+                src: `${GJ_ED}/patio-cozinha-tarde.jpg`,
+                alt: "Cozinha vista do pátio no fim da tarde, com o banco de alvenaria e o cubo de mármore da lareira em primeiro plano e o caixilho preto aberto",
+              },
+            ],
+          },
+          {
+            layout: "left",
+            images: [
+              {
+                src: `${GJ_ED}/lareira-materiais-manha.jpg`,
+                alt: "Lareira em mármore, mesa em madeira e aço e banco de alvenaria com almofadas verdes, sob a sombra das folhagens na parede branca",
               },
             ],
           },

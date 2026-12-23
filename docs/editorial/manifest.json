@@ -145,49 +145,6 @@
     },
     {
       "projeto": "Multifuncional Eixo Oratório",
-      "arquivo": "/assets/editorial/eixo-oratorio/conjunto-frente-avenida.jpg",
-      "largura": 1344,
-      "altura": 756,
-      "sha256": "a4bf7c0e58b21619a73205e448367d9fe27aede3bf11179084ddaca8718db754",
-      "uso": "Home; O conceito",
-      "referenciasDeArquitetura": [
-        "modelo-3d-03.jpg (cópia reenquadrada, base da geometria)"
-      ],
-      "referenciaFotografica": "Ed.-360°_226-FG-scaled.jpg",
-      "prompts": [
-        {
-          "etapa": "geração",
-          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, HORIZONTAL 16:9, tracing it line by line. Do not move, resize, redraw or simplify the buildings: same framing, same empty sky margin above, same perspective, every floor line, window, panel and balcony at exactly the same pixel position. The left tower keeps its 17 thin, tightly spaced rows; the right tower keeps its 10 rows above the double height glazed floor. MATERIALS: thin off white concrete slabs and side walls; on the left tower the black vertical elements are dark grey metal shutters, the striped ones are olive green and terracotta shutters, white walls, clear glass windows and glass balcony rails; on the right tower the brick patterned elements are terracotta perforated screens, with small planters, and its left face has continuous dark horizontal metal louvres; white concrete podium with strip windows; bright lime green staircase; black pergola between the towers; grass slope; asphalt avenue; the plain white blocks on the right are ordinary beige apartment buildings. Image 2 is only a PHOTOGRAPHIC reference for light and framing: a tower in crisp sun under a deep clear sky, seen from the dark shade of trees; do not copy its building. Add only this in the empty areas: deep clear blue morning sky, a hazy distant city, and in the near foreground, out of the light, the dark silhouette of a tree trunk and branches along the left edge and top left corner, not covering the towers. Clear sunlight from the right, natural shadows. No drawing lines, no HDR, no text, no watermark."
-        },
-        {
-          "etapa": "correção",
-          "texto": "The geometry is perfect, keep every line and all 17 and 10 rows exactly as they are. Correct only the colours of the left tower: the walls between the shutters are clean white, not beige; about two thirds of the vertical shutters are very dark charcoal grey, and only a scattered few are muted olive green or terracotta, as in the original 3D view where most of them are black. Keep everything else exactly the same."
-        }
-      ],
-      "verificacao": "17 e 10 pavimentos-tipo contados sobre o modelo-3d-03. Duas versões anteriores (15 e 9 pavimentos) recusadas. Correção pedida: cor dos painéis e das paredes."
-    },
-    {
-      "projeto": "Multifuncional Eixo Oratório",
-      "arquivo": "/assets/editorial/eixo-oratorio/praca-niveis-manha.jpg",
-      "largura": 1344,
-      "altura": 756,
-      "sha256": "6a89b6bbd7124d36a9587003ee2154b5a5939fe448b537314b44090435ac7396",
-      "uso": "Home; A praça e o percurso (deitada)",
-      "referenciasDeArquitetura": [
-        "modelo-3d-05.jpg (cópia reenquadrada, base da geometria)",
-        "praca-niveis-monotrilho.png"
-      ],
-      "referenciaFotografica": "Edificio-Gabriel-1825_0062-FG.jpg",
-      "prompts": [
-        {
-          "etapa": "geração",
-          "texto": "Edit image 1: convert this exact 3D model view of a stepped public square into a photorealistic architectural magazine photograph, HORIZONTAL 16:9, tracing it line by line. Do not move, resize, redraw or simplify anything built: same elevated camera, same framing, every stair flight, ramp, retaining wall, planter edge, terrace and path at exactly the same pixel position and with the same number of steps. Image 2 shows the same square only for MATERIALS and planting: pale concrete retaining walls and steps, beige stone paving on the terraces, light concrete ramp, low dense planting and lawn. Image 3 is only a PHOTOGRAPHIC reference for the graphic high viewpoint and the dappled tree shadows on paving: do not copy its building or its curves. The white wall at the top is the plain white concrete base of the tower with its dark louvres outside the frame; the dark strip on the upper left is the avenue asphalt; keep the trees where they are but make them real, leafy trees with soft shade beneath. LIGHT: clear mid morning, low sun from the right, long crisp shadows describing each level, part of the lawn in shade. Three or four small people only: one walking up the ramp, two sitting on the steps. Natural exposure, quiet colour, no HDR, no drawing lines, no text, no watermark."
-        }
-      ],
-      "verificacao": "Muros, patamares, escadarias, rampa e canteiros sobre o modelo-3d-05."
-    },
-    {
-      "projeto": "Multifuncional Eixo Oratório",
       "arquivo": "/assets/editorial/eixo-oratorio/embasamento-rua.jpg",
       "largura": 864,
       "altura": 1152,
@@ -289,6 +246,132 @@
         }
       ],
       "verificacao": "Pilares, peitoril e parede sobre o modelo-3d-08. Quadros e trilho de luz são ambientação, como na visualização anterior. Correção pedida: figura humana cortada e árvore."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/avenida-monotrilho-tarde.jpg",
+      "largura": 1344,
+      "altura": 756,
+      "sha256": "5a9438db1135677dead39995729f402accfc7a5504d857781af6d7d289d7d90f",
+      "uso": "O conceito",
+      "referenciasDeArquitetura": [
+        "modelo-3d-06.jpg (cópia reenquadrada, base da geometria)",
+        "planta-terreo-comercial.jpg (avenida, canteiro e ciclovia)",
+        "elevacao-oeste.jpg (caixilhos)"
+      ],
+      "referenciaFotografica": "Edificio-Varanda-0112-scaled.jpg",
+      "referenciasGeograficas": [
+        "Google Street View, Av. Prof. Luiz Ignácio de Anhaia Mello, 3318 a 3518, abr. 2025",
+        "Fotos do eixo do monotrilho vistas da Estação Oratório",
+        "OpenStreetMap: avenida (3 faixas, mão única), ciclovia de mão dupla e as duas vias do monotrilho"
+      ],
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, horizontal 16:9, tracing it line by line with the same camera and the same framing. ROLES: image 1 is the exact geometry of the building, the stepped plaza, the avenue, the median and the elevated monorail; image 2 shows only the facade materials of the building; images 3 and 4 are real photographs of the real avenue and show only how the street, the red cycleway, the grass median and the monorail columns look; image 5 is only a reference for warm raking light and tonality, do not copy its building. CAMERA: from the end of the elevated monorail station, about 13 m above the street, 24mm tilt-shift, straight verticals, looking along the avenue. BUILDING, identical to image 1: plain white plaster side wall with dark horizontal louvre bands at the upper left and upper right only, large glazed corner opening, smaller windows exactly where they are, narrow front facade with reddish perforated panels, long low white podium behind it with the bright green staircase. The big blank white wall must stay blank. PLAZA, identical to image 1: the same terraces, steps, ramps, white low walls, triangular planters, brown brick paving, sloped lawns and the same five trees in the same places, as real trees. STREET, identical to image 1 and in the look of images 3 and 4: one-way carriageway of exactly three lanes, all traffic driving away from the camera, one dashed line and one solid white line, pale curbs, then the grass median with the cylindrical concrete monorail columns standing on the grass, then one single red two-way cycleway, and the slender twin concrete guideway beams high above the median, following the curve. The dark shape at the top left is the underside of the station, pale concrete, softly in shade. Pale paved sidewalk between the carriageway and the sloped lawn. Three or four ordinary cars, one cyclist on the red cycleway, two small pedestrians in the plaza. The buildings to the right are low houses and warehouses of the neighbourhood. LIGHT: late afternoon sun from behind the camera on the left, warm light raking across the white wall, soft long tree shadows on it, clear sky with thin high clouds, natural exposure, fine texture, no HDR. Do not add or remove windows, floors, walls, steps, lanes, cycleways, crossings or towers. No text, no signs, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, same camera, same light, same framing, only these corrections. 1) Remove the beige low retaining walls along the outer edges of the sloped lawns, both beside the avenue sidewalk and at the bottom right: as in image 1, the grass slopes run directly down to the sidewalk paving with no wall and no curb around them. Keep the white low walls inside the plaza exactly as they are. 2) Remove the black traffic light and its pole at the bottom right. 3) Remove the round road sign on the sidewalk next to the lawn. 4) Remove the painted bicycle symbols and the yellow dashes from the red cycleway: it is plain red with only a thin white line on each edge. Keep everything else exactly the same: building, windows, louvres, plaza, trees, lanes, cars, columns, guideway, sky."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, same camera, same light, only these small corrections to match the architect's elevation drawing. 1) The large corner window on the white side wall, upper left, has far too many divisions: it must have only two thin vertical mullions and one horizontal mullion at one third of its height from the top, that is three wide panes across and two rows. The two large glazed bays next to it on the narrow front facade get the same single horizontal mullion and one vertical mullion each. 2) The small window right below it on the white side wall is one plain wide pane with no divisions. 3) The tall window at the right end of the white wall has only one vertical and one horizontal mullion: two columns and two rows. 4) The thin vertical sliver of a tall building visible just behind the left edge of the tower is not brown brick: it is a white plaster tower. 5) Remove the small road sign with its pole standing on the sidewalk beside the lawn. 6) Remove the yellow dashed line from the red cycleway, leaving plain red paving. Keep absolutely everything else identical."
+        }
+      ],
+      "verificacao": "Câmera do modelo calibrada pelas elevações; avenida, canteiro, ciclovia, pilares e vigas projetados nela a partir da planta e do OpenStreetMap. Conferidos: 3 faixas, sentido leste, ciclovia no canteiro, pilares na grama, brises, janelas, garagem, escada verde, pilotis e praça. Correções: muretas, semáforo, placa e pinturas inventadas. Divisões a mais nos caixilhos retiradas no arquivo, conforme a Elevação Oeste. A laje da estação, que entraria no canto superior esquerdo, aparece como a via do monotrilho; o casario ao fundo é genérico."
+    },
+    {
+      "projeto": "Multifuncional Eixo Oratório",
+      "arquivo": "/assets/editorial/eixo-oratorio/praca-percurso-manha.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "212398e502d81a5cd9ab270a500a2efc4ddf8675cef3e3dbfb2585f1773836d3",
+      "uso": "Home; A praça e o percurso (par, esquerda)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-05.jpg (cópia reenquadrada, base da geometria)",
+        "praca-niveis-manha.jpg (versão anterior, só materiais e luz)"
+      ],
+      "referenciaFotografica": "",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, VERTICAL portrait 3:4, tracing it line by line with the same camera and the same framing. Image 1 is the exact geometry. Image 2 is the already approved photograph of this same view: match its materials, planting, morning light, tree shadows on the white wall and people, in full detail and fine texture. KEEP IDENTICAL TO IMAGE 1: blank white wall with two very small windows, the wide opening at the upper right, brown brick terraces, the same number of steps in each flight, pale concrete ramp running diagonally with its flat landings, low pale walls and triangular planters, lawns, the four trees in the same positions. Two people sitting on the steps and one walking up the ramp, small. No street, no cars, no other buildings anywhere in the picture. Natural exposure, no HDR, no text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, only one correction to match image 1: remove the long straight pale concrete curb that runs diagonally along the edge of the large lawn, from the bottom left up to the tree at the right. There the grass is continuous: the lawn simply folds down and meets the green planting, with no wall and no curb. Keep the short white wall pieces beside the ramp and everything else exactly identical."
+        }
+      ],
+      "verificacao": "Substitui praca-niveis-manha.jpg, que mostrava uma rua estreita com muro no lugar da avenida. O quadro vertical deixa a rua de fora. Degraus, rampa, muros e canteiros sobre o modelo-3d-05; um trecho de mureta da primeira versão foi recomposto."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/deck-sala-jogos-manha.jpg",
+      "largura": 1344,
+      "altura": 756,
+      "sha256": "44181d0435e272b99a3ea01db006a0ee8ee4f7bde47e2f3e58d13b9e7e80ac49",
+      "uso": "O conceito (deitada)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-03.jpg (cópia reenquadrada, base da geometria)",
+        "spa-pergolado-noturno.jpg"
+      ],
+      "referenciaFotografica": "Sumare_5361-NK-1.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, horizontal 16:9, tracing it line by line with the same camera and the same framing. ROLES: image 1 is the exact geometry and layout; image 2 is the same real project at night and shows only its materials and objects; image 3 is only a photographic reference for clean daylight entering a living space open to a garden, natural colours and calm tonality: copy nothing from its house. CAMERA: standing in the courtyard at eye level, 24mm lens, straight verticals, wide spatial view that connects the games room on the left, the open floor in the centre and the wooden deck on the right. KEEP IDENTICAL TO IMAGE 1: the black aluminium sliding door with the opening on the left and the stacked glass panels with sheer curtain on its right; inside, the pool table with solid orange-brown wood legs and dark green felt, two framed pictures on the wall, white mirrored door at the back, part of one stool at the far left; the plain white facade with the flat white eave above; the small high black awning window with two panes; the single hanging woven egg chair with grey cushions on its cable; the hot tub with rounded corners, vertical dark wood cladding and white rim; two small black wall lights on the back wall; the black metal pergola with parallel slats fixed above the deck, without any columns; the low dark wood deck, one step high; the smooth dark grey porcelain floor; the low wooden table with thin black steel frame and the white marble fire pit cube cut by the bottom left edge. LIGHT: clear morning, low sun from the right, the pergola slats draw crisp parallel shadows over the back wall and the deck, a soft diagonal of light crosses the empty grey floor, the room inside stays in gentle natural shade, all lamps off, no fire. The dark floor remains empty as negative space leading to the deck. Natural exposure, fine texture, no HDR, no people. Do not add plants, furniture, rugs, columns, windows, doors or a swimming pool, do not remove anything. No text, no watermark."
+        }
+      ],
+      "verificacao": "Conferidos com o modelo-3d-03: caixilho, sinuca, quadros, basculante, poltrona, hidromassagem, arandelas, pergolado e deck."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/patio-cozinha-tarde.jpg",
+      "largura": 1152,
+      "altura": 864,
+      "sha256": "869fdef3e74840f68b7d8d4f0de749bc6357c7656ad075a03900014beea6e0ef",
+      "uso": "Os materiais (deitada)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-02.jpg (cópia reenquadrada, base da geometria)",
+        "cozinha-sala-de-jogos.jpg"
+      ],
+      "referenciaFotografica": "Casa-dos-Patios_105D-LF-1.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine photograph, horizontal 4:3, tracing it line by line with the same camera and the same framing. ROLES: image 1 is the exact geometry and layout; image 2 is the same real project at night and shows only its materials and objects; image 3 is only a photographic reference for looking from a planted courtyard into a softly lit room, with layered depth: copy nothing from its house. CAMERA: low, about 1.2 m high, 35mm lens, straight verticals, standing beside the masonry bench. Three layers of depth: foreground with the bench on the left and the white marble cube with the low wooden table; middle ground with the wide black sliding frame; background with the kitchen. KEEP IDENTICAL TO IMAGE 1: the white masonry bench with dark grey seat cushions, thin wood edge and plain green cushions, one traveller palm and low plants behind it; the hollow white marble fire pit cube and the low wood table with thin black steel legs; the plain white wall above the opening; the black aluminium sliding door with the opening on the left two thirds and the stacked panels with sheer curtain on the right; inside, on the left the dark countertop with wood cabinets, metal range hood, grey and white patterned tiles, one wood shelf with small plants and a stainless steel refrigerator; the wooden island with grey stone top and its row of black swivel stools with wooden seats and backs seen in profile; the black metal frame hanging from the ceiling with trailing plants and bare bulbs; four framed pictures on the white back wall in the same arrangement; part of the pool table with solid orange-brown wood legs; the smooth dark grey porcelain floor inside and outside; the corner of the wooden deck at the right edge and the tip of the black pergola at the upper right. LIGHT: late afternoon, low warm sun grazing the white facade from the left and drawing the soft shadow of the palm leaves on it, courtyard floor half in shade, the interior a little darker with only the warm bulbs of the hanging frame lit. No fire. Natural exposure, fine texture, no HDR, no people. Do not add plants, furniture, rugs, windows, doors, wall lights or pictures, do not remove anything. No text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, same camera, same light, same framing, only these corrections to match image 1. 1) There is no sky at the top of the picture: along the whole top edge runs the flat underside of the projecting white eave, a thin band of plain light plaster in soft shade, exactly where the grey band is in image 1. 2) Remove the two warm glowing light spots on the white wall at the far right edge: there is no lamp there, only plain wall. 3) The small lower left picture on the back wall is a white sheet with a few tiny illegible lines, not a leaf. Keep everything else exactly identical."
+        }
+      ],
+      "verificacao": "Conferidos com o modelo-3d-02. Correções: marquise no topo, brilho de luminária inexistente e um quadro."
+    },
+    {
+      "projeto": "Área Gourmet G&J",
+      "arquivo": "/assets/editorial/area-gourmet-gj/lareira-materiais-manha.jpg",
+      "largura": 864,
+      "altura": 1152,
+      "sha256": "16b0a011bddde2edf14a52a55dcb309678bcf66e8af8b201394c0e377bf45b74",
+      "uso": "Os materiais (esquerda)",
+      "referenciasDeArquitetura": [
+        "modelo-3d-01.jpg (cópia reenquadrada, base da geometria)",
+        "varanda-lounge-cozinha.jpg"
+      ],
+      "referenciaFotografica": "Hotel-B_050-FG.jpg",
+      "prompts": [
+        {
+          "etapa": "geração",
+          "texto": "Edit image 1: convert this exact 3D model view into a photorealistic architectural magazine detail photograph, VERTICAL portrait 3:4, tracing it line by line with the same camera and the same framing. ROLES: image 1 is the exact geometry and layout; image 2 is the same real project at night and shows only its materials and objects; image 3 is only a photographic reference for the graphic diagonal split between strong sun and deep shade: copy nothing from its building. CAMERA: 85mm lens from across the courtyard, compressed perspective, straight verticals, large calm area of floor in the lower third as negative space. The subject is the meeting of materials: veined white marble cube, warm wood table top with thin black steel frame, white plastered masonry bench with a thin wood edge and dark grey seat cushions, green foliage, smooth dark grey porcelain floor. KEEP IDENTICAL TO IMAGE 1: the hollow marble cube open at the top, the low table touching it, the bench running behind with the plain green cushions and the light patterned ones in the same positions, the planter with the two traveller palms and the low plants, the white wall with exactly two small black wall lights, the black metal railing with vertical bars on top of the wall, and at the right edge a narrow slice of the black sliding frame with the kitchen beyond. LIGHT: strong late morning sun, one clean diagonal shadow edge crossing the white wall and the floor, leaving the marble cube and the table in sunlight, visible grain of the wood and veins of the stone, leaf shadows on the plaster, lamps off, no fire. Natural exposure, deep but readable shadows, no HDR, no people. Do not add or remove objects, plants, walls or openings. No text, no watermark."
+        },
+        {
+          "etapa": "correção",
+          "texto": "Same photograph, same camera, same light, same framing, only these corrections to match image 1. 1) Behind the black railing at the top there is no wall and no building: only clear blue sky seen between the bars. The white wall ends right at the base of the railing. 2) The table top is one smooth solid wood surface, without slats or grooves. 3) Remove the dark grey upright back cushions of the bench: only the flat dark grey seat cushions, the plain green cushions and the two light patterned cushions remain, with the white masonry back of the bench visible between them. Both patterned cushions have the same delicate light leaf pattern. Keep everything else exactly identical."
+        }
+      ],
+      "verificacao": "Conferidos com o modelo-3d-01. Correções: parede inventada atrás do gradil, tampo ripado e encostos que não existem."
     }
   ]
 }

@@ -112,6 +112,8 @@ sobre o modelo 3D e conferidas contra ele (pavimentos, vãos e materiais). Não 
 fotografias. Referências, prompts, dimensões e verificação de cada uma em
 `docs/editorial/manifest.json`. As visualizações anteriores continuam em
 `public/images/projects/`.
+Quando a rua aparece, o entorno segue o lugar real (planta, Street View e
+OpenStreetMap), nunca um bairro genérico.
 
 **Cores:** texto #000, secundário #999, fios #EEE.
 
